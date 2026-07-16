@@ -74,22 +74,24 @@ async function checkRoute(route) {
 async function checkMobileCss() {
   const style = await readFile(new URL("../src/style.css", import.meta.url), "utf8");
   const docs = await readFile(new URL("../src/docs.css", import.meta.url), "utf8");
+  const modernDocs = await readFile(new URL("../src/docs-modern.css", import.meta.url), "utf8");
   const studioBase = await readFile(new URL("../apps/studio/src/style.css", import.meta.url), "utf8");
   const studioResponsive = await readFile(new URL("../apps/studio/src/responsive.css", import.meta.url), "utf8");
   const studio = `${studioBase}\n${studioResponsive}`;
 
   assert(/@media \(max-width: 760px\)/.test(style), "style.css needs mobile media query");
-  assert(/\.doc-page\s*\{[\s\S]*?grid-template-columns:\s*1fr/.test(style), "doc page should become one column");
+  assert(/\.doc-page\s*\{[\s\S]*?display:\s*block/.test(modernDocs), "doc page should become one column");
   assert(/\.readme-page\s*\{[\s\S]*?grid-template-columns:\s*1fr/.test(style), "readme page should become one column");
-  assert(/\.doc-sidebar\s*\{[\s\S]*?position:\s*static/.test(style), "doc sidebar should stop sticking on mobile");
+  assert(/\.doc-sidebar\s*\{[\s\S]*?position:\s*static/.test(modernDocs), "doc sidebar should stop sticking on mobile");
   assert(/\.doc-search\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)\s*auto/.test(style), "search input should shrink");
   assert(/pre\s*\{[\s\S]*?overflow-x:\s*auto/.test(style), "code blocks should scroll horizontally");
   assert(/@media \(max-width: 760px\)/.test(docs), "docs.css needs mobile media query");
   assert(/\.doc-topic-layout\s*\{[\s\S]*?grid-template-columns:\s*1fr/.test(docs), "live demo layout should become one column");
   assert(/@media \(max-width: 820px\)/.test(studio), "Studio app needs mobile media query");
-  assert(/\.studio-grid\s*\{[\s\S]*?grid-template-columns:\s*1fr/.test(studio), "Studio app grid should become one column");
-  assert(/\.studio-actions\s*\{[\s\S]*?width:\s*100%/.test(studio), "Studio actions should wrap to full width on mobile");
-  assert(/\.studio-artboard\s*\{[\s\S]*?width:\s*100%/.test(studio), "Studio artboard should fit mobile width");
+  assert(/@media \(max-width: 560px\)/.test(studio), "Studio app needs a phone breakpoint");
+  assert(/\.studio-grid\s*\{[\s\S]*?grid-template-columns:\s*1fr/.test(studioResponsive), "Studio app grid should become one column on phones");
+  assert(/\.studio-commandbar\s*\{[\s\S]*?overflow-x:\s*auto/.test(studioResponsive), "Studio commands should scroll safely on mobile");
+  assert(/\.studio-artboard\s*\{[\s\S]*?width:\s*min\(100%,\s*800px\)/.test(studioBase), "Studio artboard should fit available width");
 }
 
 async function stopServer(viteProcess) {

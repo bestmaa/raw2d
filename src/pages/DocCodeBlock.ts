@@ -10,6 +10,7 @@ export function createCodeBlock(code: string, language: DocLanguage): HTMLElemen
   const codeElement = document.createElement("code");
 
   details.className = "doc-code-toggle";
+  details.open = true;
   toolbar.className = "doc-code-toolbar";
   summary.textContent = getDocUiText(language).code;
   codeElement.textContent = code;

@@ -7,6 +7,7 @@ import { serializeStudioClipboard } from "./StudioClipboard";
 import { createStudioPasteCommand } from "./StudioClipboardCommands";
 import type { StudioCommand, StudioCommandApplyOptions } from "./StudioCommand.type";
 import { bindStudioCanvasDrag } from "./StudioCanvasBindings";
+import { createStudioCanvasCode } from "./StudioCanvasCodeExport";
 import { createStudioArrangementCommand } from "./StudioArrangementCommands";
 import { createStudioCreateObjectCommand } from "./StudioCommandFactory";
 import { createStudioInspectorModel } from "./StudioInspector";
@@ -54,6 +55,7 @@ export class StudioApp {
     this.root.innerHTML = renderStudioLayout({
       rendererLabel, sceneName: this.sceneState.name, statusMessage: this.statusMessage, objectCount: this.sceneState.objects.length,
       layers: inspector.layers, properties: inspector.properties, propertyFields: inspector.propertyFields, selectedLayerId: this.selectedObjectId, selectedLayerIds: this.selectedObjectIds,
+      generatedCode: createStudioCanvasCode({ scene: this.sceneState }),
       assets: createStudioAssetPanelModel(this.sceneState, this.selectedAssetId, this.selectedObjectId),
       minimap: createStudioMinimapModel({ scene: this.sceneState, selectedObjectIds: this.selectedObjectIds }),
       stats: this.rendererStats

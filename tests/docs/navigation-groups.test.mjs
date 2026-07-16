@@ -12,8 +12,8 @@ test("docs navigation groups include English and Hinglish descriptions", async (
 
   assert.match(typeSource, /readonly description: string/);
   assert.match(typeSource, /readonly hiDescription: string/);
-  assert.equal(countMatches(topicSource, "description:"), 9);
-  assert.equal(countMatches(topicSource, "hiDescription:"), 9);
+  assert.equal(countMatches(topicSource, "description:"), 10);
+  assert.equal(countMatches(topicSource, "hiDescription:"), 10);
   assert.match(topicSource, /id: "release-readiness"/);
   assert.match(sidebarSource, /doc-nav-group-description/);
   assert.match(sidebarSource, /group\.hiDescription : group\.description/);

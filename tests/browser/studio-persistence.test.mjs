@@ -22,11 +22,11 @@ test("Studio persistence controls load through the browser dev server", async (t
   assert.match(html, /studio-root/);
   assert.doesNotMatch(html, /Internal server error|Failed to resolve import/i);
 
-  const layout = await fetchText("/studio/src/StudioLayout.ts");
-  assert.match(layout, /data-action="save-scene"/);
-  assert.match(layout, /data-action="load-scene"/);
-  assert.match(layout, /data-scene-load-input/);
-  assert.match(layout, /data-action="export-png"/);
+  const toolbar = await fetchText("/studio/src/StudioToolbar.ts");
+  assert.match(toolbar, /button\("save-scene"/);
+  assert.match(toolbar, /button\("load-scene"/);
+  assert.match(toolbar, /data-scene-load-input/);
+  assert.match(toolbar, /"export-png"/);
 
   const actions = await fetchText("/studio/src/StudioAppActions.ts");
   assert.match(actions, /downloadStudioScene/);

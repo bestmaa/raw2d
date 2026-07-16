@@ -18,12 +18,12 @@ test("Studio arrangement tools load and create history commands", async (t) => {
   t.after(async () => stopServer(server.process));
   await waitForServer(server);
 
-  const layout = await fetchText("/studio/src/StudioLayout.ts");
-  assert.match(layout, /"duplicate"/);
-  assert.match(layout, /"align-left"/);
-  assert.match(layout, /"distribute-horizontal"/);
-  assert.match(layout, /"snap-grid"/);
-  assert.match(layout, /data-action="\$\{action\}"/);
+  const toolbar = await fetchText("/studio/src/StudioToolbar.ts");
+  assert.match(toolbar, /"duplicate"/);
+  assert.match(toolbar, /"align-left"/);
+  assert.match(toolbar, /"distribute-horizontal"/);
+  assert.match(toolbar, /"snap-grid"/);
+  assert.match(toolbar, /data-action="\$\{action\}"/);
 
   const actions = await fetchText("/studio/src/StudioAppActions.ts");
   assert.match(actions, /onArrange/);

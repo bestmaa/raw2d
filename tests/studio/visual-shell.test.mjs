@@ -23,25 +23,25 @@ test("Studio shell serves visual editor controls and runtime wiring", async (t) 
   assert.doesNotMatch(html, /Internal server error|Failed to resolve import/i);
 
   const main = await fetchText("/studio/src/main.ts");
-  assert.match(main, /StudioApp/);
-  assert.match(main, /mount/);
+  assert.match(main, /mountStudioApp/);
 
   const layout = await fetchText("/studio/src/StudioLayout.ts");
   assert.match(layout, /studio-canvas/);
-  assert.match(layout, /data-action="sample-scene"/);
-  assert.match(layout, /data-action="undo"/);
-  assert.match(layout, /data-action="redo"/);
-  assert.match(layout, /data-action="group"/);
-  assert.match(layout, /data-action="ungroup"/);
-  assert.match(layout, /data-action="save-scene"/);
-  assert.match(layout, /data-action="load-scene"/);
-  assert.match(layout, /data-action="export-png"/);
-  assert.match(layout, /data-action="copy-canvas-code"/);
-  assert.match(layout, /data-action="copy-webgl-code"/);
-  assert.match(layout, /data-scene-load-input/);
+  assert.match(layout, /renderStudioToolbar/);
+  assert.match(layout, /renderStudioCodeDock/);
   assert.match(layout, /data-renderer="\$\{option\.mode\}"/);
   assert.match(layout, /studio-stats/);
   assert.match(layout, /data-stats-renderer/);
+
+  const toolbar = await fetchText("/studio/src/StudioToolbar.ts");
+  for (const action of ["new-scene", "sample-scene", "undo", "redo", "group", "ungroup", "save-scene", "load-scene", "export-png", "copy-canvas-code", "copy-webgl-code"]) {
+    assert.match(toolbar, new RegExp(action));
+  }
+  assert.match(toolbar, /data-scene-load-input/);
+
+  const codeDock = await fetchText("/studio/src/StudioCodeDock.ts");
+  assert.match(codeDock, /Generated Raw2D code/);
+  assert.match(codeDock, /copy-canvas-code/);
 
   const renderer = await fetchText("/studio/src/StudioRenderer.ts");
   assert.match(renderer, /mode: "canvas"/);

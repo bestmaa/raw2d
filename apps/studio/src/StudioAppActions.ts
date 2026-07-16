@@ -7,7 +7,7 @@ import { copyStudioCanvasCode } from "./StudioCanvasCodeExport";
 import { bindStudioSceneLoadInput, clickStudioSceneLoadInput } from "./StudioLoadBindings";
 import { downloadStudioCanvasPng } from "./StudioPngExport";
 import { downloadStudioScene } from "./StudioSave";
-import { createStudioSampleSceneState } from "./StudioSceneState";
+import { createStudioSampleSceneState, createStudioSceneState } from "./StudioSceneState";
 import { copyStudioWebGLCode, createStudioWebGLCodeWarnings } from "./StudioWebGLCodeExport";
 
 export function bindStudioAppActions(options: StudioAppActionBindingOptions): void {
@@ -36,6 +36,18 @@ export function bindStudioAppActions(options: StudioAppActionBindingOptions): vo
 }
 
 function handleAction(options: StudioAppActionBindingOptions, action: StudioAction): void {
+  if (action === "new-scene") {
+    const scene = createStudioSceneState();
+    options.setScene(scene);
+    options.setRendererMode(scene.rendererMode);
+    options.setSelectedObjectId(undefined);
+    options.setSelectedAssetId(undefined);
+    options.setStatusMessage("Created new scene");
+    options.resetHistory();
+    options.mount();
+    return;
+  }
+
   if (action === "sample-scene") {
     const scene = createStudioSampleSceneState();
     options.setScene(scene);

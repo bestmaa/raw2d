@@ -1,6 +1,6 @@
 import "./style.css";
 import "./docs.css";
-import "./studio.css";
+import "./docs-modern.css";
 import { BasicMaterial, Camera2D, Canvas, Rect, Scene } from "raw2d";
 
 const app = document.querySelector<HTMLDivElement>("#app");
@@ -43,8 +43,8 @@ async function renderRoute(root: HTMLElement): Promise<void> {
   }
 
   if (window.location.pathname === "/studio") {
-    const { renderStudioPage } = await import("./pages/StudioPage");
-    root.replaceChildren(renderStudioPage());
+    const { mountStudioApp } = await import("../apps/studio/src/mountStudioApp");
+    mountStudioApp(root);
     return;
   }
 
