@@ -62,7 +62,7 @@ function assertPackagesAreUnpublished() {
 
 async function assertPackagesArePublished() {
   for (const packageName of packages) {
-    const output = await viewPublishedVersion(packageName);
+    const output = await viewPublishedVersion(packageName, version);
 
     if (output.trim() !== version) {
       throw new Error(`${packageName} latest is ${output.trim()}, expected ${version}.`);
@@ -70,19 +70,25 @@ async function assertPackagesArePublished() {
   }
 }
 
-async function viewPublishedVersion(packageName) {
+async function viewPublishedVersion(packageName, expectedVersion) {
   const attempts = 6;
   let lastError = "";
 
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      return run("npm", ["view", packageName, "version"]);
+      const output = run("npm", ["view", packageName, "version"]);
+
+      if (output.trim() === expectedVersion) {
+        return output;
+      }
+
+      lastError = `${packageName} latest is ${output.trim()}, expected ${expectedVersion}.`;
     } catch (error) {
       lastError = error instanceof Error ? error.message : String(error);
+    }
 
-      if (attempt < attempts) {
-        await delay(5000);
-      }
+    if (attempt < attempts) {
+      await delay(5000);
     }
   }
 

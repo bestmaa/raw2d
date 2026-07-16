@@ -23,6 +23,8 @@ test("publish workflow verifies auth tag and post-publish state", () => {
   assert.match(script, /npm", \["whoami"\]/);
   assert.match(script, /already published/);
   assert.match(script, /latest is/);
+  assert.match(script, /output\.trim\(\) === expectedVersion/);
+  assert.match(script, /await delay\(5000\)/);
 });
 
 test("publish workflow publishes dependencies before dependent packages", () => {
