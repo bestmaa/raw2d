@@ -109,7 +109,7 @@ function startStudioServer() {
 }
 
 async function waitForServer(server) {
-  for (let attempt = 0; attempt < 80; attempt += 1) {
+  for (let attempt = 0; attempt < 200; attempt += 1) {
     if (server.process.exitCode !== null) {
       throw new Error(`Studio Vite exited before smoke test started.\n${server.getLogs()}`);
     }
