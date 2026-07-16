@@ -1,6 +1,6 @@
 # Raw2D Task Queue 6
 
-Status: active.
+Status: completed.
 
 This queue starts after `TASK5.md` T318 and the published `v1.25.5` release. Focus: turn the mature engine into one cohesive product with practical docs, a production Studio, richer visual authoring, and verified fixed-version releases.
 
@@ -21,7 +21,7 @@ This queue starts after `TASK5.md` T318 and the published `v1.25.5` release. Foc
 - T321 | Version: v1.26.0 | Status: completed | Goal: Redesign Studio into a compact professional workspace with grouped commands, responsive panels, and clear editing state. | Verify: Studio unit/browser tests and Chrome workflow. | Commit: `Redesign Raw2D Studio`
 - T322 | Version: v1.26.0 | Status: completed | Goal: Add a visible live generated-code dock that updates with every Studio scene edit and copies public Raw2D code. | Verify: generated-code unit and browser tests. | Commit: `Add Studio live code dock`
 - T323 | Version: v1.26.0 | Status: completed | Goal: Add practical React, React Fiber, Canvas, WebGL, interaction, sprite, text, effects, and Studio learning recipes. | Verify: snippet compile tests and browser route checks. | Commit: `Add practical Raw2D recipes`
-- T324 | Version: v1.26.0 | Status: in_progress | Goal: Publish and verify the integrated product release. | Verify: full quality gate, CI, npm fixed-version matrix, CDN, public docs, examples, and Studio routes. | Commit: `Release integrated Raw2D product`
+- T324 | Version: v1.26.0 | Status: completed | Goal: Publish and verify the integrated product release. | Verify: full quality gate, CI, npm fixed-version matrix, CDN, public docs, examples, and Studio routes. | Commit: `Release integrated Raw2D product`
 
 ## Later Phases
 

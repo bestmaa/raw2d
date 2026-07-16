@@ -5,7 +5,7 @@ Use this report after publishing a Raw2D version.
 ## Result
 
 ```text
-Version: v1.25.5
+Version: v1.26.0
 release health: pass
 npm package: pass
 registry install smoke: pass
@@ -39,7 +39,7 @@ npm run test:cdn:pinned -- --live
 npm run release:health
 ```
 
-No CDN lag was observed for pinned `1.25.5` package URLs.
+Pinned `1.26.0` package URLs passed after npm registry propagation completed.
 
 ## Browser Checks
 
@@ -49,4 +49,4 @@ The browser bug bash and mobile/dark docs checks had already passed for the publ
 
 ## Release Decision
 
-Release notes are ready: npm, CDN, docs, examples, and Studio route checks passed for `1.25.5`.
+Release notes are ready: npm, CDN, docs, examples, practical recipes, and the integrated Studio route passed for `1.26.0`.
