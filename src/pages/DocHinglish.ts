@@ -4,6 +4,10 @@ import { createHinglishReleaseBody, releaseTopicCopy } from "./DocHinglishReleas
 interface TopicCopy { readonly label: string; readonly title: string; readonly description: string; }
 
 const topicCopy: Record<string, TopicCopy> = {
+  "recipe-poster": { label: "2D Poster Banayein", title: "2D Poster Banayein", description: "Background, card, circle aur text ke saath complete Canvas composition." },
+  "recipe-interaction": { label: "Shapes Interactive Banayein", title: "Shapes Interactive Banayein", description: "Renderer ko input se couple kiye bina selection, drag aur resize add karein." },
+  "recipe-react-scene": { label: "React Scene", title: "Raw2D React Scene Banayein", description: "Sabse easy React path ke liye component wrappers use karein." },
+  "recipe-studio-code": { label: "Studio Se Code", title: "Studio Me Design, Code Me Continue", description: "Visual design karein aur public Raw2D code export karein." },
   setup: { label: "Install / Setup", title: "Install / Setup", description: "Raw2D ko npm ya CDN se start karne ka seedha tarika." },
   "start-here-guide": { label: "Start Here", title: "Yahan Se Shuru Karein", description: "Pehli baar Raw2D use karne ke liye simple beginner path." },
   "public-api": { label: "Public API", title: "Public API", description: "Stable app API aur focused low-level packages ki boundary." },

@@ -2,6 +2,7 @@ import type { StudioArrangementAction } from "./StudioArrangement.type";
 import type { StudioNavigationAction } from "./StudioNavigation.type";
 
 export type StudioAction =
+  | "new-scene"
   | "sample-scene"
   | "undo"
   | "redo"

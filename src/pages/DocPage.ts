@@ -8,6 +8,7 @@ import { createDocPager } from "./DocPager";
 import { findFirstDocSearchMatch } from "./DocSearch";
 import { restoreSidebarSearchFocus, shouldRestoreSearchFocus } from "./DocSearchFocus";
 import { createDocSidebarChildren } from "./DocSidebar";
+import { createDocQuickStart } from "./DocQuickStart";
 import { docGroups, topics } from "./DocTopics";
 
 export function renderDocPage(): HTMLElement {
@@ -27,7 +28,7 @@ export function renderDocPage(): HTMLElement {
     const restoreSearchFocus = shouldRestoreSearchFocus(sidebar);
     window.history.replaceState(null, "", getDocUrl(currentTopic.id, language));
     content.replaceChildren(createTopicContent(translatedTopic, currentTopic, language, selectTopic));
-    sidebar.replaceChildren(...createDocSidebarChildren({ language, searchTerm, onSelect: selectTopic, onSearch: setSearchTerm, onLanguage: setLanguage }));
+    sidebar.replaceChildren(...createDocSidebarChildren({ activeTopicId: currentTopic.id, language, searchTerm, onSelect: selectTopic, onSearch: setSearchTerm, onLanguage: setLanguage }));
     restoreSidebarSearchFocus(sidebar, restoreSearchFocus, searchTerm);
     updateActiveNav(page, currentTopic.id);
   }
@@ -69,8 +70,12 @@ function createTopicContent(
   wrapper.className = initialDemoSection ? "doc-topic-layout" : "";
   content.className = "doc-topic-main";
   header.className = "doc-header";
-  header.append(createHeading(topic.title, topic.description));
+  header.append(createHeading(topic, language));
   content.append(header);
+
+  if (sourceTopic.id === "start-here-guide") {
+    content.append(createDocQuickStart({ language, onSelect }));
+  }
 
   function showLiveDemo(section: DocSection, sourceSection: DocSection): void {
     const nextDemo = section.liveDemoId ? createDemoForId(section.liveDemoId, section) : null;
@@ -81,7 +86,7 @@ function createTopicContent(
   }
 
   for (const [index, section] of topic.sections.entries()) {
-    content.append(createSection(section, sourceTopic.sections[index] ?? section, showLiveDemo, language));
+    content.append(createSection(section, sourceTopic.sections[index] ?? section, showLiveDemo, language, index));
   }
 
   content.append(createDocPager(sourceTopic, language, onSelect));
@@ -100,15 +105,26 @@ function createTopicContent(
   return wrapper;
 }
 
-function createHeading(titleText: string, descriptionText: string): HTMLElement {
+function createHeading(topic: DocTopic, language: DocLanguage): HTMLElement {
   const fragment = document.createElement("div");
+  const eyebrow = document.createElement("p");
   const title = document.createElement("h2");
   const description = document.createElement("p");
+  const actions = document.createElement("div");
 
-  title.textContent = titleText;
-  description.textContent = descriptionText;
-  fragment.append(title, description);
+  eyebrow.className = "doc-eyebrow";
+  eyebrow.textContent = getTopicGroupLabel(topic.id, language);
+  title.textContent = topic.title;
+  description.textContent = topic.description;
+  actions.className = "doc-header-actions";
+  actions.innerHTML = `<a href="/examples/">Explore examples</a><a class="is-primary" href="/studio">Open Studio</a>`;
+  fragment.append(eyebrow, title, description, actions);
   return fragment;
+}
+
+function getTopicGroupLabel(topicId: string, language: DocLanguage): string {
+  const group = docGroups.find((candidate) => candidate.topics.some((topic) => topic.id === topicId));
+  return group ? (language === "hi" ? group.hiLabel : group.label) : "Raw2D Docs";
 }
 
 function getInitialDemoSection(topic: DocTopic): DocSection | null {
@@ -156,7 +172,8 @@ function createSection(
   section: DocSection,
   sourceSection: DocSection,
   onLiveCheck: (section: DocSection, sourceSection: DocSection) => void,
-  language: DocLanguage
+  language: DocLanguage,
+  index: number
 ): HTMLElement {
   const article = document.createElement("article");
   const title = document.createElement("h2");
@@ -165,6 +182,10 @@ function createSection(
   article.className = "doc-section";
   title.textContent = section.title;
   body.textContent = section.body;
+  const step = document.createElement("span");
+  step.className = "doc-section-step";
+  step.textContent = String(index + 1).padStart(2, "0");
+  title.prepend(step);
   article.append(title, body);
 
   if (section.notice) {

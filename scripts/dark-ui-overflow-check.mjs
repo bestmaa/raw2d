@@ -85,7 +85,8 @@ async function checkCssContracts() {
   assert(/max-width:\s*100%/.test(combined), "canvas and media surfaces need max-width protection");
   assert(/overflow:\s*auto/.test(combined), "fixed panels need scrollable overflow");
   assert(/\.studio-panel\s*\{[\s\S]*?overflow:\s*auto/.test(studio), "Studio panels need scrollable overflow");
-  assert(/\.studio-actions\s*\{[\s\S]*?flex-wrap:\s*wrap/.test(studio), "Studio actions should wrap");
+  assert(/\.studio-commandbar\s*\{[\s\S]*?overflow-x:\s*auto/.test(studio), "Studio command bar needs mobile overflow protection");
+  assert(/\.studio-menu-popover\s*\{[\s\S]*?min-width/.test(studio), "Studio command groups need explicit menu sizing");
 }
 
 async function stopServer(viteProcess) {

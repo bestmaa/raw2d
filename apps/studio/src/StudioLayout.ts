@@ -2,15 +2,17 @@ import type { StudioLayoutOptions, StudioLayerItem, StudioPropertyRow, StudioToo
 import type { StudioPropertyField } from "./StudioProperties.type";
 import type { StudioStatsPanelModel, StudioStatsRow } from "./StudioStats.type";
 import { renderStudioAssetPanel } from "./StudioAssetPanel";
+import { renderStudioCodeDock } from "./StudioCodeDock";
 import { studioRendererOptions } from "./StudioRenderer";
+import { renderStudioToolbar } from "./StudioToolbar";
 
 const tools: readonly StudioToolItem[] = [
-  { id: "select", label: "Select", shortcut: "V" },
-  { id: "rect", label: "Rect", shortcut: "R" },
-  { id: "circle", label: "Circle", shortcut: "C" },
-  { id: "line", label: "Line", shortcut: "L" },
-  { id: "text", label: "Text", shortcut: "T" },
-  { id: "sprite", label: "Sprite", shortcut: "S" }
+  { id: "select", label: "Select", shortcut: "V", icon: "↖" },
+  { id: "rect", label: "Rectangle", shortcut: "R", icon: "□" },
+  { id: "circle", label: "Circle", shortcut: "C", icon: "○" },
+  { id: "line", label: "Line", shortcut: "L", icon: "╱" },
+  { id: "text", label: "Text", shortcut: "T", icon: "T" },
+  { id: "sprite", label: "Image", shortcut: "S", icon: "▧" }
 ];
 
 const emptyLayers: readonly StudioLayerItem[] = [
@@ -18,28 +20,11 @@ const emptyLayers: readonly StudioLayerItem[] = [
   { id: "guide", label: "Workspace Guide", type: "Guide", visible: true }
 ];
 
-const arrangeActions = [
-  ["duplicate", "Duplicate"],
-  ["align-left", "Left"],
-  ["align-center", "Center"],
-  ["align-right", "Right"],
-  ["align-top", "Top"],
-  ["align-middle", "Middle"],
-  ["align-bottom", "Bottom"],
-  ["distribute-horizontal", "Distribute H"],
-  ["distribute-vertical", "Distribute V"],
-  ["snap-grid", "Snap"]
-] as const;
-
-const navigationActions = [
-  ["zoom-selection", "Zoom Selection"],
-  ["fit-scene", "Fit Scene"]
-] as const;
-
 function renderTool(tool: StudioToolItem): string {
   return `
-    <button class="studio-tool" type="button" data-tool="${tool.id}">
-      <span>${tool.label}</span>
+    <button class="studio-tool" type="button" data-tool="${tool.id}" title="${tool.label} (${tool.shortcut})">
+      <span class="studio-tool-icon" aria-hidden="true">${tool.icon}</span>
+      <span class="studio-tool-label">${tool.label}</span>
       <kbd>${tool.shortcut}</kbd>
     </button>
   `;
@@ -136,34 +121,10 @@ export function renderStudioLayout(options: StudioLayoutOptions): string {
 
   return `
     <section class="studio-shell" aria-label="Raw2D Studio">
-      <header class="studio-topbar">
-        <div>
-          <p class="studio-kicker">Raw2D Studio</p>
-          <h1>Editor workspace</h1>
-          <span class="studio-scene-name">${options.sceneName}</span>
-        </div>
-        <nav class="studio-actions" aria-label="Studio actions">
-          <button type="button">New</button>
-          <button type="button" data-action="sample-scene">Sample</button>
-          <button type="button" data-action="undo">Undo</button>
-          <button type="button" data-action="redo">Redo</button>
-          <button type="button" data-action="group">Group</button>
-          <button type="button" data-action="ungroup">Ungroup</button>
-          ${arrangeActions.map(([action, label]) => `<button type="button" data-action="${action}">${label}</button>`).join("")}
-          ${navigationActions.map(([action, label]) => `<button type="button" data-action="${action}">${label}</button>`).join("")}
-          <button type="button" data-action="copy-selection">Copy</button>
-          <button type="button" data-action="paste-selection">Paste</button>
-          <button type="button" data-action="save-scene">Save</button>
-          <button type="button" data-action="load-scene">Load</button>
-          <button type="button" data-action="export-png">Export</button>
-          <button type="button" data-action="copy-canvas-code">Copy Code</button>
-          <button type="button" data-action="copy-webgl-code">Copy WebGL</button>
-          <input type="file" accept="application/json,.json" data-scene-load-input hidden>
-        </nav>
-      </header>
+      ${renderStudioToolbar({ sceneName: options.sceneName, objectCount: options.objectCount })}
       <div class="studio-grid">
         <aside class="studio-panel studio-tools" aria-label="Tools">
-          <h2>Tools</h2>
+          <h2>Create</h2>
           <div class="studio-stack">${tools.map(renderTool).join("")}</div>
         </aside>
         <section class="studio-workspace" aria-label="Canvas workspace">
@@ -171,42 +132,43 @@ export function renderStudioLayout(options: StudioLayoutOptions): string {
             <span>Canvas workspace</span>
             <span>800 x 600</span>
           </div>
-          <div class="studio-canvas-placeholder">
+          <div class="studio-canvas-placeholder" data-testid="studio-workspace">
             <div class="studio-artboard">
               <canvas class="studio-canvas" width="800" height="600" tabindex="0" aria-label="Raw2D Studio canvas"></canvas>
-              <span>Raw2D canvas mount</span>
+              ${options.objectCount === 0 ? `<div class="studio-empty-state"><strong>Start creating</strong><span>Choose a shape, load the sample, or import an image.</span></div>` : ""}
             </div>
           </div>
+          ${renderStudioCodeDock({ code: options.generatedCode })}
           <footer class="studio-statusbar">
-            ${options.statusMessage} | ${options.rendererLabel} renderer | ${options.objectCount} objects
+            <span><i></i>${options.statusMessage}</span><span>${options.rendererLabel} renderer · ${options.objectCount} objects · 800 × 600</span>
           </footer>
         </section>
         <aside class="studio-panel studio-inspector" aria-label="Inspector">
-          <section>
-            <h2>Renderer</h2>
+          <details open>
+            <summary>Renderer</summary>
             <div class="studio-renderer-switch">${renderRendererSwitch(options.rendererLabel)}</div>
-          </section>
-          <section>
-            <h2>Stats</h2>
+          </details>
+          <details>
+            <summary>Performance</summary>
             ${renderStudioStatsPanel(options.stats)}
-          </section>
-          <section>
-            <h2>Navigation</h2>
+          </details>
+          <details>
+            <summary>Navigator</summary>
             ${renderMinimap(options.minimap)}
-          </section>
-          <section>
-            <h2>Assets</h2>
+          </details>
+          <details open>
+            <summary>Assets</summary>
             ${renderStudioAssetPanel(options.assets)}
-          </section>
-          <section>
-            <h2>Layers</h2>
+          </details>
+          <details open>
+            <summary>Layers</summary>
             <div class="studio-stack">${layers.map((layer) => renderLayer(layer, options.selectedLayerIds ?? (options.selectedLayerId ? [options.selectedLayerId] : []))).join("")}</div>
-          </section>
-          <section>
-            <h2>Properties</h2>
+          </details>
+          <details open>
+            <summary>Properties</summary>
             <div class="studio-stack">${options.properties.map(renderProperty).join("")}</div>
             <div class="studio-property-fields">${options.propertyFields.map(renderPropertyField).join("")}</div>
-          </section>
+          </details>
         </aside>
       </div>
     </section>

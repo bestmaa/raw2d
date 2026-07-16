@@ -46,6 +46,7 @@ import { reactBetaTopics } from "./DocReactBetaTopics";
 import { reactTopics } from "./DocReactTopics";
 import { reactReconcilerTopics } from "./DocReactReconcilerTopics";
 import { reactReadinessTopics } from "./DocReactReadinessTopics";
+import { recipeTopics } from "./DocRecipeTopics";
 import { renderOrderTopics } from "./DocRenderOrderTopics";
 import { releaseTopics } from "./DocReleaseTopics";
 import { releaseNotesTopics } from "./DocReleaseNotesTopics";
@@ -98,6 +99,14 @@ export const docGroups: readonly DocGroup[] = [
       ...glossaryTopics,
       ...licenseTopics
     ]
+  },
+  {
+    id: "practical-recipes",
+    label: "Practical Recipes",
+    description: "Complete scenes, interaction, React, and Studio-to-code workflows.",
+    hiLabel: "Practical Recipes",
+    hiDescription: "Complete scenes, interaction, React, aur Studio-to-code workflows.",
+    topics: recipeTopics
   },
   {
     id: "release-readiness",

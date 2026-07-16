@@ -4,6 +4,7 @@ import { findFirstDocSearchMatch, getDocSearchScore } from "./DocSearch";
 import { docGroups } from "./DocTopics";
 
 export interface DocSidebarOptions {
+  readonly activeTopicId: string;
   readonly language: DocLanguage;
   readonly searchTerm: string;
   readonly onSelect: (topic: DocTopic) => void;
@@ -28,13 +29,18 @@ export function createDocSidebarChildren(options: DocSidebarOptions): readonly H
 function createSidebarLinks(): HTMLElement {
   const wrapper = document.createElement("div");
   wrapper.className = "doc-sidebar-links";
-  wrapper.innerHTML = `<a href="/" class="doc-back">Canvas Preview</a><a href="/readme" class="doc-back">Readme Docs</a>`;
+  wrapper.innerHTML = `
+    <a href="/" class="doc-brand" aria-label="Raw2D home"><span>R2</span><strong>Raw2D</strong><small>Documentation</small></a>
+    <nav class="doc-product-links" aria-label="Raw2D products">
+      <a href="/examples/">Examples</a><a href="/studio">Studio</a><a href="/readme">Reference</a>
+    </nav>
+  `;
   return wrapper;
 }
 
 function createSidebarTitle(): HTMLElement {
   const title = document.createElement("h1");
-  title.textContent = "Raw2D Docs";
+  title.textContent = "Browse docs";
   return title;
 }
 
@@ -143,16 +149,19 @@ function createGroup(
   options: DocSidebarOptions,
   searchTerm: string
 ): { readonly element: HTMLElement; readonly count: number } {
-  const section = document.createElement("section");
+  const section = document.createElement("details");
+  const summary = document.createElement("summary");
   const title = document.createElement("h2");
   const description = document.createElement("p");
   let count = 0;
 
   section.className = "doc-nav-group";
+  section.open = Boolean(searchTerm) || group.id === "start-here" || group.topics.some((topic) => topic.id === options.activeTopicId);
   title.textContent = options.language === "hi" ? group.hiLabel : group.label;
   description.className = "doc-nav-group-description";
   description.textContent = options.language === "hi" ? group.hiDescription : group.description;
-  section.append(title, description);
+  summary.append(title, createGroupCount(group.topics.length));
+  section.append(summary, description);
 
   for (const topic of getRankedTopics(group, options.language, searchTerm)) {
 
@@ -161,6 +170,12 @@ function createGroup(
   }
 
   return { element: section, count };
+}
+
+function createGroupCount(count: number): HTMLElement {
+  const badge = document.createElement("span");
+  badge.textContent = String(count);
+  return badge;
 }
 
 function getRankedTopics(group: DocGroup, language: DocLanguage, searchTerm: string): readonly DocTopic[] {

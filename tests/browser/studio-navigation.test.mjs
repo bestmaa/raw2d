@@ -18,9 +18,10 @@ test("Studio navigation helpers load fit zoom and minimap workflows", async (t) 
   t.after(async () => stopServer(server.process));
   await waitForServer(server);
 
+  const toolbar = await fetchText("/studio/src/StudioToolbar.ts");
+  assert.match(toolbar, /"zoom-selection"/);
+  assert.match(toolbar, /"fit-scene"/);
   const layout = await fetchText("/studio/src/StudioLayout.ts");
-  assert.match(layout, /"zoom-selection"/);
-  assert.match(layout, /"fit-scene"/);
   assert.match(layout, /data-minimap/);
 
   const appActions = await fetchText("/studio/src/StudioAppActions.ts");

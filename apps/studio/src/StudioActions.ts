@@ -24,6 +24,7 @@ const arrangementActions: readonly StudioAction[] = [
 const navigationActions: readonly StudioAction[] = ["zoom-selection", "fit-scene"];
 
 export function bindStudioActions(options: StudioActionBindingOptions): void {
+  const newButton = options.root.querySelector<HTMLButtonElement>('[data-action="new-scene"]');
   const sampleButton = options.root.querySelector<HTMLButtonElement>('[data-action="sample-scene"]');
   const undoButton = options.root.querySelector<HTMLButtonElement>('[data-action="undo"]');
   const redoButton = options.root.querySelector<HTMLButtonElement>('[data-action="redo"]');
@@ -36,6 +37,10 @@ export function bindStudioActions(options: StudioActionBindingOptions): void {
   const copyWebGLButton = options.root.querySelector<HTMLButtonElement>('[data-action="copy-webgl-code"]');
   const groupButton = options.root.querySelector<HTMLButtonElement>('[data-action="group"]');
   const ungroupButton = options.root.querySelector<HTMLButtonElement>('[data-action="ungroup"]');
+
+  newButton?.addEventListener("click", () => {
+    options.onAction("new-scene");
+  });
 
   sampleButton?.addEventListener("click", () => {
     options.onAction("sample-scene");
@@ -119,6 +124,7 @@ export function createStudioActionObject(scene: StudioSceneState, action: Studio
       return addStudioTextObject({ scene });
     case "sprite":
       return addStudioSpriteObject({ scene });
+    case "new-scene":
     case "sample-scene":
     case "undo":
     case "redo":

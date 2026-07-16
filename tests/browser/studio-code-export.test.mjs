@@ -15,9 +15,9 @@ test("Studio code export wiring loads through browser server", async (t) => {
   t.after(async () => stopServer(server.process));
   await waitForServer(server);
 
-  const layout = await fetchText("/studio/src/StudioLayout.ts");
-  assert.match(layout, /data-action="copy-canvas-code"/);
-  assert.match(layout, /data-action="copy-webgl-code"/);
+  const toolbar = await fetchText("/studio/src/StudioToolbar.ts");
+  assert.match(toolbar, /"copy-canvas-code"/);
+  assert.match(toolbar, /"copy-webgl-code"/);
 
   const actions = await fetchText("/studio/src/StudioAppActions.ts");
   assert.match(actions, /copyStudioCanvasCode/);

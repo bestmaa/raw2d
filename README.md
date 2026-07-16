@@ -232,6 +232,10 @@ http://localhost:5174/doc
 
 Examples run at `http://localhost:5174/examples/canvas-basic/` and the other `examples/*/` paths.
 
+The integrated Raw2D Studio runs at `http://localhost:5174/studio`. It uses the same public Raw2D APIs as application code and keeps a live generated TypeScript view beside the visual scene.
+
+Start with the Docs quick paths for a first Canvas scene, practical interaction, React components, or the Studio-to-code workflow. Code examples are visible by default and the navigation groups can be collapsed as the reference grows.
+
 Quality checks: `npm test`, `npm run build:docs`, and `npm run pack:check`.
 
 ## Performance Roadmap

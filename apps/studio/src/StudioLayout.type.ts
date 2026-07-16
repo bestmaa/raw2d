@@ -7,6 +7,7 @@ export interface StudioToolItem {
   readonly id: string;
   readonly label: string;
   readonly shortcut: string;
+  readonly icon: string;
 }
 
 export interface StudioLayerItem {
@@ -27,6 +28,7 @@ export interface StudioLayoutOptions {
   readonly sceneName: string;
   readonly statusMessage: string;
   readonly objectCount: number;
+  readonly generatedCode: string;
   readonly layers: readonly StudioLayerItem[];
   readonly properties: readonly StudioPropertyRow[];
   readonly propertyFields: readonly StudioPropertyField[];

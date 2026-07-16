@@ -76,9 +76,9 @@ async function assertStudioEditingRoute() {
   const html = await fetchText("/studio/");
   assert.match(html, /studio-root/);
 
-  const layout = await fetchText("/studio/src/StudioLayout.ts");
-  assert.match(layout, /data-action="undo"/);
-  assert.match(layout, /data-action="redo"/);
+  const toolbar = await fetchText("/studio/src/StudioToolbar.ts");
+  assert.match(toolbar, /button\("undo"/);
+  assert.match(toolbar, /button\("redo"/);
 
   const app = await fetchText("/studio/src/StudioApp.ts");
   assert.match(app, /applyStudioHistoryCommand/);

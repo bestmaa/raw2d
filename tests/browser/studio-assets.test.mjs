@@ -23,7 +23,7 @@ test("Studio asset workflow loads import, Sprite binding, save, and reload warni
 
   const layout = await fetchText("/studio/src/StudioLayout.ts");
   assert.match(layout, /renderStudioAssetPanel/);
-  assert.match(layout, /<h2>Assets<\/h2>/);
+  assert.match(layout, /<summary>Assets<\/summary>/);
 
   const panel = await fetchText("/studio/src/StudioAssetPanel.ts");
   assert.match(panel, /data-asset-action="import"/);

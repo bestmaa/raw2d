@@ -1,5 +1,15 @@
 # Raw2D Release Notes
 
+## v1.26.0 - Integrated Product Experience
+
+Raw2D v1.26.0 connects the engine, documentation, practical recipes, and visual Studio into one cohesive product.
+
+- Replaced the public `/studio` placeholder with the complete Raw2D Studio while keeping its standalone build.
+- Redesigned documentation around collapsible navigation, beginner paths, visible code, quick starts, and responsive reading.
+- Redesigned Studio as a compact professional workspace with grouped tools, responsive panels, project status, and a live generated-code dock.
+- Added practical Canvas, interaction, React, and Studio-to-code recipes with focused regression coverage.
+- Updated all published packages together to `1.26.0` and refreshed the verified build toolchain.
+
 ## v1.25.5 - Raw2D v1 Candidate
 
 Raw2D v1.25.5 is the Phase 33 release candidate and publish pass for the v1 hardening line.

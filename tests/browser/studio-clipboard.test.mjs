@@ -14,9 +14,9 @@ test("Studio clipboard format and paste wiring load through browser smoke", asyn
   t.after(async () => stopServer(server.process));
   await waitForServer(server);
 
-  const layout = await fetchText("/studio/src/StudioLayout.ts");
-  assert.match(layout, /data-action="copy-selection"/);
-  assert.match(layout, /data-action="paste-selection"/);
+  const toolbar = await fetchText("/studio/src/StudioToolbar.ts");
+  assert.match(toolbar, /button\("copy-selection"/);
+  assert.match(toolbar, /button\("paste-selection"/);
 
   const actions = await fetchText("/studio/src/StudioAppActions.ts");
   assert.match(actions, /onCopySelection/);
