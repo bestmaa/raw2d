@@ -73,6 +73,37 @@ test("RenderPipeline preserves Group2D child hierarchy", () => {
   assert.deepEqual(groupItem.children.map((item) => item.parentId), [group.id, group.id]);
 });
 
+test("RenderPipeline remains finite after a rejected Group2D cycle", () => {
+  const scene = new Scene();
+  const outer = new Group2D({ name: "outer" });
+  const inner = new Group2D({ name: "inner" });
+  const rect = new Rect({ name: "rect", width: 20, height: 20 });
+
+  outer.add(inner);
+  inner.add(rect);
+  assert.throws(() => inner.add(outer), /parent cycle/);
+  scene.add(outer);
+
+  const renderList = new RenderPipeline().build({ scene });
+
+  assert.deepEqual(renderList.getFlatItems().map((item) => item.object.name), ["outer", "inner", "rect"]);
+});
+
+test("RenderPipeline reports a descriptive error for a corrupted group cycle", () => {
+  const scene = new Scene();
+  const outer = new Group2D({ name: "outer" });
+  const inner = new Group2D({ name: "inner" });
+
+  outer.add(inner);
+  scene.add(outer);
+  inner.getChildren().push(outer);
+
+  assert.throws(
+    () => new RenderPipeline().build({ scene }),
+    /RenderPipeline detected an Object2D parent cycle/
+  );
+});
+
 test("RenderPipeline filters hidden, custom-filtered, and culled objects", () => {
   const scene = new Scene();
   const camera = new Camera2D();

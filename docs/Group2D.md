@@ -23,6 +23,13 @@ import { BasicMaterial, Camera2D, Canvas, Circle, Group2D, Rect, Scene } from "r
 
 const scene = new Scene();
 const camera = new Camera2D();
+const canvasElement = document.querySelector<HTMLCanvasElement>("#scene");
+
+if (!canvasElement) {
+  throw new Error("Canvas element not found.");
+}
+
+const raw2dCanvas = new Canvas({ canvas: canvasElement, width: 640, height: 360 });
 const group = new Group2D({
   x: 220,
   y: 140,
@@ -73,6 +80,15 @@ group.clear();
 
 Adding the same child twice does not duplicate it.
 
+Each object has one explicit owner. Remove a child from its current scene or group before adding it elsewhere:
+
+```ts
+firstGroup.remove(rect);
+secondGroup.add(rect);
+```
+
+Raw2D rejects multi-parent ownership and indirect group cycles with a clear error instead of leaving the scene graph inconsistent.
+
 ## Child Render Order
 
 Children follow the same `zIndex` rule as scene objects:
@@ -95,12 +111,13 @@ group.add(backPart);
 - group transform
 - recursive Canvas rendering
 - child `zIndex` sorting
+- lifecycle parent references
+- single-parent ownership and cycle prevention
 
 The next deeper parts are intentionally separate:
 
 - group-aware bounds
 - group-aware hit testing
 - group-aware culling
-- parent references
 
 Keeping those separate keeps the MVP readable and avoids mixing rendering, picking, and bounds logic into the data object.

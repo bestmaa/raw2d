@@ -34,3 +34,35 @@ test("Group2D cannot add itself", () => {
 
   assert.throws(() => group.add(group), /cannot add itself/);
 });
+
+test("Group2D rejects indirect parent cycles without changing the hierarchy", () => {
+  const outer = new Group2D({ name: "outer" });
+  const middle = new Group2D({ name: "middle" });
+  const inner = new Group2D({ name: "inner" });
+
+  outer.add(middle);
+  middle.add(inner);
+
+  assert.throws(() => inner.add(outer), /parent cycle/);
+  assert.deepEqual(outer.getChildren(), [middle]);
+  assert.deepEqual(middle.getChildren(), [inner]);
+  assert.deepEqual(inner.getChildren(), []);
+});
+
+test("Group2D requires explicit removal before reparenting a child", () => {
+  const first = new Group2D({ name: "first" });
+  const second = new Group2D({ name: "second" });
+  const rect = new Rect({ width: 20, height: 20 });
+
+  first.add(rect);
+
+  assert.throws(() => second.add(rect), /Remove it from its current parent/);
+  assert.deepEqual(first.getChildren(), [rect]);
+  assert.deepEqual(second.getChildren(), []);
+
+  first.remove(rect);
+  second.add(rect);
+
+  assert.deepEqual(first.getChildren(), []);
+  assert.deepEqual(second.getChildren(), [rect]);
+});

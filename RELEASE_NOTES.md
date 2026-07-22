@@ -1,5 +1,16 @@
 # Raw2D Release Notes
 
+## v1.26.1 - Runtime Integrity Fixes
+
+Raw2D v1.26.1 makes scene ownership and WebGL static batching safer without hiding either pipeline.
+
+- Group hierarchies reject indirect cycles, and the render pipeline reports corrupted custom cycles instead of overflowing the stack.
+- Scene and group attachments now enforce one explicit parent and require remove-before-add reparenting.
+- WebGL static cache keys now include each render item's world transform, so moving a parent cannot reuse stale child vertices.
+- Vite and docs-audit paths now use file-URL conversion that works on Windows, WSL shares, and POSIX builds.
+- Group2D docs now show a complete Canvas setup and document lifecycle ownership rules.
+- Every published Raw2D package and internal Raw2D dependency pin is aligned at `1.26.1`.
+
 ## v1.26.0 - Integrated Product Experience
 
 Raw2D v1.26.0 connects the engine, documentation, practical recipes, and visual Studio into one cohesive product.

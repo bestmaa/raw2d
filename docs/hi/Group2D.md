@@ -15,6 +15,8 @@ Jab aap Raw2D project me grouped transforms se related kaam kar rahe ho, tab is 
 - Objects data aur behavior rakhte hain; drawing renderer ka kaam hai.
 - Canvas stable reference renderer hai.
 - WebGL batch-first performance path hai.
+- Ek object ka ek hi scene ya group parent ho sakta hai. Reparent karne se pehle current parent se `remove()` karein.
+- `Group2D` indirect cycles reject karta hai, isliye render pipeline recursive loop me nahi phasti.
 - Code examples me API names English me hi rakhe gaye hain.
 
 ## English Reference

@@ -8,9 +8,18 @@ import type {
 const lifecycleStates = new WeakMap<Object2D, Object2DLifecycleState>();
 
 export function attachObject2D(options: AttachObject2DOptions): void {
+  const current = getObject2DLifecycleState(options.object);
+
+  if (current.parent && current.parent !== options.parent) {
+    throw new Error(
+      `Object2D "${options.object.id}" already belongs to parent "${current.parent.id}". ` +
+      "Remove it from its current parent before adding it to another parent."
+    );
+  }
+
   lifecycleStates.set(options.object, {
     parent: options.parent,
-    disposed: getObject2DLifecycleState(options.object).disposed
+    disposed: current.disposed
   });
   options.object.markDirty();
 }

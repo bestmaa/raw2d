@@ -1,6 +1,6 @@
 import { Sprite } from "raw2d-sprite";
 import { Text2D } from "raw2d-text";
-import type { Object2D } from "raw2d-core";
+import type { Object2D, RenderItem } from "raw2d-core";
 import { isWebGLTextureDisposed } from "./isWebGLTextureDisposed.js";
 import type {
   WebGLStaticRunIdentity,
@@ -19,7 +19,7 @@ export function createWebGLStaticRunKey(options: WebGLStaticRunKeyOptions): WebG
   const cameraKey = `${options.camera.x},${options.camera.y},${options.camera.zoom}`;
   const viewportKey = `${options.width},${options.height}`;
   const curveKey = `curves:${options.curveSegments ?? "default"}`;
-  const objectKeys = options.run.items.map((item) => createObjectKey(item.object, options)).join("|");
+  const objectKeys = options.run.items.map((item) => createObjectKey(item, options)).join("|");
 
   return {
     runId,
@@ -27,10 +27,13 @@ export function createWebGLStaticRunKey(options: WebGLStaticRunKeyOptions): WebG
   };
 }
 
-function createObjectKey(object: Object2D, options: WebGLStaticRunKeyOptions): string {
+function createObjectKey(item: RenderItem<Object2D>, options: WebGLStaticRunKeyOptions): string {
+  const { object } = item;
+
   return [
     object.id,
     object.version,
+    `world:${item.worldMatrix.getElements().join(",")}`,
     getMaterialVersion(object),
     getSpriteTextureKey(object, options),
     getSpriteFrameKey(object),
