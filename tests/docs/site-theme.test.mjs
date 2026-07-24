@@ -64,4 +64,5 @@ test("every example page loads the shared persistent theme", () => {
   }
   assert.match(viteConfig, /examples\/index\.html/);
   assert.match(viteConfig, /examples\/react-fiber-basic\/index\.html/);
+  assert.match(viteConfig, /"raw2d-react": new URL\("\.\/packages\/react\/src\/index\.ts"/);
 });
