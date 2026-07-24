@@ -8,6 +8,7 @@ export default defineConfig({
       "raw2d-core": new URL("./packages/core/src/index.ts", import.meta.url).pathname,
       "raw2d-effects": new URL("./packages/effects/src/index.ts", import.meta.url).pathname,
       "raw2d-interaction": new URL("./packages/interaction/src/index.ts", import.meta.url).pathname,
+      "raw2d-mcp": new URL("./packages/mcp/src/index.ts", import.meta.url).pathname,
       "raw2d-react": new URL("./packages/react/src/index.ts", import.meta.url).pathname,
       "raw2d-react-fiber": new URL("./packages/react-fiber/src/index.ts", import.meta.url).pathname,
       "raw2d-sprite": new URL("./packages/sprite/src/index.ts", import.meta.url).pathname,
