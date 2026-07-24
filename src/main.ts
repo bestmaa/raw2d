@@ -3,6 +3,7 @@ import "./home.css";
 import "./docs.css";
 import "./docs-modern.css";
 import "./site-theme.css";
+import "./doc-reading-controls.css";
 import "./visual-pages-theme.css";
 import { initializeSiteTheme, mountSiteThemeControl } from "./SiteTheme";
 
