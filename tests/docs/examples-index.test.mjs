@@ -23,9 +23,11 @@ test("examples index links core example routes", () => {
 
 test("examples index uses shared example styles", () => {
   assert.match(index, /shared\/example\.css/);
+  assert.match(index, /shared\/example-theme\.ts/);
   assert.match(index, /src="\.\/main\.ts"/);
   assert.match(css, /\.example-shell/);
   assert.match(css, /\.example-card/);
+  assert.match(css, /--site-accent: #0169cc/);
 });
 
 test("browser smoke covers examples index route", () => {

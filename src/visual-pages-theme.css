@@ -1,0 +1,78 @@
+.visual-test-page {
+  padding-top: 82px;
+  font-size: 17px;
+}
+
+.visual-test-page > p {
+  color: var(--site-muted);
+  font-size: 18px;
+}
+
+.visual-test-card {
+  margin: 16px 0;
+  padding: 18px;
+  border: 1px solid var(--site-border);
+  border-radius: 14px;
+  background: var(--site-surface);
+}
+
+.visual-test-page > section.visual-test-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+}
+
+.benchmark-control {
+  display: grid;
+  min-width: 150px;
+  gap: 6px;
+}
+
+.benchmark-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.benchmark-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.visual-test-card canvas,
+.visual-test-page > canvas,
+.cdn-smoke-page canvas {
+  max-width: 100%;
+  border: 1px solid var(--site-border);
+}
+
+.visual-test-card button,
+.visual-test-card input,
+.visual-test-card select {
+  border: 1px solid var(--site-border);
+  border-radius: 8px;
+  background: var(--site-surface-raised);
+  color: var(--site-foreground);
+}
+
+.visual-test-card button {
+  padding: 8px 11px;
+}
+
+.visual-test-card button:hover {
+  border-color: var(--site-accent);
+}
+
+.cdn-smoke-page .doc-content {
+  min-height: 100vh;
+  padding-top: 82px;
+}
+
+@media (max-width: 640px) {
+  .visual-test-page,
+  .cdn-smoke-page .doc-content {
+    padding-top: 76px;
+  }
+}

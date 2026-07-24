@@ -34,6 +34,7 @@ function createSidebarLinks(): HTMLElement {
     <nav class="doc-product-links" aria-label="Raw2D products">
       <a href="/examples/">Examples</a><a href="/studio">Studio</a><a href="/readme">Reference</a>
     </nav>
+    <div data-site-theme-mount></div>
   `;
   return wrapper;
 }

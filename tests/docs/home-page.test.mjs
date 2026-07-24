@@ -5,7 +5,7 @@ import test from "node:test";
 const main = readFileSync("src/main.ts", "utf8");
 const page = readFileSync("src/pages/HomePage.ts", "utf8");
 const demo = readFileSync("src/pages/HomeDemo.ts", "utf8");
-const theme = readFileSync("src/pages/HomeTheme.ts", "utf8");
+const theme = readFileSync("src/SiteTheme.ts", "utf8");
 const styles = readFileSync("src/home.css", "utf8");
 
 test("home route presents Raw2D's transparent modular identity", () => {
@@ -40,8 +40,7 @@ test("home demo renders with Raw2D and supports text alignment", () => {
 });
 
 test("home page uses the Codex palette with persistent dark and light themes", () => {
-  assert.match(page, /data-home-theme="dark"/);
-  assert.match(page, /data-home-theme="light"/);
+  assert.match(page, /data-site-theme-mount/);
   assert.match(theme, /prefers-color-scheme: light/);
   assert.match(theme, /localStorage\.setItem/);
   assert.match(theme, /meta\[name="theme-color"\]/);

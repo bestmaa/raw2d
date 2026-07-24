@@ -1,5 +1,5 @@
 import { mountHomeDemo } from "./HomeDemo";
-import { mountHomeTheme } from "./HomeTheme";
+import { getSiteTheme, onSiteThemeChange } from "../SiteTheme";
 
 export function renderHomePage(root: HTMLElement): void {
   document.title = "Raw2D — Transparent, modular 2D rendering";
@@ -11,10 +11,7 @@ export function renderHomePage(root: HTMLElement): void {
           <a href="/doc">Docs</a><a href="/examples/">Examples</a><a href="/benchmark">Benchmarks</a><a href="/examples/webgl-pipeline">Pipeline</a>
         </nav>
         <div class="home-header-actions">
-          <div class="home-theme-switch" role="group" aria-label="Color theme">
-            <button type="button" data-home-theme="dark" aria-pressed="false">Dark</button>
-            <button type="button" data-home-theme="light" aria-pressed="false">Light</button>
-          </div>
+          <div class="home-theme-switch" data-site-theme-mount></div>
           <a class="home-header-cta" href="/studio">Open Studio <span aria-hidden="true">↗</span></a>
         </div>
       </header>
@@ -70,5 +67,6 @@ export function renderHomePage(root: HTMLElement): void {
     </main>
   `;
   const updateDemoTheme = mountHomeDemo(root);
-  mountHomeTheme(root, updateDemoTheme);
+  updateDemoTheme(getSiteTheme());
+  onSiteThemeChange(updateDemoTheme);
 }

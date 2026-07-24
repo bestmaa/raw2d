@@ -16,6 +16,24 @@ export default defineConfig({
   },
   build: {
     emptyOutDir: true,
-    outDir: "dist"
+    outDir: "dist",
+    rollupOptions: {
+      input: [
+        new URL("./index.html", import.meta.url).pathname,
+        new URL("./examples/index.html", import.meta.url).pathname,
+        new URL("./examples/camera-controls/index.html", import.meta.url).pathname,
+        new URL("./examples/canvas-basic/index.html", import.meta.url).pathname,
+        new URL("./examples/effects-basic/index.html", import.meta.url).pathname,
+        new URL("./examples/interaction-basic/index.html", import.meta.url).pathname,
+        new URL("./examples/mcp-scene/index.html", import.meta.url).pathname,
+        new URL("./examples/react-basic/index.html", import.meta.url).pathname,
+        new URL("./examples/react-fiber-basic/index.html", import.meta.url).pathname,
+        new URL("./examples/shape-path/index.html", import.meta.url).pathname,
+        new URL("./examples/showcase/index.html", import.meta.url).pathname,
+        new URL("./examples/sprite-atlas/index.html", import.meta.url).pathname,
+        new URL("./examples/text-basic/index.html", import.meta.url).pathname,
+        new URL("./examples/webgl-basic/index.html", import.meta.url).pathname
+      ]
+    }
   }
 });

@@ -1,11 +1,12 @@
 import { BasicMaterial, Camera2D, Canvas, Circle, Line, Rect, Scene, Text2D } from "raw2d";
-import type { HomeTextAlignment, HomeTheme } from "./HomePage.type";
+import type { SiteTheme } from "../SiteTheme.type";
+import type { HomeTextAlignment } from "./HomePage.type";
 
 const width = 720;
 const height = 430;
 const frame = { left: 150, right: 570, top: 148, bottom: 270 } as const;
 
-export function mountHomeDemo(root: HTMLElement): (theme: HomeTheme) => void {
+export function mountHomeDemo(root: HTMLElement): (theme: SiteTheme) => void {
   const canvas = root.querySelector<HTMLCanvasElement>("[data-home-canvas]");
   const code = root.querySelector<HTMLElement>("[data-home-code]");
   const buttons = root.querySelectorAll<HTMLButtonElement>("[data-home-align]");
@@ -16,7 +17,7 @@ export function mountHomeDemo(root: HTMLElement): (theme: HomeTheme) => void {
   }
 
   let activeAlignment: HomeTextAlignment = "center";
-  let activeTheme: HomeTheme = "dark";
+  let activeTheme: SiteTheme = "dark";
 
   const render = (alignment: HomeTextAlignment): void => {
     activeAlignment = alignment;
@@ -36,7 +37,7 @@ export function mountHomeDemo(root: HTMLElement): (theme: HomeTheme) => void {
   installButton?.addEventListener("click", () => void copyInstallCommand(root));
   render(activeAlignment);
 
-  return (theme: HomeTheme): void => {
+  return (theme: SiteTheme): void => {
     activeTheme = theme;
     render(activeAlignment);
   };
@@ -53,7 +54,7 @@ async function copyInstallCommand(root: HTMLElement): Promise<void> {
   }
 }
 
-function renderScene(canvas: HTMLCanvasElement, alignment: HomeTextAlignment, theme: HomeTheme): void {
+function renderScene(canvas: HTMLCanvasElement, alignment: HomeTextAlignment, theme: SiteTheme): void {
   const foreground = theme === "light" ? "#0d0d0d" : "#fcfcfc";
   const background = theme === "light" ? "#ffffff" : "#111111";
   const gridColor = theme === "light" ? "rgba(13, 13, 13, 0.08)" : "rgba(252, 252, 252, 0.1)";

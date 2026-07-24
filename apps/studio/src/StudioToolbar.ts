@@ -19,6 +19,7 @@ export function renderStudioToolbar(options: StudioToolbarOptions): string {
         <span class="studio-brand-mark">R2</span>
         <span><strong>Raw2D Studio</strong><small>${options.sceneName} · ${options.objectCount} objects</small></span>
       </a>
+      <div class="studio-theme-slot" data-site-theme-mount></div>
       <nav class="studio-primary-actions" aria-label="Project actions">
         ${button("new-scene", "New", "⌘N")}
         ${button("sample-scene", "Sample")}

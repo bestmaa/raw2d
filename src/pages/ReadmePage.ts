@@ -51,7 +51,7 @@ function createSidebarChildren(
   const nav = document.createElement("nav");
 
   header.className = "readme-sidebar-header";
-  header.innerHTML = `<a href="/" class="doc-back">Canvas Preview</a><a href="/doc" class="doc-back">Interactive Docs</a><h1>Raw2D Readme</h1>`;
+  header.innerHTML = `<a href="/" class="doc-back">Home</a><a href="/doc" class="doc-back">Interactive Docs</a><div data-site-theme-mount></div><h1>Raw2D Readme</h1>`;
   header.append(createLanguageControl(language, onLanguage));
   nav.className = "readme-nav";
 

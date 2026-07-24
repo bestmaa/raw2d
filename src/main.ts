@@ -2,6 +2,9 @@ import "./style.css";
 import "./home.css";
 import "./docs.css";
 import "./docs-modern.css";
+import "./site-theme.css";
+import "./visual-pages-theme.css";
+import { initializeSiteTheme, mountSiteThemeControl } from "./SiteTheme";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 
@@ -9,7 +12,13 @@ if (!app) {
   throw new Error("App root not found.");
 }
 
-void renderRoute(app);
+initializeSiteTheme();
+void renderApp(app);
+
+async function renderApp(root: HTMLElement): Promise<void> {
+  await renderRoute(root);
+  mountSiteThemeControl(root);
+}
 
 async function renderRoute(root: HTMLElement): Promise<void> {
   if (window.location.pathname === "/doc") {
