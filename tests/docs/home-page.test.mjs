@@ -5,6 +5,7 @@ import test from "node:test";
 const main = readFileSync("src/main.ts", "utf8");
 const page = readFileSync("src/pages/HomePage.ts", "utf8");
 const demo = readFileSync("src/pages/HomeDemo.ts", "utf8");
+const theme = readFileSync("src/pages/HomeTheme.ts", "utf8");
 const styles = readFileSync("src/home.css", "utf8");
 
 test("home route presents Raw2D's transparent modular identity", () => {
@@ -36,4 +37,18 @@ test("home demo renders with Raw2D and supports text alignment", () => {
   assert.match(demo, /data-home-align/);
   assert.match(styles, /@media \(max-width: 680px\)/);
   assert.match(styles, /prefers-reduced-motion/);
+});
+
+test("home page uses the Codex palette with persistent dark and light themes", () => {
+  assert.match(page, /data-home-theme="dark"/);
+  assert.match(page, /data-home-theme="light"/);
+  assert.match(theme, /prefers-color-scheme: light/);
+  assert.match(theme, /localStorage\.setItem/);
+  assert.match(theme, /meta\[name="theme-color"\]/);
+  assert.match(styles, /--home-accent: #0169cc/);
+  assert.match(styles, /--home-background: #111111/);
+  assert.match(styles, /--home-foreground: #fcfcfc/);
+  assert.match(styles, /--home-background: #ffffff/);
+  assert.match(styles, /--home-foreground: #0d0d0d/);
+  assert.match(styles, /font-size: 20px/);
 });

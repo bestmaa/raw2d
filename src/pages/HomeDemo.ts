@@ -1,11 +1,11 @@
 import { BasicMaterial, Camera2D, Canvas, Circle, Line, Rect, Scene, Text2D } from "raw2d";
-import type { HomeTextAlignment } from "./HomePage.type";
+import type { HomeTextAlignment, HomeTheme } from "./HomePage.type";
 
 const width = 720;
 const height = 430;
 const frame = { left: 150, right: 570, top: 148, bottom: 270 } as const;
 
-export function mountHomeDemo(root: HTMLElement): void {
+export function mountHomeDemo(root: HTMLElement): (theme: HomeTheme) => void {
   const canvas = root.querySelector<HTMLCanvasElement>("[data-home-canvas]");
   const code = root.querySelector<HTMLElement>("[data-home-code]");
   const buttons = root.querySelectorAll<HTMLButtonElement>("[data-home-align]");
@@ -15,8 +15,12 @@ export function mountHomeDemo(root: HTMLElement): void {
     throw new Error("Raw2D home demo is incomplete.");
   }
 
+  let activeAlignment: HomeTextAlignment = "center";
+  let activeTheme: HomeTheme = "dark";
+
   const render = (alignment: HomeTextAlignment): void => {
-    renderScene(canvas, alignment);
+    activeAlignment = alignment;
+    renderScene(canvas, activeAlignment, activeTheme);
     code.textContent = createCodeExample(alignment);
     buttons.forEach((button) => {
       const isActive = button.dataset.homeAlign === alignment;
@@ -30,7 +34,12 @@ export function mountHomeDemo(root: HTMLElement): void {
     button.addEventListener("click", () => render(readAlignment(button.dataset.homeAlign)));
   });
   installButton?.addEventListener("click", () => void copyInstallCommand(root));
-  render("center");
+  render(activeAlignment);
+
+  return (theme: HomeTheme): void => {
+    activeTheme = theme;
+    render(activeAlignment);
+  };
 }
 
 async function copyInstallCommand(root: HTMLElement): Promise<void> {
@@ -44,11 +53,14 @@ async function copyInstallCommand(root: HTMLElement): Promise<void> {
   }
 }
 
-function renderScene(canvas: HTMLCanvasElement, alignment: HomeTextAlignment): void {
-  const renderer = new Canvas({ canvas, width, height, pixelRatio: 1, backgroundColor: "#0a0d14" });
+function renderScene(canvas: HTMLCanvasElement, alignment: HomeTextAlignment, theme: HomeTheme): void {
+  const foreground = theme === "light" ? "#0d0d0d" : "#fcfcfc";
+  const background = theme === "light" ? "#ffffff" : "#111111";
+  const gridColor = theme === "light" ? "rgba(13, 13, 13, 0.08)" : "rgba(252, 252, 252, 0.1)";
+  const renderer = new Canvas({ canvas, width, height, pixelRatio: 1, backgroundColor: background });
   const scene = new Scene();
   const camera = new Camera2D();
-  const grid = new BasicMaterial({ strokeColor: "rgba(148, 163, 184, 0.12)", lineWidth: 1 });
+  const grid = new BasicMaterial({ strokeColor: gridColor, lineWidth: 1 });
 
   for (let x = 0; x <= width; x += 60) {
     scene.add(new Line({ endX: x, endY: height, startX: x, startY: 0, material: grid }));
@@ -57,8 +69,8 @@ function renderScene(canvas: HTMLCanvasElement, alignment: HomeTextAlignment): v
     scene.add(new Line({ endX: width, endY: y, startX: 0, startY: y, material: grid }));
   }
 
-  scene.add(new Circle({ x: 105, y: 80, radius: 40, material: new BasicMaterial({ fillColor: "#22d3ee" }) }));
-  scene.add(new Rect({ x: 545, y: 315, width: 100, height: 64, rotation: -0.12, material: new BasicMaterial({ fillColor: "#8b5cf6" }) }));
+  scene.add(new Circle({ x: 105, y: 80, radius: 40, material: new BasicMaterial({ fillColor: "#0169cc" }) }));
+  scene.add(new Rect({ x: 545, y: 315, width: 100, height: 64, rotation: -0.12, material: new BasicMaterial({ fillColor: foreground }) }));
   addSelection(scene);
   scene.add(new Text2D({
     x: alignment === "left" ? 184 : alignment === "right" ? 536 : 360,
@@ -68,7 +80,7 @@ function renderScene(canvas: HTMLCanvasElement, alignment: HomeTextAlignment): v
     align: alignment,
     baseline: "middle",
     origin: alignment,
-    material: new BasicMaterial({ fillColor: "#f8fafc" })
+    material: new BasicMaterial({ fillColor: foreground })
   }));
 
   renderer.render(scene, camera);
@@ -77,8 +89,8 @@ function renderScene(canvas: HTMLCanvasElement, alignment: HomeTextAlignment): v
 }
 
 function addSelection(scene: Scene): void {
-  const border = new BasicMaterial({ strokeColor: "#facc15", lineWidth: 2 });
-  const handle = new BasicMaterial({ fillColor: "#facc15" });
+  const border = new BasicMaterial({ strokeColor: "#0169cc", lineWidth: 2 });
+  const handle = new BasicMaterial({ fillColor: "#0169cc" });
 
   scene.add(new Line({ startX: frame.left, startY: frame.top, endX: frame.right, endY: frame.top, material: border }));
   scene.add(new Line({ startX: frame.right, startY: frame.top, endX: frame.right, endY: frame.bottom, material: border }));
