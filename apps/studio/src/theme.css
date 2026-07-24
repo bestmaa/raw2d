@@ -37,6 +37,8 @@
 .studio-tools h2,
 .studio-tool-label,
 .studio-layer small,
+.studio-interaction-help,
+.studio-interaction-toggle small,
 .studio-property,
 .studio-property-field,
 .studio-stat-row,
@@ -127,8 +129,21 @@
 }
 
 .studio-property,
+.studio-interaction-toggle,
 .studio-stat-row {
   border-color: var(--site-border);
+}
+
+.studio-interaction-toggle {
+  background: var(--site-surface-raised);
+}
+
+.studio-interaction-toggle strong {
+  color: var(--site-foreground);
+}
+
+.studio-interaction-toggle input {
+  accent-color: var(--site-accent);
 }
 
 .studio-property-field input {

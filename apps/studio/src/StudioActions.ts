@@ -33,7 +33,7 @@ export function bindStudioActions(options: StudioActionBindingOptions): void {
   const exportButton = options.root.querySelector<HTMLButtonElement>('[data-action="export-png"]');
   const copySelectionButton = options.root.querySelector<HTMLButtonElement>('[data-action="copy-selection"]');
   const pasteSelectionButton = options.root.querySelector<HTMLButtonElement>('[data-action="paste-selection"]');
-  const copyCanvasButton = options.root.querySelector<HTMLButtonElement>('[data-action="copy-canvas-code"]');
+  const copyCanvasButtons = options.root.querySelectorAll<HTMLButtonElement>('[data-action="copy-canvas-code"]');
   const copyWebGLButton = options.root.querySelector<HTMLButtonElement>('[data-action="copy-webgl-code"]');
   const groupButton = options.root.querySelector<HTMLButtonElement>('[data-action="group"]');
   const ungroupButton = options.root.querySelector<HTMLButtonElement>('[data-action="ungroup"]');
@@ -74,9 +74,11 @@ export function bindStudioActions(options: StudioActionBindingOptions): void {
     options.onAction("paste-selection");
   });
 
-  copyCanvasButton?.addEventListener("click", () => {
-    options.onAction("copy-canvas-code");
-  });
+  for (const copyCanvasButton of copyCanvasButtons) {
+    copyCanvasButton.addEventListener("click", () => {
+      options.onAction("copy-canvas-code");
+    });
+  }
 
   copyWebGLButton?.addEventListener("click", () => {
     options.onAction("copy-webgl-code");
