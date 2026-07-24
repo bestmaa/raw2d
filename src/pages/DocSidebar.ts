@@ -40,7 +40,7 @@ function createSidebarLinks(): HTMLElement {
     </nav>
   `;
   controls.className = "doc-top-controls";
-  themeMount.dataset.siteThemeMount = "true";
+  themeMount.setAttribute("data-site-theme-mount", "true");
   controls.append(themeMount, createDocFontSizeControl());
   wrapper.append(controls);
   return wrapper;
