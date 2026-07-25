@@ -15,7 +15,11 @@ export function renderSprites(sprites, options = {}) {
   }
 
   renderer.render(scene, new Camera2D(), options);
-  return renderer.getStats();
+  const stats = renderer.getStats();
+
+  scene.clear();
+  renderer.dispose();
+  return stats;
 }
 
 export function createTexture(width, height) {

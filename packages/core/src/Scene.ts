@@ -19,8 +19,8 @@ export class Scene implements SceneLike {
 
   public add(object: SceneObject): this {
     if (!this.objects.includes(object)) {
-      this.objects.push(object);
       attachObject2D({ object, parent: this });
+      this.objects.push(object);
     }
 
     return this;

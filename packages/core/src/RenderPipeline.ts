@@ -28,6 +28,7 @@ interface BuildContext<TObject extends Object2D> {
   readonly filter?: RenderObjectFilter<TObject>;
   readonly cullBounds: Rectangle | null;
   readonly stats: MutableStats;
+  readonly ancestors: Set<TObject>;
   order: number;
 }
 
@@ -60,6 +61,7 @@ export class RenderPipeline<TObject extends Object2D = Object2D> {
       filter: options.filter ?? this.defaultFilter,
       cullBounds: createCullBounds(options),
       stats: { total: 0, accepted: 0, hidden: 0, filtered: 0, culled: 0 },
+      ancestors: new Set<TObject>(),
       order: 0
     };
   }
@@ -83,7 +85,21 @@ export class RenderPipeline<TObject extends Object2D = Object2D> {
     const items: RenderItem<TObject>[] = [];
 
     for (const object of sortedObjects) {
+      const isGroup = object instanceof Group2D;
+
+      if (isGroup && context.ancestors.has(object)) {
+        throw new Error(`RenderPipeline detected an Object2D parent cycle at "${object.id}".`);
+      }
+
+      if (isGroup) {
+        context.ancestors.add(object);
+      }
+
       const item = this.createItem(object, parentId, depth, parentMatrix, context);
+
+      if (isGroup) {
+        context.ancestors.delete(object);
+      }
 
       if (item) {
         items.push(item);

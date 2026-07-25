@@ -19,8 +19,12 @@ export class Group2D extends Object2D implements Group2DLike {
     }
 
     if (!this.children.includes(child)) {
-      this.children.push(child);
+      if (child instanceof Group2D && containsGroup(child, this)) {
+        throw new Error("Group2D cannot create a parent cycle.");
+      }
+
       attachObject2D({ object: child, parent: this });
+      this.children.push(child);
       this.markDirty();
     }
 
@@ -51,4 +55,14 @@ export class Group2D extends Object2D implements Group2DLike {
   public getChildren(): readonly Group2DChild[] {
     return this.children;
   }
+}
+
+function containsGroup(group: Group2D, target: Group2D, visited = new Set<Group2D>()): boolean {
+  if (group === target || visited.has(group)) {
+    return true;
+  }
+
+  visited.add(group);
+
+  return group.getChildren().some((child) => child instanceof Group2D && containsGroup(child, target, visited));
 }

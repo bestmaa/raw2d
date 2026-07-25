@@ -68,3 +68,37 @@ test("Lifecycle helpers support explicit adapter ownership", () => {
     disposed: true
   });
 });
+
+test("Scene and Group2D cannot own the same object at the same time", () => {
+  const scene = new Scene({ name: "scene" });
+  const group = new Group2D({ name: "group" });
+  const rect = new Rect({ width: 20, height: 10 });
+
+  scene.add(rect);
+
+  assert.throws(() => group.add(rect), /Remove it from its current parent/);
+  assert.deepEqual(scene.getObjects(), [rect]);
+  assert.deepEqual(group.getChildren(), []);
+  assert.equal(getObject2DLifecycleState(rect).parent, scene);
+
+  scene.remove(rect);
+  group.add(rect);
+
+  assert.deepEqual(scene.getObjects(), []);
+  assert.deepEqual(group.getChildren(), [rect]);
+  assert.equal(getObject2DLifecycleState(rect).parent, group);
+});
+
+test("attachObject2D rejects conflicting adapter ownership", () => {
+  const first = { id: "first-adapter" };
+  const second = { id: "second-adapter" };
+  const rect = new Rect({ width: 20, height: 10 });
+
+  attachObject2D({ object: rect, parent: first });
+
+  assert.throws(
+    () => attachObject2D({ object: rect, parent: second }),
+    /Remove it from its current parent/
+  );
+  assert.equal(getObject2DLifecycleState(rect).parent, first);
+});
