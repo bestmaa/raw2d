@@ -9,7 +9,8 @@ The current Studio app supports direct editing for one or more selected objects:
 - click an object to select it
 - shift click objects or Layers rows to build a multi-selection
 - drag the selected object to move `x` and `y`
-- drag Rect or Sprite corner handles to resize
+- turn **Move** or **Resize** on and off per object in Properties
+- drag Rect, Sprite, Circle, Text2D, or Line handles to resize
 - press Arrow keys to nudge the selected object
 - hold Shift with Arrow keys for larger movement
 - press Escape to clear selection
@@ -31,12 +32,16 @@ This keeps the editor debuggable. The canvas is a preview of the state, not the 
 
 ## Selection And Resize
 
-Selection uses world-space hit testing from the Studio scene state. Resize handles are drawn by the Studio overlay path for Rect and Sprite objects only.
+Selection uses world-space hit testing from the Studio scene state. Resize handles are drawn by the Studio overlay path only when the selected object's **Resize** switch is on.
 
 ```text
-Rect/Sprite selected -> four corner handles
-Circle/Line/Text2D selected -> no resize handles yet
+Move On -> body drag changes x/y
+Move Off -> object remains selectable but body drag is blocked
+Resize On -> supported handles are visible
+Resize Off -> handles and resize sessions are blocked
 ```
+
+Both switches default to On. Studio stores them as explicit `interaction.movable` and `interaction.resizable` scene data, so Save JSON, Open JSON, undo/redo, and generated code agree. Older Studio files without `interaction` load with both switches enabled.
 
 ## Advanced Editing Workflows
 
@@ -96,6 +101,7 @@ Studio records reversible editor commands for changes that alter scene data:
 - Rect and Sprite resize
 - layer visibility and layer order
 - transform, material, text, and font property edits
+- per-object move and resize switches
 - grouping, ungrouping, duplicate, arrangement, and paste edits
 
 Selection-only changes, renderer switching, Save, Export, and failed imports are not added to history. Loading a scene or sample scene resets the history so an old undo stack cannot modify a new document.
@@ -111,7 +117,7 @@ redoStudioHistory -> undoStack
 Layers, Properties, and Stats stay separate from drawing logic:
 
 - Layers select, toggle visibility, and reorder scene objects.
-- Properties edit transform, geometry, text, and material fields.
+- Properties edit interaction, transform, geometry, text, and material fields.
 - Stats read renderer diagnostics after a render.
 
 Panels update editor state or display renderer output. They do not draw objects themselves.

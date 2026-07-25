@@ -26,6 +26,18 @@ export function App() {
 }`
       },
       {
+        title: "Responsive Canvas",
+        body: "Keep width and height as the logical scene size. Use the style prop to fit the display inside a narrow container without stretching it.",
+        code: `<Raw2DCanvas
+  renderer="canvas"
+  width={800}
+  height={480}
+  style={{ width: "100%", height: "auto" }}
+>
+  <RawRect x={80} y={80} width={160} height={96} fillColor="#35c2ff" />
+</Raw2DCanvas>`
+      },
+      {
         title: "Primitives",
         body: "The first bridge exposes Rect, Circle, Line, Sprite, and Text2D component wrappers.",
         code: `<RawRect x={80} y={80} width={160} height={96} fillColor="#35c2ff" />
@@ -49,16 +61,13 @@ const texture = new Texture({ source: image, width: 64, height: 64 });
     id: "react-package-design",
     label: "React Package Design",
     title: "React Package Design",
-    description: "Plan raw2d-react as a separate JSX bridge without changing Raw2D core APIs.",
+    description: "Understand the current raw2d-react boundary without changing Raw2D core APIs.",
     sections: [
       {
         title: "Goal",
-        body: "React support should let users describe Raw2D scenes with JSX while keeping Raw2D fully usable without React.",
+        body: "React support lets users describe Raw2D scenes with components while keeping Raw2D fully usable without React.",
         code: `<Raw2DCanvas renderer="webgl" width={800} height={480}>
-  <rawScene>
-    <rawCamera x={0} y={0} zoom={1} />
-    <rawRect x={80} y={80} width={160} height={96} fillColor="#35c2ff" />
-  </rawScene>
+  <RawRect x={80} y={80} width={160} height={96} fillColor="#35c2ff" />
 </Raw2DCanvas>`
       },
       {
@@ -91,9 +100,9 @@ Avoid:
 <Raw2DCanvas renderer="webgl" />`
       },
       {
-        title: "First Version Boundary",
-        body: "The first React package should focus on lifecycle and scene mapping. Physics, ECS, plugins, and hidden renderer rewrites stay out.",
-        code: `First:
+        title: "Current Boundary",
+        body: "The stable React bridge focuses on lifecycle and scene mapping. Physics, ECS, plugins, and hidden renderer rewrites stay out.",
+        code: `Included:
 - create objects
 - update props
 - remove objects
@@ -110,7 +119,7 @@ Later:
     id: "react-jsx-mapping",
     label: "JSX Mapping",
     title: "JSX Mapping",
-    description: "Map React JSX elements to Raw2D scene, camera, renderer, objects, and material rules.",
+    description: "Map React components to Raw2D scene, camera, renderer, objects, and material rules.",
     sections: [
       {
         title: "Renderer",
@@ -120,25 +129,24 @@ Later:
       },
       {
         title: "Scene And Camera",
-        body: "Scene and camera stay explicit so the React API teaches the same structure as the low-level Raw2D API.",
-        code: `<Raw2DCanvas renderer="webgl">
-  <rawScene>
-    <rawCamera x={0} y={0} zoom={1} />
-  </rawScene>
-</Raw2DCanvas>`
+        body: "Pass external Scene and Camera2D instances when the app needs direct ownership; otherwise Raw2DCanvas creates them.",
+        code: `const scene = new Scene();
+const camera = new Camera2D({ x: 0, y: 0, zoom: 1 });
+
+<Raw2DCanvas renderer="webgl" scene={scene} camera={camera} />`
       },
       {
         title: "Objects",
-        body: "Object tags should use a raw prefix to avoid HTML conflicts while staying close to class names.",
-        code: `<rawRect x={80} y={80} width={160} height={96} fillColor="#35c2ff" />
-<rawCircle x={320} y={130} radius={48} fillColor="#facc15" />
-<rawLine x={80} y={240} startX={0} startY={0} endX={260} endY={0} />
-<rawText2D x={80} y={320} text="Raw2D" font="32px sans-serif" />`
+        body: "The simple bridge uses exported React components that map directly to public Raw2D object classes.",
+        code: `<RawRect x={80} y={80} width={160} height={96} fillColor="#35c2ff" />
+<RawCircle x={320} y={130} radius={48} fillColor="#facc15" />
+<RawLine x={80} y={240} endX={260} endY={0} />
+<RawText2D x={80} y={320} text="Raw2D" font="32px sans-serif" />`
       },
       {
         title: "Materials",
         body: "The first bridge can create BasicMaterial from common style props. Advanced material objects can be added after the core JSX mapping is stable.",
-        code: `<rawRect
+        code: `<RawRect
   fillColor="#35c2ff"
   strokeColor="#f5f7fb"
   lineWidth={2}
@@ -147,7 +155,7 @@ Later:
       {
         title: "Identity And Updates",
         body: "React keys should map to stable Raw2D object instances. Prop updates should mutate public properties or call public methods only.",
-        code: `<rawRect key="card-a" x={80} y={80} width={160} height={96} />`
+        code: `<RawRect key="card-a" x={80} y={80} width={160} height={96} />`
       }
     ]
   },

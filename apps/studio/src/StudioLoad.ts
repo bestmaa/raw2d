@@ -2,6 +2,7 @@ import type { StudioAssetState } from "./StudioAssets.type";
 import type { StudioSceneLoadResult } from "./StudioLoad.type";
 import { importStudioSceneFromMcpDocument, isRaw2DMcpSceneDocument } from "./StudioMcpImport";
 import { validateStudioAssetReferences } from "./StudioSceneDiagnostics";
+import { parseStudioObjectInteraction } from "./StudioObjectInteraction";
 import type {
   StudioCameraState,
   StudioCircleState,
@@ -146,8 +147,17 @@ function parseText(object: Record<string, unknown>): StudioTextState {
   return {
     ...parseBase(object, "text2d"),
     text: expectString(object.text),
-    font: typeof object.font === "string" ? object.font : undefined
+    font: typeof object.font === "string" ? object.font : undefined,
+    align: parseTextAlign(object.align)
   };
+}
+
+function parseTextAlign(value: unknown): StudioTextState["align"] {
+  if (value === undefined || value === "left" || value === "center" || value === "right") {
+    return value;
+  }
+
+  throw new Error("Studio text align must be left, center, or right.");
 }
 
 function parseSprite(object: Record<string, unknown>): StudioSpriteState {
@@ -163,7 +173,7 @@ function parseGroup(object: Record<string, unknown>): StudioGroupState {
 function parseBase<Type extends StudioSceneObject["type"]>(
   object: Record<string, unknown>,
   type: Type
-): Pick<Extract<StudioSceneObject, { readonly type: Type }>, "id" | "type" | "name" | "x" | "y" | "visible" | "material"> {
+): Pick<Extract<StudioSceneObject, { readonly type: Type }>, "id" | "type" | "name" | "x" | "y" | "visible" | "interaction" | "material"> {
   return {
     id: expectString(object.id),
     type,
@@ -171,8 +181,9 @@ function parseBase<Type extends StudioSceneObject["type"]>(
     x: expectNumber(object.x),
     y: expectNumber(object.y),
     visible: typeof object.visible === "boolean" ? object.visible : undefined,
+    interaction: parseStudioObjectInteraction(object.interaction),
     material: typeof object.material === "object" && object.material !== null ? object.material : undefined
-  } as Pick<Extract<StudioSceneObject, { readonly type: Type }>, "id" | "type" | "name" | "x" | "y" | "visible" | "material">;
+  } as Pick<Extract<StudioSceneObject, { readonly type: Type }>, "id" | "type" | "name" | "x" | "y" | "visible" | "interaction" | "material">;
 }
 
 function expectRecord(value: unknown): Record<string, unknown> {

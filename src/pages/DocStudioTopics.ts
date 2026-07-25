@@ -110,11 +110,12 @@ Editor UI state: apps/studio`
       },
       {
         title: "Save Load Export",
-        body: "Save downloads .raw2d.json, Load validates Studio JSON or Raw2D MCP scene JSON and replaces Studio scene state, Export downloads the current canvas preview as PNG, Copy Code writes a Canvas-only Raw2D snippet, and Copy WebGL writes a WebGLRenderer2D snippet with explicit renderer support warnings. Unsupported object types and invalid geometry become import errors; missing asset references load with warnings.",
+        body: "Save JSON downloads the editable .raw2d.json scene document; it is data, not a plugin or runnable code. Download TypeScript exports public Raw2D app code, Open JSON restores editable Studio state, Export PNG saves the current canvas preview, Copy Code writes the Canvas snippet, and Copy WebGL writes the WebGLRenderer2D snippet with explicit WebGL2 warnings and diagnostics. Unsupported object types and invalid geometry become import errors; missing asset references load with warnings.",
         code: `serializeStudioScene(scene)
 deserializeStudioScene(json)
 importStudioSceneFromMcpDocument(document)
 Loaded scene with warnings
+Download TypeScript -> scene-name.raw2d.ts
 import { Canvas, Scene } from "raw2d"
 import { WebGLRenderer2D, isWebGL2Available } from "raw2d"
 getStudioCanvasPngDataUrl(root)`
@@ -167,11 +168,12 @@ Sprite sprite-1 references missing asset asset-9.`
       },
       {
         title: "Select And Move",
-        body: "Select uses picking, shift-select multi selection, explicit group bounds, and handles. Move updates x and y; Rect and Sprite resize bounds, Circle resize radius, Line resize endpoints, and Text2D resize scales the px font size.",
+        body: "Select / Move keeps actions separate: drag the object body to change x and y, or drag one of the four connected corner handles to resize. Generated code updates x/y after a move and geometry or the Text2D font px size after resize. Text Properties also expose Left, Center, and Right alignment, which exports as explicit align and origin options.",
         code: `select object
 shift-select -> toggle multi selection
-drag selected -> update x/y
-resize handle -> update bounds or font scale`
+drag object body -> update x/y
+drag corner handle -> update bounds or font scale
+Text Align -> left | center | right`
       },
       {
         title: "Current Create Tools",

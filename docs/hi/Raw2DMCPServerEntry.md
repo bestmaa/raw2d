@@ -6,7 +6,7 @@
 
 Server entry ka kaam MCP tools expose karna hai, par package deterministic aur audit-friendly rehna chahiye.
 
-Isko ye karna chahiye:
+Ye server ab ye karta hai:
 
 - Node.js me ESM ke saath run
 - stdio par communicate
@@ -67,7 +67,7 @@ const tools = {
 };
 ```
 
-Dispatch layer sirf ye kare:
+Dispatch layer sirf ye karti hai:
 
 - MCP input parse
 - matching helper call

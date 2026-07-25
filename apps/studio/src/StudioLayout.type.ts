@@ -1,6 +1,7 @@
 import type { StudioAssetPanelModel } from "./StudioAssetPanel.type";
 import type { StudioMinimapModel } from "./StudioNavigation.type";
 import type { StudioPropertyField } from "./StudioProperties.type";
+import type { StudioPropertyId } from "./StudioProperties.type";
 import type { StudioStatsPanelModel } from "./StudioStats.type";
 
 export interface StudioToolItem {
@@ -19,6 +20,7 @@ export interface StudioLayerItem {
 }
 
 export interface StudioPropertyRow {
+  readonly id?: StudioPropertyId;
   readonly label: string;
   readonly value: string;
 }

@@ -7,10 +7,11 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
 import ts from "typescript";
+import { getAvailableBrowserTestPort } from "./browser-test-port.mjs";
 
 const studioRoot = fileURLToPath(new URL("../../apps/studio/", import.meta.url));
 const viteBin = fileURLToPath(new URL("../../node_modules/vite/bin/vite.js", import.meta.url));
-const port = 8200 + Math.floor(Math.random() * 400);
+const port = await getAvailableBrowserTestPort();
 const baseUrl = `http://127.0.0.1:${port}`;
 
 test("Studio Text2D resize scales font through browser smoke", async (t) => {
@@ -27,17 +28,17 @@ test("Studio Text2D resize scales font through browser smoke", async (t) => {
   assert.match(textSource, /getStudioTextResizeBounds/);
 
   const scene = createScene();
-  const resizeStart = resize.startStudioResize(scene, "text-1", { x: 152, y: 186 });
+  const resizeStart = resize.startStudioResize(scene, "text-1", { x: 152, y: 195 });
 
   assert.ok(resizeStart);
 
   const nextScene = resize.resizeStudioObject({
     scene,
     session: resizeStart.session,
-    pointer: { x: 188, y: 201 }
+    pointer: { x: 188, y: 210 }
   });
 
-  assert.equal(nextScene.objects[0].y, 192);
+  assert.equal(nextScene.objects[0].y, 188);
   assert.equal(nextScene.objects[0].font, "36px sans-serif");
 });
 

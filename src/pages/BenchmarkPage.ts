@@ -16,6 +16,9 @@ export function renderBenchmarkPage(): HTMLElement {
   const page = document.createElement("main");
   const title = document.createElement("h1");
   const body = document.createElement("p");
+  const header = document.createElement("header");
+  const eyebrow = document.createElement("span");
+  const back = document.createElement("a");
   const controls = document.createElement("section");
   const grid = document.createElement("section");
   const options: BenchmarkSceneOptions = defaultBenchmarkOptions();
@@ -38,11 +41,14 @@ export function renderBenchmarkPage(): HTMLElement {
     webglPanel.updateScene(options);
   };
 
-  page.className = "visual-test-page";
-  controls.className = "visual-test-card";
-  grid.style.display = "grid";
-  grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(260px, 1fr))";
-  grid.style.gap = "16px";
+  page.className = "product-lab-page";
+  back.className = "product-lab-back";
+  back.href = "/";
+  back.textContent = "← Raw2D home";
+  header.className = "product-lab-header";
+  eyebrow.textContent = "Renderer lab";
+  controls.className = "product-lab-card benchmark-controls";
+  grid.className = "benchmark-grid";
   title.textContent = "Raw2D Benchmark";
   body.textContent = "Benchmark pages compare Canvas and WebGL with the same scene shape, object count, and timing report.";
   pauseButton.type = "button";
@@ -112,7 +118,8 @@ export function renderBenchmarkPage(): HTMLElement {
     copyButton,
     status
   );
-  page.append(title, body, controls, guidance, grid);
+  header.append(eyebrow, title, body);
+  page.append(back, header, controls, guidance, grid);
   grid.append(canvasPanel.element, webglPanel.element);
   return page;
 }
@@ -120,7 +127,7 @@ export function renderBenchmarkPage(): HTMLElement {
 function createBenchmarkGuidance(): HTMLElement {
   const element = document.createElement("aside");
 
-  element.className = "visual-test-card";
+  element.className = "product-lab-card benchmark-guide";
   element.innerHTML = [
     "<h2>How to read this</h2>",
     "<p>Use Canvas as the simple reference renderer for small scenes, debugging, and editor tooling.</p>",

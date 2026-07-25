@@ -89,6 +89,7 @@ test("raw2d-react exposes the first component bridge surface", () => {
   assert.equal(typeof ReactBridge.RawText2D, "function");
   assert.equal(typeof ReactBridge.createRaw2DReactRenderer, "function");
   assert.equal(ReactBridge.RAW2D_REACT_PACKAGE_INFO.packageName, "raw2d-react");
+  assert.equal(ReactBridge.RAW2D_REACT_PACKAGE_INFO.status, "stable");
   assert.equal(ReactBridge.RAW2D_REACT_PACKAGE_INFO.changesCoreApi, false);
 });
 

@@ -68,6 +68,15 @@ export function bindStudioCanvasDrag(options: StudioCanvasBindingOptions): void 
     const dragStart = startStudioDrag(scene, options.getSelectedObjectId(), pointer);
 
     if (!dragStart) {
+      const pickedObjectId = pickStudioObjectId(scene, pointer);
+      const pickedObject = findStudioObject(scene, pickedObjectId);
+
+      if (pickedObject && pickedObject.interaction?.movable === false) {
+        options.setSelectedObjectId(pickedObject.id);
+        options.setSelectedObjectIds([pickedObject.id]);
+        options.mount();
+        event.preventDefault();
+      }
       return;
     }
 
@@ -139,7 +148,7 @@ function recordCanvasTransform(
       options.applyCommand(command, {
         selectedObjectId: session.objectIds.at(-1),
         selectedObjectIds: session.objectIds,
-        statusMessage: "Canvas edit"
+        statusMessage: "Moved selection"
       });
       return true;
     }
@@ -171,7 +180,8 @@ function recordCanvasTransform(
   const command = createStudioTransformCommand(before, object);
 
   if (command) {
-    options.applyCommand(command, { selectedObjectId: object.id, selectedObjectIds: [object.id], statusMessage: "Canvas edit" });
+    const statusMessage = "startObject" in session ? "Moved object" : "Resized object";
+    options.applyCommand(command, { selectedObjectId: object.id, selectedObjectIds: [object.id], statusMessage });
     return true;
   }
 

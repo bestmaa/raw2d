@@ -1,5 +1,5 @@
 import type { ApplyStudioKeyboardOptions, StudioHistoryKeyboardAction, StudioKeyboardCommand, StudioKeyboardResult } from "./StudioKeyboard.type";
-import { mapStudioSceneObjects, removeStudioSceneObject } from "./StudioSceneGraph";
+import { flattenStudioSceneObjects, mapStudioSceneObjects, removeStudioSceneObject } from "./StudioSceneGraph";
 import { getPrimaryStudioSelectionId, normalizeStudioSelection } from "./StudioSelection";
 
 const arrowDeltas = {
@@ -45,6 +45,18 @@ export function applyStudioKeyboardCommand(options: ApplyStudioKeyboardOptions):
       selectedObjectId: getPrimaryStudioSelectionId(selectedObjectIds),
       selectedObjectIds,
       handled: false
+    };
+  }
+
+  const hasMoveDisabled = flattenStudioSceneObjects(options.scene)
+    .some((entry) => selectedObjectIds.includes(entry.object.id) && entry.object.interaction?.movable === false);
+
+  if (hasMoveDisabled) {
+    return {
+      scene: options.scene,
+      selectedObjectId: getPrimaryStudioSelectionId(selectedObjectIds),
+      selectedObjectIds,
+      handled: true
     };
   }
 

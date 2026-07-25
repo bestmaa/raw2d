@@ -13,7 +13,8 @@ test("Hinglish docs use natural UI labels and avoid mixed Hindi verbs", async ()
   assert.match(i18nSource, /Docs me search karein/);
   assert.match(i18nSource, /Code dekhein/);
   assert.match(focusedSource, /Chhota code/);
-  assert.match(hinglishSource, /Code copy karke same Raw2D API/);
+  assert.match(hinglishSource, /\?\? section\.body/);
+  assert.doesNotMatch(hinglishSource, /ka practical flow yahan hai/);
   assert.doesNotMatch(hinglishSource, /करें|करे|Why Use करें|Use करें/);
 });
 

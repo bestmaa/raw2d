@@ -84,13 +84,15 @@ export function StatusCard(): JSX.Element {
     description: "Create visually, inspect scene structure, and export public Raw2D code without editor dependencies.",
     sections: [
       { title: "Open The Real Editor", body: "The public Studio route now runs the same tested editor app used during local development.", code: `/studio` },
-      { title: "Build And Inspect", body: "Add shapes or a sample scene, resize them, edit properties, group layers, and switch Canvas/WebGL diagnostics.", code: `1. Add Rectangle, Circle, Line, Text, or Image
-2. Select and resize directly on the artboard
-3. Edit exact values in Properties
-4. Watch Generated Raw2D code update live` },
-      { title: "Copy Public Code", body: "The generated result imports only public raw2d APIs. Studio internals never leak into the app you ship.", code: `Copy code -> paste into your TypeScript app
+      { title: "Build And Inspect", body: "Add shapes or a sample scene, move and resize them with separate gestures, edit properties, group layers, and switch Canvas/WebGL diagnostics.", code: `1. Add Rectangle, Circle, Line, Text, or Image
+2. Move from the object body; resize only from corner handles
+3. Edit exact values and Text Align in Properties
+4. Watch Generated Raw2D code update live with x, y, font, and align` },
+      { title: "Export Public Code", body: "Save JSON keeps the editable scene document; it is not a plugin. Download .ts and Copy code generate app code that imports only public raw2d APIs, so Studio internals never leak into what you ship.", code: `Save JSON -> editable .raw2d.json scene data
+Download .ts -> runnable Raw2D TypeScript
+Copy code -> paste into your TypeScript app
 Export -> Copy WebGL code when batch rendering is required
-Save -> keep editable scene JSON beside the app` }
+Keep the JSON beside the app when you want to reopen the design` }
     ]
   }
 ];

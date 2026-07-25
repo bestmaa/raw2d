@@ -86,6 +86,21 @@ test("Studio keyboard arrows move a multi-selection group", async (t) => {
   assert.deepEqual(result.selectedObjectIds, ["rect-1", "circle-1"]);
 });
 
+test("Studio Move switch blocks keyboard movement", async (t) => {
+  const module = await importKeyboardModule(t);
+  const scene = createScene();
+  scene.objects[0] = { ...scene.objects[0], interaction: { movable: false, resizable: true } };
+  const result = module.applyStudioKeyboardCommand({
+    scene,
+    selectedObjectId: "rect-1",
+    command: { key: "ArrowRight", shiftKey: true }
+  });
+
+  assert.equal(result.handled, true);
+  assert.equal(result.scene, scene);
+  assert.equal(result.scene.objects[0].x, 10);
+});
+
 test("Studio keyboard delete removes the selected object", async (t) => {
   const module = await importKeyboardModule(t);
   const result = module.applyStudioKeyboardCommand({

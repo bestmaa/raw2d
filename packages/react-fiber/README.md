@@ -1,8 +1,8 @@
 # raw2d-react-fiber
 
-React Fiber reconciler package scaffold for Raw2D.
+Advanced React host-config and interaction toolkit for Raw2D.
 
-This package is the future custom reconciler boundary for apps that want React to own a Raw2D scene graph directly. It stays separate from `raw2d-react`, which remains the simple component bridge, and it does not add React or reconciler dependencies to the runtime renderer packages.
+This package exposes the low-level host boundary for apps that need direct Raw2D scene-graph ownership. It stays separate from `raw2d-react`, which is the ready component bridge, and it does not add React or reconciler dependencies to runtime renderer packages.
 
 ```bash
 npm install raw2d raw2d-react-fiber react
@@ -18,6 +18,8 @@ npm install raw2d raw2d-react-fiber react
 - optional interaction bridge for selection, drag, resize, and camera controls
 - no Canvas, WebGL, or core API changes
 - no external `react-reconciler` dependency yet
+
+> This is not the beginner JSX package. It does not mount a React component tree by itself. Use `raw2d-react` unless you specifically need host instances or custom reconciliation infrastructure.
 
 ## Host Boundary
 
@@ -44,4 +46,4 @@ Open `/examples/react-fiber-basic/`.
 
 ## Migration
 
-Use `raw2d-react` for ready component wrappers. Move to `raw2d-react-fiber` when you need host instances, custom reconciliation, explicit texture ownership, or direct interaction bridge control.
+Use `raw2d-react` for ready component wrappers. Move to `raw2d-react-fiber` only when you need host instances, custom reconciliation infrastructure, explicit texture ownership, or direct interaction-bridge control.

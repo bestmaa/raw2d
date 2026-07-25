@@ -1,19 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
-import ts from "typescript";
+import { importStudioCodeExporter } from "./studio-code-export-test-utils.mjs";
 
-async function importCanvasCodeExportModule() {
-  const source = readFileSync("apps/studio/src/StudioCanvasCodeExport.ts", "utf8");
-  const output = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022
-    }
-  }).outputText;
-  const url = `data:text/javascript;base64,${Buffer.from(output).toString("base64")}`;
-  return import(url);
-}
+const importCanvasCodeExportModule = () => importStudioCodeExporter("apps/studio/src/StudioCanvasCodeExport.ts");
 
 function createScene() {
   return {
@@ -31,9 +20,10 @@ function createScene() {
         y: 20,
         width: 120,
         height: 80,
+        interaction: { movable: false, resizable: true },
         material: { fillColor: "#35c2ff", lineWidth: 2 }
       },
-      { id: "text-1", type: "text2d", name: "Label", x: 40, y: 60, text: "Raw2D", font: "24px sans-serif" },
+      { id: "text-1", type: "text2d", name: "Label", x: 40, y: 60, text: "Raw2D", font: "24px sans-serif", align: "center" },
       { id: "sprite-1", type: "sprite", name: "Sprite", x: 80, y: 90, width: 32, height: 32, assetSlot: "asset-1" }
     ]
   };
@@ -49,10 +39,17 @@ test("Studio Canvas code export generates public Raw2D code", async () => {
   assert.match(code, /new Camera2D/);
   assert.match(code, /new Rect/);
   assert.match(code, /new Text2D/);
+  assert.match(code, /align: "center"/);
+  assert.match(code, /origin: "center"/);
   assert.match(code, /new Sprite/);
   assert.match(code, /new Texture/);
   assert.match(code, /new BasicMaterial/);
   assert.match(code, /renderer\.render\(scene, camera\)/);
+  assert.match(code, /new InteractionController/);
+  assert.match(code, /interaction\.attach\(object1/);
+  assert.match(code, /drag: false/);
+  assert.match(code, /resize: true/);
+  assert.match(code, /onChange: \(\) => render\(\)/);
   assert.doesNotMatch(code, /Studio/);
   assert.doesNotMatch(code, /apps\/studio/);
 });
@@ -71,4 +68,54 @@ test("Studio Canvas code export copies generated code to clipboard", async () =>
 
   assert.equal(clipboardText, code);
   assert.match(clipboardText, /new Canvas/);
+});
+
+test("Studio Canvas code export downloads a named TypeScript file", async () => {
+  const module = await importCanvasCodeExportModule();
+  let clicked = false;
+  let downloadName = "";
+  let downloadedBlob;
+  let revokedUrl = "";
+  const anchor = {
+    href: "",
+    download: "",
+    click() {
+      clicked = true;
+      downloadName = this.download;
+    }
+  };
+  const code = module.downloadStudioCanvasCode({
+    scene: createScene(),
+    documentRef: { createElement: () => anchor },
+    urlRef: {
+      createObjectURL: (blob) => {
+        downloadedBlob = blob;
+        return "blob:raw2d-code";
+      },
+      revokeObjectURL: (url) => { revokedUrl = url; }
+    }
+  });
+
+  assert.equal(clicked, true);
+  assert.equal(downloadName, "export-test.raw2d.ts");
+  assert.equal(revokedUrl, "blob:raw2d-code");
+  assert.equal(downloadedBlob.type, "text/typescript;charset=utf-8");
+  assert.equal(await downloadedBlob.text(), `${code}\n`);
+  assert.match(code, /new Text2D/);
+});
+
+test("Studio Canvas code export always quotes user strings that resemble code", async () => {
+  const module = await importCanvasCodeExportModule();
+  const scene = createScene();
+  scene.objects[0] = {
+    ...scene.objects[0],
+    name: "new Rect({ injected: true })",
+    material: { fillColor: "new Color()" }
+  };
+  scene.objects[1] = { ...scene.objects[1], text: "new Text2D({ unsafe: true })" };
+  const code = module.createStudioCanvasCode({ scene });
+
+  assert.match(code, /name: "new Rect\(\{ injected: true \}\)"/);
+  assert.match(code, /fillColor: "new Color\(\)"/);
+  assert.match(code, /text: "new Text2D\(\{ unsafe: true \}\)"/);
 });

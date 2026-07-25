@@ -4,13 +4,13 @@
 
 ## Goal
 
-The server entry should make Raw2D tools available through MCP while keeping the package deterministic and easy to audit.
+The server entry makes Raw2D tools available through MCP while keeping the package deterministic and easy to audit.
 
-It should:
+It does the following:
 
 - run in Node.js as ESM
 - communicate over stdio
-- expose the same tool names as `createRaw2DMcpManifest`
+- expose the tool names from `createRaw2DMcpManifest`
 - call pure helper functions from `raw2d-mcp`
 - return JSON results and generated code strings
 - avoid Canvas, WebGL, DOM, browser, and file-system side effects by default
@@ -67,7 +67,7 @@ const tools = {
 };
 ```
 
-The dispatch layer should only:
+The dispatch layer only:
 
 - parse MCP input
 - call the matching helper

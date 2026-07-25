@@ -3,10 +3,11 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { getAvailableBrowserTestPort } from "./browser-test-port.mjs";
 
 const studioRoot = fileURLToPath(new URL("../../apps/studio/", import.meta.url));
 const viteBin = fileURLToPath(new URL("../../node_modules/vite/bin/vite.js", import.meta.url));
-const port = 9000 + Math.floor(Math.random() * 400);
+const port = await getAvailableBrowserTestPort();
 const baseUrl = `http://127.0.0.1:${port}`;
 
 test("Studio code export wiring loads through browser server", async (t) => {

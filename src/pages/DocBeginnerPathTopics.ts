@@ -96,8 +96,8 @@ renderer.render(scene, camera);`
       },
       {
         title: "9. Open Studio After Examples",
-        body: "After runnable examples make sense, open Studio docs and the public Studio route. Studio shows the same scene data as an explicit editor workflow: create objects, select, edit, save, load, and export.",
-        code: `/doc#studio-shell
+        body: "After runnable examples make sense, open the practical Studio-to-code guide and the public Studio route. Studio shows the same scene data as an explicit editor workflow: create objects, select, move, resize, align text, save JSON, and download runnable TypeScript.",
+        code: `/doc#recipe-studio-code
 /doc#studio-tools
 /doc#studio-scene-format
 /studio`

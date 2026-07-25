@@ -12,11 +12,15 @@ const server = startViteServer();
 
 try {
   await waitForServer(server);
+  await checkRoute("/");
   await checkRoute("/doc");
   await checkRoute("/readme");
   await checkRoute("/studio");
+  await checkRoute("/examples/");
+  await checkRoute("/examples/react-basic/");
+  await checkRoute("/tests/fixtures/responsive-audit.html?route=%2Fstudio");
   await checkMobileCss();
-  console.log(`docs-mobile-ok ${baseUrl}/doc ${baseUrl}/readme ${baseUrl}/studio`);
+  console.log(`product-mobile-ok ${baseUrl}`);
 } finally {
   await stopServer(server.process);
 }
@@ -75,6 +79,8 @@ async function checkMobileCss() {
   const style = await readFile(new URL("../src/style.css", import.meta.url), "utf8");
   const docs = await readFile(new URL("../src/docs.css", import.meta.url), "utf8");
   const modernDocs = await readFile(new URL("../src/docs-modern.css", import.meta.url), "utf8");
+  const home = await readFile(new URL("../src/home.css", import.meta.url), "utf8");
+  const examples = await readFile(new URL("../examples/shared/example.css", import.meta.url), "utf8");
   const studioBase = await readFile(new URL("../apps/studio/src/style.css", import.meta.url), "utf8");
   const studioResponsive = await readFile(new URL("../apps/studio/src/responsive.css", import.meta.url), "utf8");
   const studio = `${studioBase}\n${studioResponsive}`;
@@ -92,6 +98,10 @@ async function checkMobileCss() {
   assert(/\.studio-grid\s*\{[\s\S]*?grid-template-columns:\s*1fr/.test(studioResponsive), "Studio app grid should become one column on phones");
   assert(/\.studio-commandbar\s*\{[\s\S]*?overflow-x:\s*auto/.test(studioResponsive), "Studio commands should scroll safely on mobile");
   assert(/\.studio-artboard\s*\{[\s\S]*?width:\s*min\(100%,\s*800px\)/.test(studioBase), "Studio artboard should fit available width");
+  assert(/\.home-nav\s*\{[^}]*overflow-x:\s*auto/.test(home), "mobile product navigation should scroll instead of disappearing");
+  assert(!/\.home-nav\s*\{\s*display:\s*none/.test(home), "mobile product navigation should stay discoverable");
+  assert(/\.studio-primary-actions\s*\{[^}]*overflow-x:\s*auto/.test(studioResponsive), "Studio primary actions should stay reachable on phones");
+  assert(/\.example-runtime canvas\s*\{[^}]*width:\s*100%[^}]*height:\s*auto/.test(examples), "example canvases should preserve responsive sizing");
 }
 
 async function stopServer(viteProcess) {

@@ -86,3 +86,33 @@ test("Studio drag does not start when the selected object is missed", async (t) 
 
   assert.equal(dragStart, undefined);
 });
+
+test("Studio drag hits center and right aligned text inside visible bounds", async (t) => {
+  const module = await importDragModule(t);
+  const scene = {
+    ...createScene(),
+    objects: [
+      { id: "text-center", type: "text2d", name: "Centered", x: 160, y: 220, text: "Raw2D Text", font: "32px sans-serif", align: "center" },
+      { id: "text-right", type: "text2d", name: "Right", x: 500, y: 300, text: "Right", font: "32px sans-serif", align: "right" }
+    ]
+  };
+
+  assert.equal(module.pickStudioObjectId(scene, { x: 160, y: 236 }), "text-center");
+  assert.equal(module.pickStudioObjectId(scene, { x: 490, y: 316 }), "text-right");
+  assert.equal(module.pickStudioObjectId(scene, { x: 520, y: 316 }), undefined);
+});
+
+test("Studio move switch blocks drag start and defensive movement", async (t) => {
+  const module = await importDragModule(t);
+  const scene = createScene();
+  scene.objects[0] = { ...scene.objects[0], interaction: { movable: false, resizable: true } };
+
+  assert.equal(module.startStudioDrag(scene, "rect-1", { x: 20, y: 30 }), undefined);
+  const nextScene = module.moveStudioObject({
+    scene,
+    session: { objectId: "rect-1", startPointer: { x: 20, y: 30 }, startObject: { x: 10, y: 20 } },
+    pointer: { x: 80, y: 90 }
+  });
+  assert.equal(nextScene.objects[0].x, 10);
+  assert.equal(nextScene.objects[0].y, 20);
+});

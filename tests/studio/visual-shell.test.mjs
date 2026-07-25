@@ -32,16 +32,30 @@ test("Studio shell serves visual editor controls and runtime wiring", async (t) 
   assert.match(layout, /data-renderer="\$\{option\.mode\}"/);
   assert.match(layout, /studio-stats/);
   assert.match(layout, /data-stats-renderer/);
+  assert.match(layout, /data-studio-status/);
+  assert.match(layout, /data-layers-empty/);
+  assert.match(layout, /No layers yet\. Create a shape or load the sample\./);
+  assert.doesNotMatch(layout, /Scene Root|Workspace Guide/);
+  assert.match(layout, /type="checkbox"/);
+
+  const inspector = await fetchText("/studio/src/StudioInspector.ts");
+  assert.match(inspector, /moveEnabled/);
+  assert.match(inspector, /resizeEnabled/);
 
   const toolbar = await fetchText("/studio/src/StudioToolbar.ts");
-  for (const action of ["new-scene", "sample-scene", "undo", "redo", "group", "ungroup", "save-scene", "load-scene", "export-png", "copy-canvas-code", "copy-webgl-code"]) {
+  for (const action of ["new-scene", "sample-scene", "undo", "redo", "group", "ungroup", "save-scene", "load-scene", "download-canvas-code", "export-png", "copy-canvas-code", "copy-webgl-code"]) {
     assert.match(toolbar, new RegExp(action));
   }
   assert.match(toolbar, /data-scene-load-input/);
+  assert.match(toolbar, /\/doc#recipe-studio-code/);
+  assert.match(toolbar, />Guide</);
 
   const codeDock = await fetchText("/studio/src/StudioCodeDock.ts");
   assert.match(codeDock, /Generated Raw2D code/);
+  assert.match(codeDock, /Runnable TypeScript/);
+  assert.match(codeDock, /JSON reopens the design/);
   assert.match(codeDock, /copy-canvas-code/);
+  assert.match(codeDock, /download-canvas-code/);
 
   const renderer = await fetchText("/studio/src/StudioRenderer.ts");
   assert.match(renderer, /mode: "canvas"/);
@@ -81,6 +95,7 @@ test("Studio shell serves visual editor controls and runtime wiring", async (t) 
   assert.match(propertyBindings, /createStudioTransformCommand/);
   assert.match(propertyBindings, /createStudioMaterialCommand/);
   assert.match(propertyBindings, /createStudioTextCommand/);
+  assert.match(propertyBindings, /syncStudioPropertySummary/);
 
   const layerBindings = await fetchText("/studio/src/StudioLayerBindings.ts");
   assert.match(layerBindings, /createStudioVisibilityCommand/);

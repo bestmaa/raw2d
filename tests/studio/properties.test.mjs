@@ -82,3 +82,34 @@ test("Studio property edit ignores invalid numbers", async (t) => {
   assert.equal(result.handled, false);
   assert.equal(result.scene.objects[0].height, 80);
 });
+
+test("Studio property edit updates Text2D alignment explicitly", async (t) => {
+  const module = await importPropertiesModule(t);
+  const scene = {
+    ...createScene(),
+    objects: [{ id: "text-1", type: "text2d", name: "Text 1", x: 80, y: 120, text: "Raw2D", font: "24px sans-serif", align: "left" }]
+  };
+  const result = module.applyStudioPropertyEdit({ scene, selectedObjectId: "text-1", propertyId: "align", value: "center" });
+
+  assert.equal(result.handled, true);
+  assert.equal(result.scene.objects[0].align, "center");
+});
+
+test("Studio property edit persists move and resize switches independently", async (t) => {
+  const module = await importPropertiesModule(t);
+  const moveResult = module.applyStudioPropertyEdit({
+    scene: createScene(),
+    selectedObjectId: "rect-1",
+    propertyId: "moveEnabled",
+    value: "false"
+  });
+  const resizeResult = module.applyStudioPropertyEdit({
+    scene: moveResult.scene,
+    selectedObjectId: "rect-1",
+    propertyId: "resizeEnabled",
+    value: "false"
+  });
+
+  assert.equal(moveResult.handled, true);
+  assert.deepEqual(resizeResult.scene.objects[0].interaction, { movable: false, resizable: false });
+});

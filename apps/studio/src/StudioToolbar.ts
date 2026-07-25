@@ -22,8 +22,8 @@ export function renderStudioToolbar(options: StudioToolbarOptions): string {
       <nav class="studio-primary-actions" aria-label="Project actions">
         ${button("new-scene", "New", "⌘N")}
         ${button("sample-scene", "Sample")}
-        ${button("save-scene", "Save", "⌘S", "is-primary")}
-        ${button("load-scene", "Open")}
+        ${button("save-scene", "Save JSON", "⌘S", "is-primary")}
+        ${button("load-scene", "Open JSON")}
       </nav>
     </header>
     <nav class="studio-commandbar" aria-label="Studio actions">
@@ -40,9 +40,9 @@ export function renderStudioToolbar(options: StudioToolbarOptions): string {
       </div>
       ${menu("Arrange", arrangeActions)}
       ${menu("View", [["zoom-selection", "Zoom to selection"], ["fit-scene", "Fit scene"]])}
-      ${menu("Export", [["export-png", "Export PNG"], ["copy-canvas-code", "Copy Canvas code"], ["copy-webgl-code", "Copy WebGL code"]])}
+      ${menu("Export", [["download-canvas-code", "Download TypeScript"], ["export-png", "Export PNG"], ["copy-canvas-code", "Copy Canvas code"], ["copy-webgl-code", "Copy WebGL code"]])}
       <span class="studio-command-spacer"></span>
-      <a class="studio-command-link" href="/doc#studio-shell">Docs</a>
+      <a class="studio-command-link" href="/doc#recipe-studio-code">Guide</a>
     </nav>
     <input type="file" accept="application/json,.json" data-scene-load-input hidden>
   `;

@@ -236,7 +236,7 @@ function updateTransform(object: StudioSceneObject, transform: StudioTransformSt
 }
 
 function updateTextContent(object: StudioSceneObject, content: StudioTextContentState): StudioSceneObject {
-  return object.type === "text2d" ? { ...object, text: content.text ?? object.text, font: content.font } : object;
+  return object.type === "text2d" ? { ...object, text: content.text ?? object.text, font: content.font, align: content.align } : object;
 }
 
 function clampIndex(index: number, maxIndex: number): number {

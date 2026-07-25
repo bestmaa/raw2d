@@ -101,6 +101,8 @@ function createLine(object: StudioLineState): Line {
 }
 
 function createText(object: StudioTextState): Text2D {
+  const align = object.align ?? "left";
+
   return new Text2D({
     name: object.name,
     x: object.x,
@@ -108,6 +110,8 @@ function createText(object: StudioTextState): Text2D {
     visible: object.visible ?? true,
     text: object.text,
     font: object.font,
+    align,
+    origin: align,
     material: createMaterial(object.material)
   });
 }

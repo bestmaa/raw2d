@@ -12,8 +12,9 @@ export function startStudioMultiDrag(
 ): StudioMultiDragStart | undefined {
   const selection = normalizeStudioSelection({ scene, selectedObjectIds });
   const pickedId = pickStudioObjectId(scene, pointer);
+  const entries = flattenStudioSceneObjects(scene).filter((entry) => selection.includes(entry.object.id));
 
-  if (selection.length < 2 || !pickedId || !selection.includes(pickedId)) {
+  if (selection.length < 2 || !pickedId || !selection.includes(pickedId) || entries.some((entry) => entry.object.interaction?.movable === false)) {
     return undefined;
   }
 
@@ -22,14 +23,19 @@ export function startStudioMultiDrag(
     session: {
       objectIds: selection,
       startPointer: pointer,
-      startObjects: flattenStudioSceneObjects(scene)
-        .filter((entry) => selection.includes(entry.object.id))
-        .map((entry) => ({ ...entry.object }))
+      startObjects: entries.map((entry) => ({ ...entry.object }))
     }
   };
 }
 
 export function moveStudioObjects(options: MoveStudioObjectsOptions): StudioSceneState {
+  const currentObjects = flattenStudioSceneObjects(options.scene)
+    .filter((entry) => options.session.objectIds.includes(entry.object.id));
+
+  if (currentObjects.some((entry) => entry.object.interaction?.movable === false)) {
+    return options.scene;
+  }
+
   const deltaX = options.pointer.x - options.session.startPointer.x;
   const deltaY = options.pointer.y - options.session.startPointer.y;
 

@@ -1,7 +1,7 @@
 {
   "name": "raw2d-react-fiber",
   "version": "1.26.0",
-  "description": "React Fiber reconciler package scaffold for Raw2D.",
+  "description": "Advanced React host-config and interaction toolkit for Raw2D scene graphs.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

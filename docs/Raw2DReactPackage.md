@@ -58,7 +58,41 @@ Use WebGL when batching and texture-heavy scenes matter.
 </Raw2DCanvas>
 ```
 
+Use `onReady` to read the renderer that actually mounted. This matters when WebGL2 was requested with Canvas fallback enabled.
+
+```tsx
+<Raw2DCanvas
+  renderer="webgl"
+  fallbackToCanvas
+  onReady={({ rendererKind }) => console.log(`Using ${rendererKind}`)}
+>
+  <RawRect x={80} y={80} width={160} height={96} fillColor="#35c2ff" />
+</Raw2DCanvas>
+```
+
+## Responsive Canvas
+
+`width` and `height` define the logical scene. Use `style` to fit the displayed canvas inside a responsive layout without stretching it.
+
+```tsx
+<Raw2DCanvas
+  renderer="canvas"
+  width={800}
+  height={480}
+  style={{ width: "100%", height: "auto" }}
+>
+  <RawRect x={80} y={80} width={160} height={96} fillColor="#35c2ff" />
+</Raw2DCanvas>
+```
+
+The component reapplies the requested display dimensions after renderer setup. A narrow container therefore preserves the `800 / 480` aspect ratio instead of squeezing only the width.
+
+## React Package Choice
+
+- Use `raw2d-react` for normal React components and the shortest production path.
+- Use `raw2d-react-fiber` for host instances, explicit texture ownership, or custom reconciliation infrastructure.
+- `raw2d-react-fiber` does not currently mount JSX through `react-reconciler`.
+
 ## Boundary
 
 `raw2d-react` wraps public Raw2D APIs. It should not require private renderer caches, private batch buffers, or hidden scene mutation.
-

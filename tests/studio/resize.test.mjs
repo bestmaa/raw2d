@@ -73,11 +73,20 @@ test("Studio resize handles appear for Rect Sprite Circle Line and Text selectio
     { id: "line-end", x: 360, y: 300, size: 10 }
   ]);
   assert.deepEqual(module.getStudioResizeHandles(createScene(), "text-1"), [
-    { id: "top-left", x: 80, y: 156, size: 10 },
-    { id: "top-right", x: 152, y: 156, size: 10 },
-    { id: "bottom-left", x: 80, y: 186, size: 10 },
-    { id: "bottom-right", x: 152, y: 186, size: 10 }
+    { id: "top-left", x: 80, y: 165, size: 10 },
+    { id: "top-right", x: 152, y: 165, size: 10 },
+    { id: "bottom-left", x: 80, y: 195, size: 10 },
+    { id: "bottom-right", x: 152, y: 195, size: 10 }
   ]);
+});
+
+test("Studio resize switch hides handles and blocks resize start", async () => {
+  const module = await importResizeModule();
+  const scene = createScene();
+  scene.objects[0] = { ...scene.objects[0], interaction: { movable: true, resizable: false } };
+
+  assert.deepEqual(module.getStudioResizeHandles(scene, "rect-1"), []);
+  assert.equal(module.startStudioResize(scene, "rect-1", { x: 110, y: 100 }), undefined);
 });
 
 test("Studio bottom-right resize updates width and height immutably", async () => {
@@ -229,17 +238,30 @@ test("Studio Line end endpoint handle edits local end point", async () => {
 test("Studio Text2D corner resize scales font size from explicit text bounds", async () => {
   const module = await importResizeModule();
   const scene = createScene();
-  const resizeStart = module.startStudioResize(scene, "text-1", { x: 152, y: 186 });
+  const resizeStart = module.startStudioResize(scene, "text-1", { x: 152, y: 195 });
 
   assert.ok(resizeStart);
 
   const nextScene = module.resizeStudioObject({
     scene,
     session: resizeStart.session,
-    pointer: { x: 188, y: 201 }
+    pointer: { x: 188, y: 210 }
   });
 
   assert.equal(nextScene.objects[4].x, 80);
-  assert.equal(nextScene.objects[4].y, 192);
+  assert.equal(nextScene.objects[4].y, 188);
   assert.equal(nextScene.objects[4].font, "36px sans-serif");
+});
+
+test("Studio Text2D alignment keeps resize handles around its visible anchor", async () => {
+  const module = await importResizeModule();
+  const scene = createScene();
+  scene.objects[4] = { ...scene.objects[4], x: 200, align: "center" };
+
+  assert.deepEqual(module.getStudioResizeHandles(scene, "text-1"), [
+    { id: "top-left", x: 164, y: 165, size: 10 },
+    { id: "top-right", x: 236, y: 165, size: 10 },
+    { id: "bottom-left", x: 164, y: 195, size: 10 },
+    { id: "bottom-right", x: 236, y: 195, size: 10 }
+  ]);
 });

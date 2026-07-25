@@ -9,14 +9,24 @@
   </head>
   <body>
     <main class="example-shell">
+      <nav class="example-topbar" aria-label="Raw2D product links">
+        <a class="example-brand" href="/"><span>R2</span>Raw2D</a>
+        <div><a href="/doc">Docs</a><a href="/studio">Studio</a><a href="/benchmark">Benchmarks</a></div>
+      </nav>
       <header class="example-header">
         <div class="example-eyebrow">Raw2D Examples</div>
         <h1 class="example-title">Build from the renderer up</h1>
         <p class="example-summary">
-          Small browser examples for Canvas, WebGL, sprites, text, interaction,
-          MCP output, and the early React bridge.
+          Runnable, focused examples for Canvas, WebGL, sprites, text, interaction,
+          MCP output, and the production-ready React bridge.
         </p>
       </header>
+
+      <section class="example-paths" aria-label="Choose a learning path">
+        <a href="./canvas-basic/"><span>Recommended start</span><strong>Canvas path</strong><small>Learn the scene graph with the reference renderer.</small></a>
+        <a href="./react-basic/"><span>React apps</span><strong>Component path</strong><small>Use declarative objects and switch renderers explicitly.</small></a>
+        <a href="./webgl-basic/"><span>Scale up</span><strong>WebGL2 path</strong><small>Inspect batching and renderer diagnostics.</small></a>
+      </section>
 
       <section class="example-info" aria-label="Package install commands">
         <h2>Install commands</h2>
@@ -33,52 +43,64 @@
 
       <section class="example-grid" aria-label="Example routes">
         <a class="example-card" href="./canvas-basic/">
+          <span class="example-card-meta">Start here · raw2d-canvas</span>
           <h2>Canvas Basic</h2>
           <p>Reference renderer scene with shapes, transforms, and animation.</p>
         </a>
         <a class="example-card" href="./webgl-basic/">
+          <span class="example-card-meta">Renderer · raw2d-webgl</span>
           <h2>WebGL Basic</h2>
           <p>WebGL2 renderer path with stats and supported primitives.</p>
         </a>
         <a class="example-card" href="./effects-basic/">
+          <span class="example-card-meta">Optional · raw2d-effects</span>
           <h2>Effects Basic</h2>
           <p>Canvas effects with WebGL pass planning and support limits.</p>
         </a>
         <a class="example-card" href="./showcase/">
+          <span class="example-card-meta">Product tour</span>
           <h2>Showcase</h2>
           <p>Dense scene with sprites, shapes, labels, and live render stats.</p>
         </a>
         <a class="example-card" href="./sprite-atlas/">
+          <span class="example-card-meta">Assets · raw2d-sprite</span>
           <h2>Sprite Atlas</h2>
           <p>Atlas-backed sprites sharing one texture for fewer binds.</p>
         </a>
         <a class="example-card" href="./interaction-basic/">
+          <span class="example-card-meta">Tools · raw2d-interaction</span>
           <h2>Interaction</h2>
           <p>Selection, drag, and resize behavior outside renderer classes.</p>
         </a>
         <a class="example-card" href="./camera-controls/">
+          <span class="example-card-meta">Core workflow</span>
           <h2>Camera Controls</h2>
           <p>Pointer pan and wheel zoom for moving through world space.</p>
         </a>
         <a class="example-card" href="./shape-path/">
+          <span class="example-card-meta">Canvas + WebGL2</span>
           <h2>ShapePath</h2>
           <p>Canvas/WebGL comparison for custom path commands.</p>
         </a>
         <a class="example-card" href="./text-basic/">
+          <span class="example-card-meta">Text · raw2d-text</span>
           <h2>Text2D</h2>
           <p>Canvas text and WebGL rasterized text behavior.</p>
         </a>
         <a class="example-card" href="./mcp-scene/">
+          <span class="example-card-meta">Automation</span>
           <h2>MCP Scene</h2>
           <p>Generated scene JSON rendered through Raw2D packages.</p>
         </a>
         <a class="example-card" href="./react-basic/">
+          <span class="example-card-meta">Ready · raw2d-react</span>
           <h2>React Basic</h2>
-          <p>Early React bridge example kept separate from runtime packages.</p>
+          <p>Declarative components with live Canvas and WebGL2 switching.</p>
         </a>
         <a class="example-card" href="./react-fiber-basic/">
-          <h2>React Fiber Host</h2>
-          <p>Host config and interaction bridge example for raw2d-react-fiber.</p>
+          <span class="example-card-meta">Advanced · host boundary</span>
+          <h2>React Fiber Toolkit</h2>
+          <p>Low-level host config and interaction APIs—not the beginner JSX path.</p>
         </a>
       </section>
     </main>

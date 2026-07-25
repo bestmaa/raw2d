@@ -34,6 +34,7 @@ test("Studio Rect tool factory appends a renderable Rect object", async () => {
     name: "Rect 1",
     x: 120,
     y: 120,
+    interaction: { movable: true, resizable: true },
     width: 160,
     height: 96,
     material: {
@@ -79,6 +80,7 @@ test("Studio Circle tool factory appends a renderable Circle object", async () =
     name: "Circle 1",
     x: 220,
     y: 180,
+    interaction: { movable: true, resizable: true },
     radius: 56,
     material: {
       fillColor: "#f472b6",
@@ -123,6 +125,7 @@ test("Studio Line tool factory appends a renderable Line object", async () => {
     name: "Line 1",
     x: 120,
     y: 300,
+    interaction: { movable: true, resizable: true },
     startX: 0,
     startY: 0,
     endX: 240,
@@ -169,8 +172,10 @@ test("Studio Text tool factory appends a renderable Text2D object", async () => 
     name: "Text 1",
     x: 160,
     y: 220,
+    interaction: { movable: true, resizable: true },
     text: "Raw2D Text",
     font: "32px sans-serif",
+    align: "left",
     material: {
       fillColor: "#f8fafc"
     }

@@ -23,7 +23,7 @@ test("beginner path covers texture, WebGL, and examples next steps", () => {
 
 test("beginner path sends users to Studio after examples", () => {
   assert.match(source, /Open Studio After Examples/);
-  assert.match(source, /\/doc#studio-shell/);
+  assert.match(source, /\/doc#recipe-studio-code/);
   assert.match(source, /\/doc#studio-tools/);
   assert.match(source, /\/doc#studio-scene-format/);
   assert.match(source, /\/studio/);

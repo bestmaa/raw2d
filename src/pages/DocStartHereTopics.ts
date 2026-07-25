@@ -67,7 +67,7 @@ const renderer = isWebGL2Available({ canvas: canvasElement })
 /doc#examples
 /examples/canvas-basic/
 /examples/webgl-basic/
-/doc#studio-shell
+/doc#recipe-studio-code
 /studio
 /doc#api-freeze-checklist
 /doc#pre-v1-migration

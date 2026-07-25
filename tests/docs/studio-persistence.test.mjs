@@ -82,6 +82,20 @@ test("Studio persistence docs cover generated-code boundaries", () => {
   }
 });
 
+test("Studio docs include a practical move resize align and run workflow", () => {
+  for (const content of [englishFormat, hinglishFormat]) {
+    assert.match(content, /5-Minute Practical Workflow/);
+    assert.match(content, /Moved object/);
+    assert.match(content, /Resized object/);
+    assert.match(content, /Properties.*Align/s);
+    assert.match(content, /align: "center"/);
+    assert.match(content, /origin: "center"/);
+    assert.match(content, /npm create vite@latest/);
+    assert.match(content, /raw2d-canvas/);
+    assert.match(content, /Canvas element not found/);
+  }
+});
+
 test("Studio persistence docs are available from readme docs", () => {
   assert.match(readmeDocs, /Raw2DStudioSceneFormat/);
   assert.match(readmeDocs, /studio-scene-format/);

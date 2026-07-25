@@ -15,16 +15,28 @@ export function renderWebGLPipelineExample(root: HTMLElement): void {
   const page = document.createElement("main");
   const title = document.createElement("h1");
   const body = document.createElement("p");
+  const header = document.createElement("header");
+  const eyebrow = document.createElement("span");
+  const back = document.createElement("a");
+  const stage = document.createElement("section");
   const canvas = document.createElement("canvas");
   const output = document.createElement("pre");
 
-  page.className = "visual-test-page";
+  page.className = "product-lab-page";
+  back.className = "product-lab-back";
+  back.href = "/";
+  back.textContent = "← Raw2D home";
+  header.className = "product-lab-header";
+  eyebrow.textContent = "Transparent pipeline";
+  stage.className = "product-lab-card pipeline-stage";
   title.textContent = "Raw2D WebGL Pipeline Example";
   body.textContent = "Scene -> RenderList -> Batcher -> Buffer -> Shader -> DrawCall, shown with live renderer diagnostics.";
   canvas.width = width;
   canvas.height = height;
   output.className = "visual-test-results";
-  page.append(title, body, canvas, output);
+  header.append(eyebrow, title, body);
+  stage.append(canvas, output);
+  page.append(back, header, stage);
   root.replaceChildren(page);
 
   try {

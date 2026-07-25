@@ -12,6 +12,7 @@ export type StudioAction =
   | "copy-selection"
   | "paste-selection"
   | "copy-canvas-code"
+  | "download-canvas-code"
   | "copy-webgl-code"
   | "group"
   | "ungroup"

@@ -1,7 +1,7 @@
 {
   "name": "raw2d-react",
   "version": "1.26.0",
-  "description": "React bridge package scaffold for Raw2D.",
+  "description": "Declarative React component bridge for Raw2D Canvas and WebGL scenes.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

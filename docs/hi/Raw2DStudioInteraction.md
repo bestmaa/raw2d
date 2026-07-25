@@ -9,7 +9,8 @@ Abhi Studio app ek ya zyada selected objects ke liye direct editing support kart
 - object par click karke select karein
 - shift click objects ya Layers rows se multi-selection banayein
 - selected object ko drag karke `x` aur `y` move karein
-- Rect ya Sprite ke corner handles drag karke resize karein
+- Properties me har object ka **Move** ya **Resize** alag se On/Off karein
+- Rect, Sprite, Circle, Text2D, ya Line handles drag karke resize karein
 - Arrow keys se selected object nudge karein
 - Shift ke saath Arrow keys larger movement ke liye use karein
 - Escape se selection clear karein
@@ -31,12 +32,16 @@ Isse editor ko debug karna asaan rehta hai. Canvas state ka preview hai, source 
 
 ## Selection Aur Resize
 
-Selection Studio scene state ke world-space hit testing se hota hai. Resize handles Studio overlay path draw karta hai, aur abhi sirf Rect aur Sprite ke liye handles aate hain.
+Selection Studio scene state ke world-space hit testing se hota hai. Studio overlay resize handles tabhi draw karta hai jab selected object ka **Resize** switch On ho.
 
 ```text
-Rect/Sprite selected -> four corner handles
-Circle/Line/Text2D selected -> resize handles abhi nahi
+Move On -> body drag x/y badalta hai
+Move Off -> object select hota hai, lekin body drag block hota hai
+Resize On -> supported handles visible hote hain
+Resize Off -> handles aur resize session dono block hote hain
 ```
+
+Dono switches default On hain. Studio inhe explicit `interaction.movable` aur `interaction.resizable` scene data me save karta hai, isliye Save JSON, Open JSON, undo/redo, aur generated code ek hi behavior rakhte hain. Purani Studio files jisme `interaction` nahi hai, dono switches On karke load hoti hain.
 
 ## Advanced Editing Workflows
 
@@ -96,6 +101,7 @@ Studio scene data badalne wale edits ke liye reversible editor commands record k
 - Rect aur Sprite resize
 - layer visibility aur layer order
 - transform, material, text, aur font property edits
+- per-object move aur resize switches
 - grouping, ungrouping, duplicate, arrangement, aur paste edits
 
 Selection-only changes, renderer switch, Save, Export, aur failed imports history me add nahi hote. Scene ya sample scene load karne par history reset hoti hai, taaki purana undo stack naye document ko change na kare.
@@ -111,7 +117,7 @@ redoStudioHistory -> undoStack
 Layers, Properties, aur Stats drawing logic se separate hain:
 
 - Layers scene objects select, visibility toggle, aur reorder karta hai.
-- Properties transform, geometry, text, aur material fields edit karta hai.
+- Properties interaction, transform, geometry, text, aur material fields edit karta hai.
 - Stats render ke baad renderer diagnostics read karta hai.
 
 Panels editor state update karte hain ya renderer output dikhate hain. Panels khud objects draw nahi karte.

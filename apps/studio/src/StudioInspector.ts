@@ -57,20 +57,22 @@ function getSelectionLabel(object: StudioSceneObject | undefined, selectedCount:
 
 function createObjectProperties(object: StudioSceneObject): readonly StudioPropertyRow[] {
   const transformRows: readonly StudioPropertyRow[] = [
-    { label: "X", value: String(object.x) },
-    { label: "Y", value: String(object.y) }
+    { id: "x", label: "X", value: String(object.x) },
+    { id: "y", label: "Y", value: String(object.y) },
+    { id: "moveEnabled", label: "Move", value: (object.interaction?.movable ?? true) ? "On" : "Off" },
+    { id: "resizeEnabled", label: "Resize", value: (object.interaction?.resizable ?? true) ? "On" : "Off" }
   ];
 
   if (object.type === "rect") {
     return [
       ...transformRows,
-      { label: "Width", value: String(object.width) },
-      { label: "Height", value: String(object.height) }
+      { id: "width", label: "Width", value: String(object.width) },
+      { id: "height", label: "Height", value: String(object.height) }
     ];
   }
 
   if (object.type === "circle") {
-    return [...transformRows, { label: "Radius", value: String(object.radius) }];
+    return [...transformRows, { id: "radius", label: "Radius", value: String(object.radius) }];
   }
 
   if (object.type === "line") {
@@ -84,16 +86,17 @@ function createObjectProperties(object: StudioSceneObject): readonly StudioPrope
   if (object.type === "text2d") {
     return [
       ...transformRows,
-      { label: "Text", value: object.text },
-      { label: "Font", value: object.font ?? "default" }
+      { id: "text", label: "Text", value: object.text },
+      { id: "font", label: "Font", value: object.font ?? "default" },
+      { id: "align", label: "Align", value: object.align ?? "left" }
     ];
   }
 
   if (object.type === "sprite") {
     return [
       ...transformRows,
-      { label: "Width", value: String(object.width) },
-      { label: "Height", value: String(object.height) },
+      { id: "width", label: "Width", value: String(object.width) },
+      { id: "height", label: "Height", value: String(object.height) },
       { label: "Asset", value: object.assetSlot }
     ];
   }
@@ -106,7 +109,14 @@ function createPropertyFields(object: StudioSceneObject | undefined): readonly S
     return [];
   }
 
-  return [...createTransformFields(object), ...createMaterialFields(object), ...createTextFields(object)];
+  return [...createInteractionFields(object), ...createTransformFields(object), ...createMaterialFields(object), ...createTextFields(object)];
+}
+
+function createInteractionFields(object: StudioSceneObject): readonly StudioPropertyField[] {
+  return [
+    { id: "moveEnabled", label: "Move", value: String(object.interaction?.movable ?? true), inputType: "checkbox" },
+    { id: "resizeEnabled", label: "Resize", value: String(object.interaction?.resizable ?? true), inputType: "checkbox" }
+  ];
 }
 
 function createTransformFields(object: StudioSceneObject): readonly StudioPropertyField[] {
@@ -154,6 +164,17 @@ function createTextFields(object: StudioSceneObject): readonly StudioPropertyFie
 
   return [
     { id: "text", label: "Text", value: object.text, inputType: "text" },
-    { id: "font", label: "Font", value: object.font ?? "", inputType: "text" }
+    { id: "font", label: "Font", value: object.font ?? "", inputType: "text" },
+    {
+      id: "align",
+      label: "Align",
+      value: object.align ?? "left",
+      inputType: "select",
+      options: [
+        { label: "Left", value: "left" },
+        { label: "Center", value: "center" },
+        { label: "Right", value: "right" }
+      ]
+    }
   ];
 }

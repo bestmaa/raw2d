@@ -122,9 +122,9 @@ Not allowed inside raw2d-mcp:
 - internal browser control`
       },
       {
-        title: "Server Entry Design",
-        body: "The future raw2d-mcp executable should be a Node.js stdio server that dispatches to pure helper functions. It must not import Canvas, WebGL, DOM, or browser runtime packages.",
-        code: `// Future package shape:
+        title: "Server Entry",
+        body: "The raw2d-mcp executable is a Node.js stdio server that dispatches to pure helper functions. It does not import Canvas, WebGL, DOM, or browser runtime packages.",
+        code: `// Current package shape:
 {
   "bin": {
     "raw2d-mcp": "./dist/server.js"

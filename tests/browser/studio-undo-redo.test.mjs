@@ -7,10 +7,11 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
 import ts from "typescript";
+import { getAvailableBrowserTestPort } from "./browser-test-port.mjs";
 
 const studioRoot = fileURLToPath(new URL("../../apps/studio/", import.meta.url));
 const viteBin = fileURLToPath(new URL("../../node_modules/vite/bin/vite.js", import.meta.url));
-const port = 7400 + Math.floor(Math.random() * 500);
+const port = await getAvailableBrowserTestPort();
 const baseUrl = `http://127.0.0.1:${port}`;
 
 test("Studio undo redo smoke covers create move resize and Circle radius edits", async (t) => {

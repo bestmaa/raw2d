@@ -174,19 +174,21 @@ test("Studio text command applies and inverts text content", async (t) => {
   const command = {
     kind: "update-text",
     objectId: "text-1",
-    before: { text: "Layer", font: undefined },
-    after: { text: "Headline", font: "20px sans-serif" }
+    before: { text: "Layer", font: undefined, align: undefined },
+    after: { text: "Headline", font: "20px sans-serif", align: "right" }
   };
   const updated = module.applyStudioCommand({ scene: createScene(), command });
 
   assert.equal(updated.handled, true);
   assert.equal(updated.scene.objects[2].text, "Headline");
   assert.equal(updated.scene.objects[2].font, "20px sans-serif");
+  assert.equal(updated.scene.objects[2].align, "right");
 
   const reverted = module.applyStudioCommand({ scene: updated.scene, command: module.invertStudioCommand(command) });
 
   assert.equal(reverted.scene.objects[2].text, "Layer");
   assert.equal(reverted.scene.objects[2].font, undefined);
+  assert.equal(reverted.scene.objects[2].align, undefined);
 });
 
 test("Studio reorder command applies and inverts layer order", async (t) => {

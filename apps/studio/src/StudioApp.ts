@@ -29,7 +29,6 @@ import type { StudioSceneState } from "./StudioSceneState.type";
 import { getPrimaryStudioSelectionId, normalizeStudioSelection } from "./StudioSelection";
 import { createEmptyStudioStats } from "./StudioStats";
 import type { StudioStatsPanelModel } from "./StudioStats.type";
-
 export class StudioApp {
   private readonly root: HTMLElement;
   private sceneState: StudioSceneState = createStudioSceneState();
@@ -51,7 +50,6 @@ export class StudioApp {
       selectedObjectId: this.selectedObjectId,
       selectedObjectIds: this.selectedObjectIds
     });
-
     this.root.innerHTML = renderStudioLayout({
       rendererLabel, sceneName: this.sceneState.name, statusMessage: this.statusMessage, objectCount: this.sceneState.objects.length,
       layers: inspector.layers, properties: inspector.properties, propertyFields: inspector.propertyFields, selectedLayerId: this.selectedObjectId, selectedLayerIds: this.selectedObjectIds,

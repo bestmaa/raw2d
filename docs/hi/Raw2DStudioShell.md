@@ -1,6 +1,6 @@
-# Raw2D Studio Shell
+# Raw2D Studio
 
-Raw2D Studio planned visual editor hai jisse Raw2D scenes banaye, inspect kare, aur export kare ja sakenge. Ye abhi `apps/studio` me alag app ke roop me shuru ho raha hai.
+Raw2D Studio working visual editor hai jisse Raw2D scenes create, inspect, save, aur export kiye ja sakte hain. Ye `apps/studio` me alag rehta hai taaki runtime packages small aur modular rahen.
 
 ## Alag Kyun Hai
 
@@ -17,7 +17,7 @@ raw2d packages -> Studio import nahi
 npm --prefix apps/studio run dev
 ```
 
-Jo `/studio/` URL print ho, use browser me open karein. Studio app me topbar, tools panel, canvas workspace, renderer switch, stats panel, layers, properties, aur status bar hai.
+Jo `/studio/` URL print ho, use browser me open karein. Left rail se objects create karein, canvas par select/transform karein, Inspector me exact values edit karein, aur live code dock me public Raw2D TypeScript dekhein.
 
 ## Build
 
@@ -29,9 +29,19 @@ Build output `dist-studio` me jata hai. Ye git me commit nahi hota.
 
 ## Abhi Ka Scope
 
-- Editor layout shell.
-- Raw2D renderers ke through Canvas aur WebGL preview path.
+- Raw2D renderers ke through working Canvas aur WebGL preview paths.
 - Rect, Circle, Line, Text2D, aur Sprite placeholder creation.
-- Single selection, drag, Rect/Sprite resize, keyboard nudge/delete/escape.
-- Layers, Properties, aur Renderer Stats panels.
-- Save `.raw2d.json`, Load `.raw2d.json`, invalid import errors, aur PNG export.
+- Single/multi selection, body drag movement, connected resize handles, keyboard editing, grouping, aur arrangement.
+- Vertically centered Text2D bounds aur Left, Center, Right alignment.
+- Layers, live Properties, Assets, Navigator, aur Renderer Stats panels.
+- Editable `.raw2d.json` Save/Open, compile-verified `.raw2d.ts` download, Canvas/WebGL code copy, aur PNG export.
+
+## Pehla Practical Flow
+
+1. Text object create karo.
+2. Body drag karke `x` aur `y` badlo.
+3. Corner drag karke font size badlo.
+4. Properties me Left, Center, ya Right choose karo.
+5. Design dobara kholne ke liye JSON save karo, ya app code ke liye `.ts` download karo.
+
+Complete beginner workflow ke liye `/doc#recipe-studio-code` kholo.

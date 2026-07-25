@@ -25,6 +25,7 @@ test("Studio exposes compact product controls and live generated code", async ()
   assert.match(toolbar, /Arrange/);
   assert.match(codeDock, /Generated Raw2D code/);
   assert.match(codeDock, /data-action="copy-canvas-code"/);
+  assert.match(codeDock, /data-action="download-canvas-code"/);
 });
 
 async function read(relativePath) {

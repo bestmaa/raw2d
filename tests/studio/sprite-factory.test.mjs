@@ -33,6 +33,7 @@ test("Studio Sprite tool factory appends a placeholder Sprite object", async () 
     name: "Sprite 1",
     x: 280,
     y: 140,
+    interaction: { movable: true, resizable: true },
     width: 128,
     height: 128,
     assetSlot: "empty",
