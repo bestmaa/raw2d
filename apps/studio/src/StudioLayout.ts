@@ -61,6 +61,25 @@ function renderRendererSwitch(activeLabel: string): string {
     .join("");
 }
 
+function renderGeneratedInteractions(options: StudioLayoutOptions["generatedInteractions"]): string {
+  return `
+    <p class="studio-interaction-help">Choose the runtime controls included in generated and copied code.</p>
+    <div class="studio-interaction-options">
+      ${renderInteractionToggle("moveEnabled", "Move", "Drag selected objects", options.moveEnabled)}
+      ${renderInteractionToggle("resizeEnabled", "Resize", "Resize with selection handles", options.resizeEnabled)}
+    </div>
+  `;
+}
+
+function renderInteractionToggle(id: string, label: string, description: string, checked: boolean): string {
+  return `
+    <label class="studio-interaction-toggle">
+      <span><strong>${label}</strong><small>${description}</small></span>
+      <input type="checkbox" data-generated-interaction="${id}"${checked ? " checked" : ""}>
+    </label>
+  `;
+}
+
 function renderProperty(row: StudioPropertyRow): string {
   return `
     <div class="studio-property">
@@ -147,6 +166,10 @@ export function renderStudioLayout(options: StudioLayoutOptions): string {
           <details open>
             <summary>Renderer</summary>
             <div class="studio-renderer-switch">${renderRendererSwitch(options.rendererLabel)}</div>
+          </details>
+          <details open>
+            <summary>Generated interactions</summary>
+            ${renderGeneratedInteractions(options.generatedInteractions)}
           </details>
           <details>
             <summary>Performance</summary>

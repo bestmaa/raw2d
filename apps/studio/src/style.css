@@ -104,6 +104,16 @@ kbd { color: #77839a; font-size: 10px; font-family: ui-monospace, SFMono-Regular
 .studio-renderer-option { display: grid; gap: 3px; min-height: 56px; padding: 9px; text-align: left; }
 .studio-renderer-option small { color: #78869b; font-size: 9px; }
 .studio-renderer-option.is-active { border-color: #735cff; background: #241f4a; }
+.studio-interaction-help { margin: 0 0 10px; color: #78869b; font-size: 11px; line-height: 1.45; }
+.studio-interaction-options { display: grid; gap: 7px; }
+.studio-interaction-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 52px; padding: 9px 10px; border: 1px solid #2a3040; border-radius: 8px; background: #171b25;
+}
+.studio-interaction-toggle > span { display: grid; gap: 3px; }
+.studio-interaction-toggle strong { color: #dfe6f3; font-size: 12px; }
+.studio-interaction-toggle small { color: #78869b; font-size: 10px; }
+.studio-interaction-toggle input { width: 18px; height: 18px; margin: 0; accent-color: #0169cc; cursor: pointer; }
 .studio-layer-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px 34px 40px; min-width: 0; gap: 4px; }
 .studio-layer-row button { min-width: 0; padding: 7px 5px; font-size: 9px; }
 .studio-layer { display: flex; align-items: center; justify-content: space-between; gap: 7px; text-align: left; }

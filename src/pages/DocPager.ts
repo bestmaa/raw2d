@@ -16,11 +16,11 @@ export function createDocPager(topic: DocTopic, language: DocLanguage, onSelect:
   }
 
   if (previous) {
-    footer.append(createPagerButton(previous, getDocUiText(language).previous, language, onSelect));
+    footer.append(createPagerButton(previous, getDocUiText(language).previous, language, false, onSelect));
   }
 
   if (next) {
-    footer.append(createPagerButton(next, getDocUiText(language).next, language, onSelect));
+    footer.append(createPagerButton(next, getDocUiText(language).next, language, true, onSelect));
   }
 
   return footer;
@@ -38,16 +38,22 @@ function createProgress(topic: DocTopic, index: number, total: number, language:
   return progress;
 }
 
-function createPagerButton(topic: DocTopic, eyebrow: string, language: DocLanguage, onSelect: (topic: DocTopic) => void): HTMLElement {
+function createPagerButton(
+  topic: DocTopic,
+  eyebrow: string,
+  language: DocLanguage,
+  isNext: boolean,
+  onSelect: (topic: DocTopic) => void
+): HTMLElement {
   const button = document.createElement("button");
   const small = document.createElement("span");
   const label = document.createElement("strong");
 
   button.type = "button";
-  button.className = "doc-pager-button";
+  button.className = `doc-pager-button ${isNext ? "is-next" : "is-previous"}`;
   button.dataset.topicId = topic.id;
   button.setAttribute("aria-label", `${eyebrow}: ${translateTopic(topic, language).label}`);
-  small.textContent = eyebrow;
+  small.textContent = isNext ? `${eyebrow} →` : `← ${eyebrow}`;
   label.textContent = translateTopic(topic, language).label;
   button.append(small, label);
   button.addEventListener("click", () => onSelect(topic));

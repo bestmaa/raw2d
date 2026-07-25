@@ -17,6 +17,7 @@ export function createCountControl(options: BenchmarkSceneOptions): BenchmarkInp
   const input = document.createElement("input");
   const value = document.createElement("strong");
 
+  label.className = "benchmark-control";
   text.textContent = "Objects";
   input.type = "range";
   input.min = "20";
@@ -33,6 +34,7 @@ export function createKindControl(options: BenchmarkSceneOptions): BenchmarkInpu
   const text = document.createElement("span");
   const input = document.createElement("select");
 
+  label.className = "benchmark-control";
   text.textContent = "Object type";
   input.append(new Option("Rect", "rect"), new Option("Circle", "circle"), new Option("Mixed", "mixed"));
   input.value = options.objectKind;
@@ -46,6 +48,7 @@ export function createStaticRatioControl(options: BenchmarkSceneOptions): Benchm
   const input = document.createElement("input");
   const value = document.createElement("strong");
 
+  label.className = "benchmark-control";
   text.textContent = "Static ratio";
   input.type = "range";
   input.min = "0";
@@ -62,6 +65,7 @@ export function createToggleControl(labelText: string, checked: boolean): Benchm
   const input = document.createElement("input");
   const text = document.createElement("span");
 
+  label.className = "benchmark-toggle";
   input.type = "checkbox";
   input.checked = checked;
   text.textContent = labelText;
@@ -77,7 +81,7 @@ export function createPresetControls(): BenchmarkPresetControls {
     createPresetButton("Culling stress", { objectCount: 400, objectKind: "mixed", staticRatio: 0.6, cullingEnabled: true, atlasEnabled: true })
   ];
 
-  element.className = "example-actions";
+  element.className = "example-actions benchmark-presets";
   element.append(...buttons.map((preset) => preset.button));
   return { element, buttons };
 }

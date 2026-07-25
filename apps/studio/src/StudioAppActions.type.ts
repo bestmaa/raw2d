@@ -3,10 +3,12 @@ import type { StudioSceneState } from "./StudioSceneState.type";
 import type { StudioAction } from "./StudioActions.type";
 import type { StudioArrangementAction } from "./StudioArrangement.type";
 import type { StudioNavigationAction } from "./StudioNavigation.type";
+import type { StudioGeneratedInteractionSettings } from "./StudioGeneratedInteractions.type";
 
 export interface StudioAppActionBindingOptions {
   readonly root: HTMLElement;
   readonly getScene: () => StudioSceneState;
+  readonly getGeneratedInteractions: () => StudioGeneratedInteractionSettings;
   readonly setScene: (scene: StudioSceneState) => void;
   readonly setRendererMode: (mode: StudioRendererMode) => void;
   readonly setSelectedObjectId: (selectedObjectId: string | undefined) => void;

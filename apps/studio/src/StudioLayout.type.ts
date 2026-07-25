@@ -1,4 +1,5 @@
 import type { StudioAssetPanelModel } from "./StudioAssetPanel.type";
+import type { StudioGeneratedInteractionSettings } from "./StudioGeneratedInteractions.type";
 import type { StudioMinimapModel } from "./StudioNavigation.type";
 import type { StudioPropertyField } from "./StudioProperties.type";
 import type { StudioStatsPanelModel } from "./StudioStats.type";
@@ -29,6 +30,7 @@ export interface StudioLayoutOptions {
   readonly statusMessage: string;
   readonly objectCount: number;
   readonly generatedCode: string;
+  readonly generatedInteractions: StudioGeneratedInteractionSettings;
   readonly layers: readonly StudioLayerItem[];
   readonly properties: readonly StudioPropertyRow[];
   readonly propertyFields: readonly StudioPropertyField[];

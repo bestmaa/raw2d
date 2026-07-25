@@ -116,7 +116,7 @@ function handleAction(options: StudioAppActionBindingOptions, action: StudioActi
   }
 
   if (action === "copy-canvas-code") {
-    void copyStudioCanvasCode({ scene: options.getScene() })
+    void copyStudioCanvasCode({ scene: options.getScene(), interactions: options.getGeneratedInteractions() })
       .then(() => { options.setStatusMessage("Copied Canvas code"); options.mount(); })
       .catch((error: unknown) => { options.setStatusMessage(`Copy error: ${getErrorMessage(error)}`); options.mount(); });
     return;

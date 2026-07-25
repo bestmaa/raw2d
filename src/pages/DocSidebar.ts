@@ -2,6 +2,7 @@ import type { DocGroup, DocLanguage, DocTopic } from "./DocPage.type";
 import { getDocUiText, translateTopic } from "./DocI18n";
 import { findFirstDocSearchMatch, getDocSearchScore } from "./DocSearch";
 import { docGroups } from "./DocTopics";
+import { createDocFontSizeControl } from "./DocFontSize";
 
 export interface DocSidebarOptions {
   readonly activeTopicId: string;
@@ -28,6 +29,9 @@ export function createDocSidebarChildren(options: DocSidebarOptions): readonly H
 
 function createSidebarLinks(): HTMLElement {
   const wrapper = document.createElement("div");
+  const controls = document.createElement("div");
+  const themeMount = document.createElement("div");
+
   wrapper.className = "doc-sidebar-links";
   wrapper.innerHTML = `
     <a href="/" class="doc-brand" aria-label="Raw2D home"><span>R2</span><strong>Raw2D</strong><small>Documentation</small></a>
@@ -35,6 +39,10 @@ function createSidebarLinks(): HTMLElement {
       <a href="/examples/">Examples</a><a href="/studio">Studio</a><a href="/readme">Reference</a>
     </nav>
   `;
+  controls.className = "doc-top-controls";
+  themeMount.setAttribute("data-site-theme-mount", "true");
+  controls.append(themeMount, createDocFontSizeControl());
+  wrapper.append(controls);
   return wrapper;
 }
 

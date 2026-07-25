@@ -6,8 +6,10 @@ export function createStudioCanvasCode(options: StudioCanvasCodeExportOptions): 
   const width = options.width ?? 800;
   const height = options.height ?? 600;
   const backgroundColor = options.backgroundColor ?? "#0a121c";
-  const imports = collectCanvasCodeImports(options.scene.objects);
+  const interactions = options.interactions ?? { moveEnabled: true, resizeEnabled: true };
+  const imports = collectCanvasCodeImports(options.scene.objects, interactions.moveEnabled || interactions.resizeEnabled);
   const objectCode = options.scene.objects.map((object, index) => createObjectCode(object, `object${index + 1}`, "scene")).join("\n\n");
+  const interactionCode = createInteractionCode(interactions, width, height);
 
   return [
     `import { ${imports.join(", ")} } from "raw2d";`,
@@ -29,7 +31,7 @@ export function createStudioCanvasCode(options: StudioCanvasCodeExportOptions): 
     "",
     objectCode,
     "",
-    "renderer.render(scene, camera);"
+    interactionCode
   ].filter((line) => line !== undefined).join("\n");
 }
 
@@ -41,20 +43,76 @@ export async function copyStudioCanvasCode(options: CopyStudioCanvasCodeOptions)
   return code;
 }
 
-function collectCanvasCodeImports(objects: readonly StudioSceneObject[]): readonly string[] {
+function collectCanvasCodeImports(objects: readonly StudioSceneObject[], includeInteractions: boolean): readonly string[] {
   const names = new Set<string>(["BasicMaterial", "Camera2D", "Canvas", "Scene"]);
+
+  if (includeInteractions) names.add("InteractionController");
 
   for (const object of objects) {
     names.add(getClassName(object));
     if (object.type === "sprite") names.add("Texture");
     if (object.type === "group") {
-      for (const childImport of collectCanvasCodeImports(object.children)) {
+      for (const childImport of collectCanvasCodeImports(object.children, false)) {
         names.add(childImport);
       }
     }
   }
 
   return [...names].sort();
+}
+
+function createInteractionCode(
+  interactions: NonNullable<StudioCanvasCodeExportOptions["interactions"]>,
+  width: number,
+  height: number
+): string {
+  if (!interactions.moveEnabled && !interactions.resizeEnabled) {
+    return "renderer.render(scene, camera);";
+  }
+
+  const enabledFeatures = [
+    "interaction.enableSelection();",
+    interactions.moveEnabled ? "interaction.enableDrag();" : undefined,
+    interactions.resizeEnabled ? "interaction.enableResize();" : undefined
+  ].filter((line): line is string => line !== undefined);
+  const renderBody = interactions.resizeEnabled
+    ? [
+        "  renderer.render(scene, camera);",
+        "  const context = renderer.getContext();",
+        "  context.save();",
+        "  context.fillStyle = \"#facc15\";",
+        "  context.strokeStyle = \"#0a121c\";",
+        "  context.lineWidth = 2;",
+        "  context.scale(camera.zoom, camera.zoom);",
+        "  context.translate(-camera.x, -camera.y);",
+        "",
+        "  for (const handle of interaction.getResizeHandles()) {",
+        "    context.fillRect(handle.x, handle.y, handle.width, handle.height);",
+        "    context.strokeRect(handle.x, handle.y, handle.width, handle.height);",
+        "  }",
+        "",
+        "  context.restore();"
+      ]
+    : ["  renderer.render(scene, camera);"];
+
+  return [
+    "const interaction = new InteractionController({",
+    "  canvas,",
+    "  scene,",
+    "  camera,",
+    `  width: ${width},`,
+    `  height: ${height},`,
+    "  onChange: () => render()",
+    "});",
+    "",
+    ...enabledFeatures,
+    "",
+    "render();",
+    "",
+    "function render(): void {",
+    ...renderBody,
+    "}"
+  ].join("\n");
 }
 
 function createObjectCode(object: StudioSceneObject, variableName: string, parentName: string): string {

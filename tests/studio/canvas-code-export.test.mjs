@@ -52,9 +52,33 @@ test("Studio Canvas code export generates public Raw2D code", async () => {
   assert.match(code, /new Sprite/);
   assert.match(code, /new Texture/);
   assert.match(code, /new BasicMaterial/);
+  assert.match(code, /new InteractionController/);
+  assert.match(code, /interaction\.enableDrag\(\)/);
+  assert.match(code, /interaction\.enableResize\(\)/);
+  assert.match(code, /interaction\.getResizeHandles\(\)/);
   assert.match(code, /renderer\.render\(scene, camera\)/);
   assert.doesNotMatch(code, /Studio/);
   assert.doesNotMatch(code, /apps\/studio/);
+});
+
+test("Studio Canvas code export independently controls move and resize code", async () => {
+  const module = await importCanvasCodeExportModule();
+  const moveOnly = module.createStudioCanvasCode({
+    scene: createScene(),
+    interactions: { moveEnabled: true, resizeEnabled: false }
+  });
+  const staticCode = module.createStudioCanvasCode({
+    scene: createScene(),
+    interactions: { moveEnabled: false, resizeEnabled: false }
+  });
+
+  assert.match(moveOnly, /interaction\.enableDrag\(\)/);
+  assert.doesNotMatch(moveOnly, /interaction\.enableResize\(\)/);
+  assert.doesNotMatch(moveOnly, /interaction\.getResizeHandles\(\)/);
+  assert.doesNotMatch(staticCode, /InteractionController/);
+  assert.doesNotMatch(staticCode, /interaction\.enableDrag\(\)/);
+  assert.doesNotMatch(staticCode, /interaction\.enableResize\(\)/);
+  assert.match(staticCode, /renderer\.render\(scene, camera\)/);
 });
 
 test("Studio Canvas code export copies generated code to clipboard", async () => {

@@ -1,0 +1,137 @@
+:root {
+  --doc-body-font-size: 17px;
+  --doc-code-font-size: 13px;
+  --doc-header-copy-size: 19px;
+  --doc-nav-font-size: 13px;
+  --doc-small-font-size: 12px;
+}
+
+:root[data-doc-font-size="compact"] {
+  --doc-body-font-size: 15px;
+  --doc-code-font-size: 12px;
+  --doc-header-copy-size: 17px;
+  --doc-nav-font-size: 12px;
+  --doc-small-font-size: 11px;
+}
+
+:root[data-doc-font-size="large"] {
+  --doc-body-font-size: 19px;
+  --doc-code-font-size: 14px;
+  --doc-header-copy-size: 21px;
+  --doc-nav-font-size: 14px;
+  --doc-small-font-size: 13px;
+}
+
+.doc-top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 4px 0;
+}
+
+.doc-top-controls [data-site-theme-mount] {
+  margin: 0;
+}
+
+.doc-font-control {
+  display: grid;
+  grid-template-columns: 34px minmax(54px, auto) 34px;
+  align-items: center;
+  min-height: 38px;
+  overflow: hidden;
+  border: 1px solid var(--site-border);
+  border-radius: 11px;
+  background: var(--site-surface);
+}
+
+.doc-font-control button {
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--site-foreground);
+  cursor: pointer;
+  font: 750 18px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.doc-font-control button:hover:not(:disabled) {
+  background: rgb(1 105 204 / 14%);
+  color: var(--site-accent);
+}
+
+.doc-font-control button:disabled {
+  color: var(--site-muted);
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.doc-font-value {
+  color: var(--site-muted);
+  font: 650 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+.doc-header p:not(.doc-eyebrow) {
+  font-size: var(--doc-header-copy-size);
+}
+
+.doc-section p,
+.doc-quick-start p,
+.doc-path-card > span:not(.doc-path-index),
+.doc-demo-panel p {
+  font-size: var(--doc-body-font-size);
+}
+
+.doc-nav-button {
+  font-size: var(--doc-nav-font-size);
+}
+
+.doc-nav-group-description,
+.doc-nav-group > summary h2,
+.doc-product-links a {
+  font-size: var(--doc-small-font-size);
+}
+
+.doc-code-toggle pre,
+.doc-code-toggle code {
+  font-size: var(--doc-code-font-size);
+}
+
+.doc-pager-progress {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--doc-nav-font-size);
+}
+
+.doc-pager-button {
+  min-width: 0;
+}
+
+.doc-pager-button strong {
+  font-size: var(--doc-body-font-size);
+}
+
+.doc-pager-button.is-next {
+  grid-column: 2;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .doc-top-controls {
+    margin-inline: 8px;
+  }
+
+  .doc-nav {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .doc-pager-progress {
+    grid-column: 1;
+  }
+
+  .doc-pager-button.is-next {
+    grid-column: 1;
+  }
+}

@@ -19,12 +19,16 @@ test("Studio exposes compact product controls and live generated code", async ()
   const layout = await read("apps/studio/src/StudioLayout.ts");
   const toolbar = await read("apps/studio/src/StudioToolbar.ts");
   const codeDock = await read("apps/studio/src/StudioCodeDock.ts");
+  const actions = await read("apps/studio/src/StudioActions.ts");
 
   assert.match(layout, /renderStudioCodeDock/);
   assert.match(toolbar, /button\("new-scene"/);
   assert.match(toolbar, /Arrange/);
   assert.match(codeDock, /Generated Raw2D code/);
   assert.match(codeDock, /data-action="copy-canvas-code"/);
+  assert.match(layout, /Generated interactions/);
+  assert.match(layout, /data-generated-interaction/);
+  assert.match(actions, /querySelectorAll<HTMLButtonElement>\('\[data-action="copy-canvas-code"\]'\)/);
 });
 
 async function read(relativePath) {

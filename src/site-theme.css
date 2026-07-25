@@ -1,0 +1,202 @@
+:root {
+  --site-accent: #0169cc;
+  --site-accent-hover: #005db8;
+  --site-background: #111111;
+  --site-border: #303030;
+  --site-foreground: #fcfcfc;
+  --site-muted: #a6a6a6;
+  --site-surface: #191919;
+  --site-surface-raised: #202020;
+  color: var(--site-foreground);
+  background: var(--site-background);
+}
+
+:root[data-theme="light"] {
+  --site-background: #ffffff;
+  --site-border: #dedede;
+  --site-foreground: #0d0d0d;
+  --site-muted: #626262;
+  --site-surface: #f7f7f7;
+  --site-surface-raised: #ffffff;
+}
+
+body {
+  background: var(--site-background);
+  color: var(--site-foreground);
+}
+
+.site-theme-switch {
+  display: flex;
+  width: fit-content;
+  padding: 3px;
+  border: 1px solid var(--site-border);
+  border-radius: 11px;
+  background: var(--site-surface);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 10%);
+}
+
+.site-theme-switch button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--site-muted);
+  cursor: pointer;
+  font: 650 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.site-theme-switch button[aria-pressed="true"] {
+  background: var(--site-accent);
+  color: #ffffff;
+}
+
+.site-theme-floating {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 100;
+}
+
+.doc-page,
+.readme-page,
+.visual-test-page {
+  background: var(--site-background);
+  color: var(--site-foreground);
+}
+
+.doc-sidebar,
+.readme-sidebar {
+  border-color: var(--site-border);
+  background: var(--site-surface);
+}
+
+.doc-sidebar-links [data-site-theme-mount],
+.readme-sidebar-header [data-site-theme-mount] {
+  margin: 12px 4px 0;
+}
+
+.doc-brand > span {
+  background: var(--site-accent);
+}
+
+.doc-brand small,
+.doc-sidebar h1,
+.doc-nav-group-description,
+.doc-nav-group > summary span,
+.doc-nav-button,
+.readme-nav-button,
+.doc-header p:not(.doc-eyebrow),
+.doc-section p,
+.readme-markdown p,
+.readme-markdown li {
+  color: var(--site-muted);
+}
+
+.doc-product-links a,
+.doc-header-actions a,
+.doc-path-card,
+.doc-section,
+.doc-quick-start,
+.doc-pager-button,
+.readme-markdown p code,
+.readme-markdown li code {
+  border-color: var(--site-border);
+  background: var(--site-surface-raised);
+  color: var(--site-foreground);
+}
+
+.doc-product-links a:hover,
+.doc-nav-group > summary:hover,
+.doc-nav-group[open] > summary,
+.doc-nav-button:hover,
+.doc-nav-button.is-active,
+.readme-nav-button:hover,
+.readme-nav-button.is-active {
+  border-color: var(--site-accent);
+  background: rgb(1 105 204 / 12%);
+  color: var(--site-foreground);
+}
+
+.doc-nav-button.is-active {
+  box-shadow: inset 2px 0 var(--site-accent);
+}
+
+.doc-language-button,
+.doc-search button,
+.doc-search input {
+  border-color: var(--site-border);
+  background: var(--site-surface-raised);
+  color: var(--site-foreground);
+}
+
+.doc-language-button.is-active,
+.doc-language-button:hover,
+.doc-search button:hover {
+  border-color: var(--site-accent);
+  background: rgb(1 105 204 / 14%);
+}
+
+.doc-content {
+  background:
+    radial-gradient(circle at 70% -10%, rgb(1 105 204 / 10%), transparent 32%),
+    var(--site-background);
+}
+
+.doc-eyebrow,
+.readme-eyebrow,
+.doc-back,
+.doc-path-card small,
+.doc-section-step {
+  color: var(--site-accent) !important;
+}
+
+.doc-header-actions a.is-primary,
+.doc-path-index,
+.doc-live-check {
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: #ffffff;
+}
+
+.doc-section-step {
+  background: rgb(1 105 204 / 12%);
+}
+
+.doc-code-toggle,
+.doc-code-toggle summary,
+.doc-code-toggle pre,
+.visual-test-results,
+pre {
+  border-color: var(--site-border);
+  background: var(--site-surface);
+  color: var(--site-foreground);
+}
+
+code {
+  color: var(--site-foreground);
+}
+
+.doc-demo-panel {
+  border-color: var(--site-border);
+  background: var(--site-surface);
+}
+
+.readme-page,
+.readme-markdown p,
+.readme-markdown li {
+  font-size: 17px;
+}
+
+@media (max-width: 640px) {
+  .site-theme-floating {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .site-theme-switch button {
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+}

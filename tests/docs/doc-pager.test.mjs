@@ -10,6 +10,8 @@ test("docs pager exposes beginner group progress and stable topic ids", () => {
   assert.match(pager, /group\.topics\.findIndex/);
   assert.match(pager, /button\.dataset\.topicId = topic\.id/);
   assert.match(pager, /step \$\{index \+ 1\}/);
+  assert.match(pager, /isNext \? "is-next" : "is-previous"/);
+  assert.match(pager, /isNext \? `\$\{eyebrow\} →` : `← \$\{eyebrow\}`/);
 });
 
 test("beginner docs keep Start Here as the first navigation group", () => {
