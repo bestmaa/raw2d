@@ -1,5 +1,6 @@
 import "./style.css";
 import "./home.css";
+import "./labs.css";
 import "./docs.css";
 import "./docs-modern.css";
 import "./site-theme.css";

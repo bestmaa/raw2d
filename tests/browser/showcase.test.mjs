@@ -3,10 +3,11 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { getAvailableBrowserTestPort } from "./browser-test-port.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const viteBin = fileURLToPath(new URL("../../node_modules/vite/bin/vite.js", import.meta.url));
-const port = 6200 + Math.floor(Math.random() * 700);
+const port = await getAvailableBrowserTestPort();
 const baseUrl = `http://127.0.0.1:${port}`;
 
 test("showcase page serves visual demo controls and modules", async (t) => {

@@ -1,6 +1,5 @@
 import type { DocTopic } from "./DocPage.type";
-
-interface TopicCopy { readonly label: string; readonly title: string; readonly description: string; }
+import type { TopicCopy } from "./DocHinglish.type";
 
 const releaseTopicIds = new Set([
   "v1-release-checklist",

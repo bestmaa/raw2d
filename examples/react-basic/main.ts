@@ -1,7 +1,16 @@
-import { createElement, useState, type ReactElement } from "react";
+import { createElement, useCallback, useState, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { Texture } from "raw2d";
-import { Raw2DCanvas, RawCircle, RawLine, RawRect, RawSprite, RawText2D } from "raw2d-react";
+import {
+  Raw2DCanvas,
+  RawCircle,
+  RawLine,
+  RawRect,
+  RawSprite,
+  RawText2D,
+  type Raw2DCanvasReadyEvent,
+  type Raw2DReactRendererKind
+} from "raw2d-react";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 const texture = new Texture({ source: createSpriteSource(), width: 32, height: 32 });
@@ -14,10 +23,15 @@ createRoot(app).render(createElement(ReactExample));
 
 function ReactExample(): ReactElement {
   const [compact, setCompact] = useState(false);
+  const [requestedRenderer, setRequestedRenderer] = useState<Raw2DReactRendererKind>("canvas");
+  const [activeRenderer, setActiveRenderer] = useState<Raw2DReactRendererKind>("canvas");
   const rectWidth = compact ? 92 : 140;
   const circleX = compact ? 250 : 300;
   const spriteX = compact ? 340 : 430;
   const label = compact ? "Compact React scene" : "Raw2D React";
+  const handleReady = useCallback((event: Raw2DCanvasReadyEvent): void => {
+    setActiveRenderer(event.rendererKind);
+  }, []);
 
   return createElement("div", { className: "example-runtime" }, [
     createElement("div", { key: "stage" }, [
@@ -26,18 +40,25 @@ function ReactExample(): ReactElement {
         backgroundColor: "#10141c",
         height: 360,
         key: "canvas",
-        renderer: "canvas",
+        onReady: handleReady,
+        renderer: requestedRenderer,
+        style: { height: "auto", width: "100%" },
         width: 640
       }, createSceneChildren({ compact, rectWidth, circleX, spriteX, label })),
       createElement("pre", { id: "raw2d-stats", key: "stats" }, [
-        "renderer: canvas | package: raw2d-react\n",
-        `objects: 5 | compact: ${compact ? "on" : "off"}`
+        `requested: ${requestedRenderer} | active: ${activeRenderer}\n`,
+        `objects: 5 | compact: ${compact ? "on" : "off"} | package: raw2d-react`
       ])
     ]),
     createElement("aside", { className: "example-info", key: "info" }, [
       createElement("h2", { key: "heading" }, "React bridge"),
       createElement("pre", { key: "install" }, "npm install raw2d raw2d-react react react-dom"),
       createElement("pre", { key: "import" }, "import { Raw2DCanvas, RawRect } from \"raw2d-react\";"),
+      createElement("p", { className: "example-control-label", key: "renderer-label" }, "Renderer"),
+      createElement("div", { className: "example-actions", key: "renderers" }, [
+        createRendererButton("Canvas", "canvas", requestedRenderer, setRequestedRenderer),
+        createRendererButton("WebGL2", "webgl", requestedRenderer, setRequestedRenderer)
+      ]),
       createElement("div", { className: "example-actions", key: "actions" }, [
         createElement("button", {
           id: "toggle-layout",
@@ -48,13 +69,30 @@ function ReactExample(): ReactElement {
         createElement("button", {
           id: "reset-layout",
           key: "reset",
-          onClick: (): void => setCompact(false),
+          onClick: (): void => {
+            setCompact(false);
+            setRequestedRenderer("canvas");
+          },
           type: "button"
         }, "Reset")
       ]),
-      createElement("pre", { key: "note" }, "Raw2D objects stay in the scene.\nReact props update their data, then the renderer redraws.")
+      createElement("pre", { key: "note" }, "React props update object data.\nWebGL2 falls back to Canvas when unavailable.\nonReady reports the renderer actually in use.")
     ])
   ]);
+}
+
+function createRendererButton(
+  label: string,
+  renderer: Raw2DReactRendererKind,
+  activeRenderer: Raw2DReactRendererKind,
+  selectRenderer: (renderer: Raw2DReactRendererKind) => void
+): ReactElement {
+  return createElement("button", {
+    "aria-pressed": renderer === activeRenderer,
+    key: renderer,
+    onClick: (): void => selectRenderer(renderer),
+    type: "button"
+  }, label);
 }
 
 function createSceneChildren(options: SceneChildrenOptions): readonly ReactElement[] {

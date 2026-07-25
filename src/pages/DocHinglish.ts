@@ -1,12 +1,13 @@
 import type { DocSection, DocTopic } from "./DocPage.type";
+import type { TopicCopy } from "./DocHinglish.type";
 import { createHinglishReleaseBody, releaseTopicCopy } from "./DocHinglishReleaseCopy";
-
-interface TopicCopy { readonly label: string; readonly title: string; readonly description: string; }
-
+import { createStudioHinglishSection, studioTopicCopy } from "./DocHinglishStudioCopy";
 const topicCopy: Record<string, TopicCopy> = {
+  ...studioTopicCopy,
   "recipe-poster": { label: "2D Poster Banayein", title: "2D Poster Banayein", description: "Background, card, circle aur text ke saath complete Canvas composition." },
   "recipe-interaction": { label: "Shapes Interactive Banayein", title: "Shapes Interactive Banayein", description: "Renderer ko input se couple kiye bina selection, drag aur resize add karein." },
   "recipe-react-scene": { label: "React Scene", title: "Raw2D React Scene Banayein", description: "Sabse easy React path ke liye component wrappers use karein." },
+  "react-package": { label: "React Package", title: "React Package", description: "Raw2DCanvas aur component wrappers ke saath responsive Canvas ya WebGL scene banayein." },
   "recipe-studio-code": { label: "Studio Se Code", title: "Studio Me Design, Code Me Continue", description: "Visual design karein aur public Raw2D code export karein." },
   setup: { label: "Install / Setup", title: "Install / Setup", description: "Raw2D ko npm ya CDN se start karne ka seedha tarika." },
   "start-here-guide": { label: "Start Here", title: "Yahan Se Shuru Karein", description: "Pehli baar Raw2D use karne ke liye simple beginner path." },
@@ -155,6 +156,11 @@ const titleCopy = new Map<string, string>([
 ]);
 
 const bodyCopy = new Map<string, string>([
+  ["Install", "Raw2D, React bridge, React aur React DOM ko ek saath install karein."],
+  ["Basic Canvas", "Raw2DCanvas canvas element aur renderer own karta hai. Child components scene objects add karke render request karte hain."],
+  ["Responsive Canvas", "width aur height logical scene size hain. style me width 100% aur height auto dekar display ko bina stretch kiye container me fit karein."],
+  ["Primitives", "RawRect, RawCircle, RawLine, RawSprite aur RawText2D public Raw2D objects ke React wrappers hain."],
+  ["Sprite", "RawSprite ko existing Texture pass karein, jisse asset loading explicit aur renderer-neutral rahe."],
   ["Recommended NPM Install", "Sabse pehle umbrella package use karein. Isme stable Raw2D public API milti hai."],
   ["What To Install First", "Pehle umbrella package install karein. Seekhte waqt imports simple rahte hain."], ["First Render Goal", "Canvas, Scene, Camera2D, ek Rect, aur ek render call se pehla output verify karein."],
   ["Beginner Order", "Install se shuru karein, phir Canvas, Scene, Camera, shape, texture, WebGL, interaction, React ya MCP tak jayein."], ["What To Open Next", "Is page ke baad Beginner Path aur runnable examples open karein."],
@@ -234,19 +240,16 @@ export function createHinglishTopic(topic: DocTopic): DocTopic {
 }
 
 function createHinglishSection(topic: DocTopic, section: DocSection): DocSection {
+  const studioSection = createStudioHinglishSection(topic.id, section);
+  if (studioSection) return studioSection;
   const title = titleCopy.get(section.title) ?? section.title;
-  const body = bodyCopy.get(section.title) ?? createHinglishReleaseBody(topic, title) ?? createDefaultBody(topic, title);
+  const body = bodyCopy.get(section.title) ?? createHinglishReleaseBody(topic, title) ?? section.body;
   return { ...section, title, body };
-}
-
-function createDefaultBody(topic: DocTopic, sectionTitle: string): string {
-  const topicName = topicCopy[topic.id]?.label ?? topic.label;
-  return `${topicName}: "${sectionTitle}" ka practical flow yahan hai. Code copy karke same Raw2D API ke saath try kar sakte hain.`;
 }
 function fallbackTopic(topic: DocTopic): TopicCopy {
   return {
     label: topic.label,
     title: topic.title,
-    description: `${topic.label} ka practical Raw2D workflow yahan simple tarike se explain kiya gaya hai.`
+    description: topic.description
   };
 }

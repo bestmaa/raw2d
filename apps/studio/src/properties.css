@@ -27,7 +27,8 @@
   font-size: 13px;
 }
 
-.studio-property-field input {
+.studio-property-field input,
+.studio-property-field select {
   min-width: 0;
   border: 1px solid #2b5368;
   border-radius: 6px;
@@ -37,9 +38,19 @@
   font: inherit;
 }
 
+.studio-property-field select { cursor: pointer; }
+
 .studio-property-field input[type="color"] {
   height: 36px;
   padding: 3px;
+}
+
+.studio-property-field input[type="checkbox"] {
+  width: 42px;
+  height: 22px;
+  justify-self: end;
+  accent-color: #35c2ff;
+  cursor: pointer;
 }
 
 .studio-stats {

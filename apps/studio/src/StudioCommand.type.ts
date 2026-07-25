@@ -1,4 +1,5 @@
 import type { StudioMaterialState, StudioSceneObject, StudioSceneState } from "./StudioSceneState.type";
+import type { StudioTextAlign } from "./StudioTextAlignment.type";
 
 export interface StudioTransformState {
   readonly x?: number;
@@ -16,6 +17,7 @@ export interface StudioTransformState {
 export interface StudioTextContentState {
   readonly text?: string;
   readonly font?: string;
+  readonly align?: StudioTextAlign;
 }
 
 export interface StudioCreateObjectCommand {

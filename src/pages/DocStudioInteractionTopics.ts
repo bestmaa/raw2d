@@ -85,33 +85,44 @@ redoStudioHistory`
   },
   {
     id: "studio-shell",
-    label: "Studio Shell",
-    title: "Studio MVP Shell",
-    description: "A placeholder route for the future editor that stays separate from Raw2D runtime packages.",
+    label: "Studio Overview",
+    title: "Raw2D Studio Overview",
+    description: "The working visual editor for creating, editing, saving, and exporting explicit Raw2D scenes.",
     sections: [
       {
-        title: "Route",
-        body: "The /studio route in the docs app is a UI-only shell for planning the editor layout. The separate apps/studio Vite app is the implementation workspace.",
-        code: `open /studio
-npm --prefix apps/studio run dev`
+        title: "Open The Editor",
+        body: "Open /studio to use the real editor. The left rail creates objects, the center canvas selects and transforms them, the Inspector edits exact values, and the code dock shows public Raw2D TypeScript live.",
+        code: `/studio
+/doc#recipe-studio-code`
       },
       {
-        title: "Purpose",
-        body: "The shell gives Raw2D a visible editor direction without coupling Studio to core, Canvas, WebGL, interaction, sprite, or text packages.",
-        code: `Studio UI -> future editor state
-Raw2D packages -> runtime engine`
+        title: "Create And Transform",
+        body: "Create Rect, Circle, Line, Text2D, or Sprite objects. Drag an object body to move it; drag connected corner handles to resize it. Text stays vertically centered inside its selection box and supports Left, Center, and Right alignment.",
+        code: `body drag -> x, y
+corner drag -> geometry or text font size
+Text Align -> left | center | right`
       },
       {
-        title: "App Boundary",
-        body: "Studio app code lives under apps/studio. Runtime packages must not import it, and built files go to dist-studio.",
-        code: `apps/studio
-dist-studio  # ignored build output`
+        title: "Project Data Or App Code",
+        body: "Save JSON downloads editable .raw2d.json project data that Open JSON can restore. Download .ts creates runnable app code using public raw2d imports. The JSON file is not a plugin, and generated code does not import Studio internals.",
+        code: `Save JSON -> editable scene.raw2d.json
+Open JSON -> restore the design
+Download .ts -> runnable scene.raw2d.ts
+import { Canvas, Scene, Text2D } from "raw2d";`
       },
       {
-        title: "Verification",
-        body: "The first shell is verified with strict TypeScript, Vite production build, and browser checks for the topbar, tools, layers, properties, workspace, and console errors.",
-        code: `npm --prefix apps/studio run typecheck
-npm --prefix apps/studio run build`
+        title: "Architecture Boundary",
+        body: "Studio composes Raw2D packages from apps/studio. Core, Canvas, WebGL, interaction, sprite, and text packages never import editor UI state, so the library remains modular and installable without Studio.",
+        code: `apps/studio -> raw2d packages
+raw2d packages -X-> apps/studio`
+      },
+      {
+        title: "Verified Workflow",
+        body: "Strict TypeScript, Studio regression tests, generated-code compilation, and Chrome QA cover selection, move, resize, text alignment, live properties, JSON persistence, and TypeScript export.",
+        code: `npm run typecheck
+node --test tests/studio/*.test.mjs
+Canvas + WebGL generated code -> TypeScript compiler
+Chrome -> visual and console QA`
       }
     ]
   }

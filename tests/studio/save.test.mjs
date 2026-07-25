@@ -92,3 +92,62 @@ test("Studio save persists safe asset metadata without session object URLs", asy
     { id: "asset-1", type: "image", name: "Hero", width: 64, height: 64, mimeType: "image/png", objectIds: ["sprite-1"] }
   ]);
 });
+
+test("Studio JSON download preserves text alignment as editable project data", async () => {
+  const module = await importSaveModule();
+  const scene = {
+    ...createScene(),
+    objects: [
+      {
+        id: "text-1",
+        type: "text2d",
+        name: "Headline",
+        x: 320,
+        y: 180,
+        text: "Raw2D Text",
+        font: "48px sans-serif",
+        align: "center"
+      }
+    ]
+  };
+  let downloadedBlob;
+  let downloadName = "";
+  const anchor = {
+    href: "",
+    download: "",
+    click() {
+      downloadName = this.download;
+    }
+  };
+
+  module.downloadStudioScene({
+    scene,
+    documentRef: { createElement: () => anchor },
+    urlRef: {
+      createObjectURL: (blob) => {
+        downloadedBlob = blob;
+        return "blob:raw2d-scene";
+      },
+      revokeObjectURL: () => undefined
+    }
+  });
+
+  const document = JSON.parse(await downloadedBlob.text());
+  assert.equal(downloadName, "save-test.raw2d.json");
+  assert.equal(downloadedBlob.type, "application/json");
+  assert.equal(document.objects[0].align, "center");
+  assert.equal(document.objects[0].text, "Raw2D Text");
+  assert.doesNotMatch(await downloadedBlob.text(), /plugin/i);
+});
+
+test("Studio save persists object interaction switches as editable project data", async () => {
+  const module = await importSaveModule();
+  const scene = createScene();
+  scene.objects[0] = {
+    ...scene.objects[0],
+    interaction: { movable: false, resizable: true }
+  };
+
+  const document = JSON.parse(module.serializeStudioScene(scene));
+  assert.deepEqual(document.objects[0].interaction, { movable: false, resizable: true });
+});

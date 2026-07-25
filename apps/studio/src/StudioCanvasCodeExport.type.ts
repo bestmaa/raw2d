@@ -13,3 +13,8 @@ export interface StudioCanvasCodeExportOptions {
 export interface CopyStudioCanvasCodeOptions extends StudioCanvasCodeExportOptions {
   readonly clipboard?: Pick<Clipboard, "writeText">;
 }
+
+export interface DownloadStudioCanvasCodeOptions extends StudioCanvasCodeExportOptions {
+  readonly documentRef?: Document;
+  readonly urlRef?: Pick<typeof URL, "createObjectURL" | "revokeObjectURL">;
+}

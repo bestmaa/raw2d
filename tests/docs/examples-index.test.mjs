@@ -23,11 +23,22 @@ test("examples index links core example routes", () => {
 
 test("examples index uses shared example styles", () => {
   assert.match(index, /shared\/example\.css/);
-  assert.match(index, /shared\/example-theme\.ts/);
   assert.match(index, /src="\.\/main\.ts"/);
   assert.match(css, /\.example-shell/);
   assert.match(css, /\.example-card/);
-  assert.match(css, /--site-accent: #0169cc/);
+  assert.match(css, /\.example-paths/);
+  assert.match(index, /Choose a learning path/);
+  assert.match(index, /Recommended start/);
+  assert.match(index, /Ready · raw2d-react/);
+  assert.doesNotMatch(index, /early React bridge/i);
+});
+
+test("examples index links back to the product and separates React paths", () => {
+  assert.match(index, /Raw2D product links/);
+  assert.match(index, /href="\/doc"/);
+  assert.match(index, /href="\/studio"/);
+  assert.match(index, /React Fiber Toolkit/);
+  assert.match(index, /not the beginner JSX path/);
 });
 
 test("browser smoke covers examples index route", () => {

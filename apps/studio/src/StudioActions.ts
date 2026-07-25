@@ -9,7 +9,21 @@ import {
 import type { StudioSceneState } from "./StudioSceneState.type";
 
 const toolActions: readonly StudioAction[] = ["rect", "circle", "line", "text", "sprite"];
-const arrangementActions: readonly StudioAction[] = [
+const commandActions: readonly StudioAction[] = [
+  "new-scene",
+  "sample-scene",
+  "undo",
+  "redo",
+  "save-scene",
+  "load-scene",
+  "export-png",
+  "copy-selection",
+  "paste-selection",
+  "copy-canvas-code",
+  "download-canvas-code",
+  "copy-webgl-code",
+  "group",
+  "ungroup",
   "duplicate",
   "align-left",
   "align-center",
@@ -19,91 +33,19 @@ const arrangementActions: readonly StudioAction[] = [
   "align-bottom",
   "distribute-horizontal",
   "distribute-vertical",
-  "snap-grid"
+  "snap-grid",
+  "zoom-selection",
+  "fit-scene"
 ];
-const navigationActions: readonly StudioAction[] = ["zoom-selection", "fit-scene"];
 
 export function bindStudioActions(options: StudioActionBindingOptions): void {
-  const newButton = options.root.querySelector<HTMLButtonElement>('[data-action="new-scene"]');
-  const sampleButton = options.root.querySelector<HTMLButtonElement>('[data-action="sample-scene"]');
-  const undoButton = options.root.querySelector<HTMLButtonElement>('[data-action="undo"]');
-  const redoButton = options.root.querySelector<HTMLButtonElement>('[data-action="redo"]');
-  const saveButton = options.root.querySelector<HTMLButtonElement>('[data-action="save-scene"]');
-  const loadButton = options.root.querySelector<HTMLButtonElement>('[data-action="load-scene"]');
-  const exportButton = options.root.querySelector<HTMLButtonElement>('[data-action="export-png"]');
-  const copySelectionButton = options.root.querySelector<HTMLButtonElement>('[data-action="copy-selection"]');
-  const pasteSelectionButton = options.root.querySelector<HTMLButtonElement>('[data-action="paste-selection"]');
-  const copyCanvasButtons = options.root.querySelectorAll<HTMLButtonElement>('[data-action="copy-canvas-code"]');
-  const copyWebGLButton = options.root.querySelector<HTMLButtonElement>('[data-action="copy-webgl-code"]');
-  const groupButton = options.root.querySelector<HTMLButtonElement>('[data-action="group"]');
-  const ungroupButton = options.root.querySelector<HTMLButtonElement>('[data-action="ungroup"]');
-
-  newButton?.addEventListener("click", () => {
-    options.onAction("new-scene");
-  });
-
-  sampleButton?.addEventListener("click", () => {
-    options.onAction("sample-scene");
-  });
-
-  undoButton?.addEventListener("click", () => {
-    options.onAction("undo");
-  });
-
-  redoButton?.addEventListener("click", () => {
-    options.onAction("redo");
-  });
-
-  saveButton?.addEventListener("click", () => {
-    options.onAction("save-scene");
-  });
-
-  loadButton?.addEventListener("click", () => {
-    options.onAction("load-scene");
-  });
-
-  exportButton?.addEventListener("click", () => {
-    options.onAction("export-png");
-  });
-
-  copySelectionButton?.addEventListener("click", () => {
-    options.onAction("copy-selection");
-  });
-
-  pasteSelectionButton?.addEventListener("click", () => {
-    options.onAction("paste-selection");
-  });
-
-  for (const copyCanvasButton of copyCanvasButtons) {
-    copyCanvasButton.addEventListener("click", () => {
-      options.onAction("copy-canvas-code");
-    });
-  }
-
-  copyWebGLButton?.addEventListener("click", () => {
-    options.onAction("copy-webgl-code");
-  });
-
-  groupButton?.addEventListener("click", () => {
-    options.onAction("group");
-  });
-
-  ungroupButton?.addEventListener("click", () => {
-    options.onAction("ungroup");
-  });
-
-  for (const action of arrangementActions) {
-    const button = options.root.querySelector<HTMLButtonElement>(`[data-action="${action}"]`);
-    button?.addEventListener("click", () => {
-      options.onAction(action);
-    });
-  }
-
-  for (const action of navigationActions) {
-    const button = options.root.querySelector<HTMLButtonElement>(`[data-action="${action}"]`);
-    button?.addEventListener("click", () => {
-      options.onAction(action);
-    });
+  for (const action of commandActions) {
+    const buttons = options.root.querySelectorAll<HTMLButtonElement>(`[data-action="${action}"]`);
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        options.onAction(action);
+      });
+    }
   }
 
   for (const action of toolActions) {
@@ -136,6 +78,7 @@ export function createStudioActionObject(scene: StudioSceneState, action: Studio
     case "copy-selection":
     case "paste-selection":
     case "copy-canvas-code":
+    case "download-canvas-code":
     case "copy-webgl-code":
     case "group":
     case "ungroup":

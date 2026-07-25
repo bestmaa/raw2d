@@ -18,13 +18,15 @@ export const reactReconcilerTopics: readonly DocTopic[] = [
       },
       {
         title: "Future Fiber",
-        body: "raw2d-react-fiber now owns the scaffolded custom reconciler boundary while host config work waits for stable lifecycle hooks, host nodes, and commit batching.",
-        code: `<Raw2DCanvas renderer="webgl" width={800} height={480}>
-  <rawScene>
-    <rawRect x={80} y={80} width={160} height={96} />
-    <rawSprite x={320} y={96} texture={texture} />
-  </rawScene>
-</Raw2DCanvas>`
+        body: "raw2d-react-fiber is the advanced host-instance toolkit. It does not mount JSX through react-reconciler yet; that boundary waits for stable lifecycle hooks, host nodes, and commit batching.",
+        code: `const host = createRaw2DFiberHostConfig();
+const rect = host.createInstance("rawRect", {
+  x: 80,
+  y: 80,
+  width: 160,
+  height: 96
+});
+host.appendChild(scene, rect);`
       }
     ]
   },

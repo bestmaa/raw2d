@@ -1,5 +1,6 @@
 import type { StudioRendererMode } from "./StudioRenderer.type";
 import type { StudioAssetState } from "./StudioAssets.type";
+import type { StudioTextAlign } from "./StudioTextAlignment.type";
 
 export interface StudioCameraState {
   readonly x: number;
@@ -14,7 +15,13 @@ export interface StudioSceneObjectState {
   readonly x: number;
   readonly y: number;
   readonly visible?: boolean;
+  readonly interaction?: StudioObjectInteractionState;
   readonly material?: StudioMaterialState;
+}
+
+export interface StudioObjectInteractionState {
+  readonly movable: boolean;
+  readonly resizable: boolean;
 }
 
 export interface StudioMaterialState {
@@ -46,6 +53,7 @@ export interface StudioTextState extends StudioSceneObjectState {
   readonly type: "text2d";
   readonly text: string;
   readonly font?: string;
+  readonly align?: StudioTextAlign;
 }
 
 export interface StudioSpriteState extends StudioSceneObjectState {

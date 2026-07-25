@@ -7,8 +7,9 @@ const source = readFileSync("examples/react-fiber-basic/main.ts", "utf8");
 
 test("React Fiber example uses shared example layout", () => {
   assert.match(html, /shared\/example\.css/);
-  assert.match(html, /React Fiber host config/);
+  assert.match(html, /React Fiber host toolkit/);
   assert.match(html, /raw2d-react-fiber/);
+  assert.match(html, /For normal React components, start with raw2d-react/);
 });
 
 test("React Fiber example uses host config and interaction bridge", () => {

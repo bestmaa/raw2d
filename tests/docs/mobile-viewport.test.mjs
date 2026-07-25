@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-test("docs mobile viewport check passes", async () => {
+test("product mobile viewport check passes", async () => {
   let output = "";
   const child = spawn("node", ["scripts/docs-mobile-viewport-check.mjs"], {
     stdio: ["ignore", "pipe", "pipe"]
@@ -19,7 +19,7 @@ test("docs mobile viewport check passes", async () => {
   const code = await new Promise((resolve) => child.on("close", resolve));
 
   assert.equal(code, 0, output);
-  assert.match(output, /docs-mobile-ok/);
+  assert.match(output, /product-mobile-ok/);
 });
 
 test("docs mobile viewport checklist is documented", () => {
@@ -29,11 +29,14 @@ test("docs mobile viewport checklist is documented", () => {
   const hinglish = readFileSync("docs/hi/DocsMobileViewport.md", "utf8");
 
   assert.match(packageJson, /test:browser:mobile-docs/);
+  assert.match(packageJson, /test:browser:mobile/);
   assert.match(topics, /mobileViewportTopics/);
   assert.match(english, /390px/);
   assert.match(hinglish, /390px/);
   assert.match(english, /\/studio/);
+  assert.match(english, /\/examples\/react-basic\//);
   assert.match(english, /Studio grid stacks/);
   assert.match(hinglish, /\/studio/);
+  assert.match(hinglish, /\/examples\/react-basic\//);
   assert.match(hinglish, /Studio grid stack/);
 });

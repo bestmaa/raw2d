@@ -108,13 +108,13 @@ test("Studio command factory creates transform and material commands only when v
 test("Studio command factory creates text commands only for Text2D changes", async () => {
   const module = await importCommandFactoryModule();
   const before = { id: "text-1", type: "text2d", name: "Text 1", x: 10, y: 20, text: "Layer" };
-  const after = { ...before, text: "Headline", font: "20px sans-serif" };
+  const after = { ...before, text: "Headline", font: "20px sans-serif", align: "center" };
 
   assert.deepEqual(module.createStudioTextCommand(before, after), {
     kind: "update-text",
     objectId: "text-1",
-    before: { text: "Layer", font: undefined },
-    after: { text: "Headline", font: "20px sans-serif" }
+    before: { text: "Layer", font: undefined, align: undefined },
+    after: { text: "Headline", font: "20px sans-serif", align: "center" }
   });
   assert.equal(module.createStudioTextCommand(before, before), undefined);
   assert.equal(module.createStudioTextCommand(createScene().objects[0], before), undefined);

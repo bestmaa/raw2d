@@ -28,3 +28,15 @@ test("React example documents install flow and prop updates", () => {
   assert.match(source, /reset-layout/);
   assert.match(source, /compact: \$\{compact/);
 });
+
+test("React example switches Canvas and WebGL with explicit fallback status", () => {
+  assert.match(source, /Raw2DReactRendererKind/);
+  assert.match(source, /requestedRenderer/);
+  assert.match(source, /activeRenderer/);
+  assert.match(source, /onReady: handleReady/);
+  assert.match(source, /createRendererButton\("Canvas", "canvas"/);
+  assert.match(source, /createRendererButton\("WebGL2", "webgl"/);
+  assert.match(source, /WebGL2 falls back to Canvas when unavailable/);
+  assert.match(html, /All examples/);
+  assert.match(html, /React guide/);
+});

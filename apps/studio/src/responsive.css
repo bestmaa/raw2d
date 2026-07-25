@@ -26,7 +26,11 @@
 }
 
 @media (max-width: 560px) {
-  .studio-brand > span:last-child { display: none; }
+  .studio-topbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px; }
+  .studio-brand small { display: none; }
+  .studio-primary-actions { width: 100%; min-width: 0; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .studio-primary-actions::-webkit-scrollbar { display: none; }
+  .studio-primary-actions button { flex: 0 0 auto; min-height: 40px; }
   .studio-command-group:nth-of-type(2) { display: none; }
   .studio-grid { grid-template-columns: 1fr; }
   .studio-tools { position: sticky; top: 0; z-index: 3; display: flex; grid-column: 1; gap: 4px; overflow-x: auto; padding: 8px; border-right: 0; border-bottom: 1px solid #20242f; scrollbar-width: none; }

@@ -7,17 +7,12 @@ import { studioRendererOptions } from "./StudioRenderer";
 import { renderStudioToolbar } from "./StudioToolbar";
 
 const tools: readonly StudioToolItem[] = [
-  { id: "select", label: "Select", shortcut: "V", icon: "↖" },
+  { id: "select", label: "Select / Move", shortcut: "V", icon: "↖" },
   { id: "rect", label: "Rectangle", shortcut: "R", icon: "□" },
   { id: "circle", label: "Circle", shortcut: "C", icon: "○" },
   { id: "line", label: "Line", shortcut: "L", icon: "╱" },
   { id: "text", label: "Text", shortcut: "T", icon: "T" },
   { id: "sprite", label: "Image", shortcut: "S", icon: "▧" }
-];
-
-const emptyLayers: readonly StudioLayerItem[] = [
-  { id: "scene", label: "Scene Root", type: "Scene", visible: true },
-  { id: "guide", label: "Workspace Guide", type: "Guide", visible: true }
 ];
 
 function renderTool(tool: StudioToolItem): string {
@@ -81,10 +76,11 @@ function renderInteractionToggle(id: string, label: string, description: string,
 }
 
 function renderProperty(row: StudioPropertyRow): string {
+  const summaryId = row.id ? ` data-property-summary-id="${row.id}"` : "";
   return `
     <div class="studio-property">
       <span>${row.label}</span>
-      <strong>${row.value}</strong>
+      <strong${summaryId}>${row.value}</strong>
     </div>
   `;
 }
@@ -93,10 +89,16 @@ function renderPropertyField(field: StudioPropertyField): string {
   const min = field.min === undefined ? "" : ` min="${field.min}"`;
   const step = field.step === undefined ? "" : ` step="${field.step}"`;
 
+  const control = field.inputType === "checkbox"
+    ? `<input type="checkbox" data-property-id="${field.id}"${field.value === "true" ? " checked" : ""}>`
+    : field.inputType === "select"
+    ? `<select data-property-id="${field.id}">${(field.options ?? []).map((option) => `<option value="${option.value}"${option.value === field.value ? " selected" : ""}>${option.label}</option>`).join("")}</select>`
+    : `<input type="${field.inputType}" value="${field.value}" data-property-id="${field.id}"${min}${step}>`;
+
   return `
     <label class="studio-property-field">
       <span>${field.label}</span>
-      <input type="${field.inputType}" value="${field.value}" data-property-id="${field.id}"${min}${step}>
+      ${control}
     </label>
   `;
 }
@@ -136,8 +138,6 @@ export function renderStudioStatsPanel(stats: StudioStatsPanelModel): string {
 }
 
 export function renderStudioLayout(options: StudioLayoutOptions): string {
-  const layers = options.layers.length > 0 ? options.layers : emptyLayers;
-
   return `
     <section class="studio-shell" aria-label="Raw2D Studio">
       ${renderStudioToolbar({ sceneName: options.sceneName, objectCount: options.objectCount })}
@@ -159,7 +159,7 @@ export function renderStudioLayout(options: StudioLayoutOptions): string {
           </div>
           ${renderStudioCodeDock({ code: options.generatedCode })}
           <footer class="studio-statusbar">
-            <span><i></i>${options.statusMessage}</span><span>${options.rendererLabel} renderer · ${options.objectCount} objects · 800 × 600</span>
+            <span data-studio-status><i></i>${options.statusMessage}</span><span>${options.rendererLabel} renderer · ${options.objectCount} objects · 800 × 600</span>
           </footer>
         </section>
         <aside class="studio-panel studio-inspector" aria-label="Inspector">
@@ -185,7 +185,7 @@ export function renderStudioLayout(options: StudioLayoutOptions): string {
           </details>
           <details open>
             <summary>Layers</summary>
-            <div class="studio-stack">${layers.map((layer) => renderLayer(layer, options.selectedLayerIds ?? (options.selectedLayerId ? [options.selectedLayerId] : []))).join("")}</div>
+            <div class="studio-stack">${renderLayers(options.layers, options.selectedLayerIds ?? (options.selectedLayerId ? [options.selectedLayerId] : []))}</div>
           </details>
           <details open>
             <summary>Properties</summary>
@@ -196,4 +196,12 @@ export function renderStudioLayout(options: StudioLayoutOptions): string {
       </div>
     </section>
   `;
+}
+
+function renderLayers(layers: readonly StudioLayerItem[], selectedLayerIds: readonly string[]): string {
+  if (layers.length === 0) {
+    return `<p class="studio-panel-empty" data-layers-empty>No layers yet. Create a shape or load the sample.</p>`;
+  }
+
+  return layers.map((layer) => renderLayer(layer, selectedLayerIds)).join("");
 }

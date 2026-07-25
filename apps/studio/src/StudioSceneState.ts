@@ -33,6 +33,7 @@ export function createStudioSampleSceneState(): StudioSceneState {
         name: "Blue Card",
         x: 180,
         y: 150,
+        interaction: { movable: true, resizable: true },
         width: 180,
         height: 110,
         material: { fillColor: "#35c2ff", strokeColor: "#dff5ff", lineWidth: 3 }
@@ -43,6 +44,7 @@ export function createStudioSampleSceneState(): StudioSceneState {
         name: "Accent Circle",
         x: 460,
         y: 210,
+        interaction: { movable: true, resizable: true },
         radius: 58,
         material: { fillColor: "#f472b6" }
       },
@@ -52,6 +54,7 @@ export function createStudioSampleSceneState(): StudioSceneState {
         name: "Title",
         x: 210,
         y: 330,
+        interaction: { movable: true, resizable: true },
         text: "Raw2D Studio",
         font: "32px sans-serif",
         material: { fillColor: "#f8fafc" }

@@ -1,4 +1,4 @@
-import { Fragment, createElement, useCallback, useEffect, useRef, useState, type ReactElement } from "react";
+import { Fragment, createElement, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactElement } from "react";
 import { Camera2D, Scene } from "raw2d";
 import { createRaw2DReactRenderer } from "./createRaw2DReactRenderer.js";
 import { Raw2DReactContext } from "./Raw2DReactContext.js";
@@ -14,6 +14,7 @@ export function Raw2DCanvas(props: Raw2DCanvasProps): ReactElement {
   const [renderer, setRenderer] = useState<Raw2DReactRenderer | null>(null);
   const width = props.width ?? 800;
   const height = props.height ?? 480;
+  const rendererKind = props.renderer ?? "canvas";
 
   if (!sceneRef.current) {
     sceneRef.current = new Scene();
@@ -44,7 +45,7 @@ export function Raw2DCanvas(props: Raw2DCanvasProps): ReactElement {
 
     const result = createRaw2DReactRenderer({
       canvas,
-      renderer: props.renderer ?? "canvas",
+      renderer: rendererKind,
       width,
       height,
       pixelRatio: props.pixelRatio ?? globalThis.devicePixelRatio ?? 1,
@@ -54,6 +55,7 @@ export function Raw2DCanvas(props: Raw2DCanvasProps): ReactElement {
 
     rendererRef.current = result.renderer;
     setRenderer(result.renderer);
+    applyCanvasDisplaySize(canvas, props.style);
     result.renderer.render(scene, camera);
     props.onReady?.({
       canvas,
@@ -74,8 +76,10 @@ export function Raw2DCanvas(props: Raw2DCanvasProps): ReactElement {
     props.fallbackToCanvas,
     props.onReady,
     props.pixelRatio,
-    props.renderer,
+    rendererKind,
     props.scene,
+    props.style?.height,
+    props.style?.width,
     height,
     width
   ]);
@@ -84,6 +88,7 @@ export function Raw2DCanvas(props: Raw2DCanvasProps): ReactElement {
     "aria-label": props.ariaLabel ?? "Raw2D canvas",
     className: props.className,
     height,
+    key: rendererKind,
     ref: canvasRef,
     style: props.style,
     width
@@ -95,4 +100,17 @@ export function Raw2DCanvas(props: Raw2DCanvasProps): ReactElement {
     canvasElement,
     createElement(Raw2DReactContext.Provider, { value: contextValue }, props.children)
   );
+}
+
+function applyCanvasDisplaySize(canvas: HTMLCanvasElement, style: CSSProperties | undefined): void {
+  const width = toCssDimension(style?.width);
+  const height = toCssDimension(style?.height);
+
+  if (width) canvas.style.width = width;
+  if (height) canvas.style.height = height;
+}
+
+function toCssDimension(value: CSSProperties["width"] | CSSProperties["height"]): string | undefined {
+  if (typeof value === "number") return `${value}px`;
+  return typeof value === "string" ? value : undefined;
 }

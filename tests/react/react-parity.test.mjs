@@ -26,5 +26,24 @@ test("React package docs cover the current bridge component set", async () => {
 
   assert.match(plan, /raw2d-react-fiber/);
   assert.equal(ReactBridge.RAW2D_REACT_PACKAGE_INFO.packageName, "raw2d-react");
+  assert.equal(ReactBridge.RAW2D_REACT_PACKAGE_INFO.status, "stable");
   assert.equal(ReactBridge.RAW2D_REACT_PACKAGE_INFO.changesCoreApi, false);
+});
+
+test("Raw2DCanvas remounts the DOM canvas when renderer kind changes", async () => {
+  const source = await readFile(`${root}packages/react/src/Raw2DCanvas.ts`, "utf8");
+
+  assert.match(source, /const rendererKind = props\.renderer \?\? "canvas"/);
+  assert.match(source, /key: rendererKind/);
+  assert.match(source, /renderer: rendererKind/);
+});
+
+test("Raw2DCanvas reapplies responsive display dimensions after renderer setup", async () => {
+  const source = await readFile(`${root}packages/react/src/Raw2DCanvas.ts`, "utf8");
+  const example = await readFile(`${root}examples/react-basic/main.ts`, "utf8");
+
+  assert.match(source, /applyCanvasDisplaySize\(canvas, props\.style\)/);
+  assert.match(source, /props\.style\?\.height/);
+  assert.match(source, /props\.style\?\.width/);
+  assert.match(example, /style:\s*\{\s*height:\s*"auto",\s*width:\s*"100%"\s*\}/);
 });

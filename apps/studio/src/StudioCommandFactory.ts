@@ -86,6 +86,19 @@ export function createStudioTextCommand(before: StudioSceneObject, after: Studio
     : { kind: "update-text", objectId: before.id, before: beforeContent, after: afterContent };
 }
 
+export function createStudioInteractionCommand(
+  beforeScene: StudioSceneState,
+  afterScene: StudioSceneState,
+  objectId: string
+): StudioCommand | undefined {
+  const before = findStudioObject(beforeScene, objectId);
+  const after = findStudioObject(afterScene, objectId);
+
+  return before && after && JSON.stringify(before.interaction) !== JSON.stringify(after.interaction)
+    ? { kind: "replace-objects", before: beforeScene.objects, after: afterScene.objects }
+    : undefined;
+}
+
 export function createStudioVisibilityCommand(before: StudioSceneObject, after: StudioSceneObject): StudioCommand | undefined {
   return before.visible === after.visible
     ? undefined
@@ -160,7 +173,7 @@ function findInObjects(
 }
 
 function getTextContent(object: StudioSceneObject): StudioTextContentState {
-  return object.type === "text2d" ? { text: object.text, font: object.font } : {};
+  return object.type === "text2d" ? { text: object.text, font: object.font, align: object.align } : {};
 }
 
 function getTransformState(object: StudioSceneObject): StudioTransformState {

@@ -78,12 +78,14 @@ async function importStudioModules(t) {
   const directory = await mkdtemp(join(tmpdir(), "raw2d-studio-example-"));
   t.after(async () => rm(directory, { recursive: true, force: true }));
 
+  await writeTranspiledModule("apps/studio/src/StudioObjectInteraction.ts", join(directory, "StudioObjectInteraction.js"));
   await writeTranspiledModule("apps/studio/src/StudioSceneDiagnostics.ts", join(directory, "StudioSceneDiagnostics.js"));
   await writeTranspiledModule("apps/studio/src/StudioMcpImport.ts", join(directory, "StudioMcpImport.js"), {
     "./StudioSceneDiagnostics": "./StudioSceneDiagnostics.js"
   });
   await writeTranspiledModule("apps/studio/src/StudioLoad.ts", join(directory, "StudioLoad.js"), {
     "./StudioMcpImport": "./StudioMcpImport.js",
+    "./StudioObjectInteraction": "./StudioObjectInteraction.js",
     "./StudioSceneDiagnostics": "./StudioSceneDiagnostics.js"
   });
   await writeTranspiledModule("apps/studio/src/StudioSave.ts", join(directory, "StudioSave.js"));

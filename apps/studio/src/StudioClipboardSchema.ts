@@ -28,7 +28,9 @@ function parseObject(value: unknown): StudioSceneObject | undefined {
   if (base.type === "line") return number(object.startX) && number(object.startY) && number(object.endX) && number(object.endY)
     ? { ...base, type: "line", startX: object.startX, startY: object.startY, endX: object.endX, endY: object.endY }
     : undefined;
-  if (base.type === "text2d") return typeof object.text === "string" ? { ...base, type: "text2d", text: object.text, font: stringOrUndefined(object.font) } : undefined;
+  if (base.type === "text2d") return typeof object.text === "string" && isTextAlign(object.align)
+    ? { ...base, type: "text2d", text: object.text, font: stringOrUndefined(object.font), align: object.align }
+    : undefined;
   if (base.type === "sprite") return positive(object.width) && positive(object.height) && typeof object.assetSlot === "string"
     ? { ...base, type: "sprite", width: object.width, height: object.height, assetSlot: object.assetSlot }
     : undefined;
@@ -39,7 +41,7 @@ function parseObject(value: unknown): StudioSceneObject | undefined {
   return undefined;
 }
 
-function parseBase(object: Record<string, unknown> | undefined): Pick<StudioSceneObject, "id" | "type" | "name" | "x" | "y" | "visible" | "material"> | undefined {
+function parseBase(object: Record<string, unknown> | undefined): Pick<StudioSceneObject, "id" | "type" | "name" | "x" | "y" | "visible" | "interaction" | "material"> | undefined {
   if (!object || typeof object.id !== "string" || typeof object.name !== "string" || typeof object.type !== "string") return undefined;
   if (!number(object.x) || !number(object.y)) return undefined;
   if (!["rect", "circle", "line", "text2d", "sprite", "group"].includes(object.type)) return undefined;
@@ -50,7 +52,16 @@ function parseBase(object: Record<string, unknown> | undefined): Pick<StudioScen
     x: object.x,
     y: object.y,
     visible: typeof object.visible === "boolean" ? object.visible : undefined,
+    interaction: parseInteraction(object.interaction),
     material: asRecord(object.material)
+  };
+}
+
+function parseInteraction(value: unknown): NonNullable<StudioSceneObject["interaction"]> {
+  const interaction = asRecord(value);
+  return {
+    movable: typeof interaction?.movable === "boolean" ? interaction.movable : true,
+    resizable: typeof interaction?.resizable === "boolean" ? interaction.resizable : true
   };
 }
 
@@ -76,6 +87,10 @@ function positive(value: unknown): value is number {
 
 function stringOrUndefined(value: unknown): string | undefined {
   return typeof value === "string" ? value : undefined;
+}
+
+function isTextAlign(value: unknown): value is "left" | "center" | "right" | undefined {
+  return value === undefined || value === "left" || value === "center" || value === "right";
 }
 
 function areObjects(objects: readonly (StudioSceneObject | undefined)[]): objects is readonly StudioSceneObject[] {

@@ -20,6 +20,7 @@ export function groupStudioObjects(scene: StudioSceneState, selectedObjectIds: r
     name: `Group ${getGroupCount(scene) + 1}`,
     x: groupBounds.x,
     y: groupBounds.y,
+    interaction: { movable: true, resizable: true },
     children: selected.map((entry) => moveObject(entry.object, -groupBounds.x, -groupBounds.y))
   };
   const selectedIds = new Set(selected.map((entry) => entry.object.id));

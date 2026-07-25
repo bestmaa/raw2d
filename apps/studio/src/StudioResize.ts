@@ -98,6 +98,10 @@ export function resizeStudioObject(options: ResizeStudioObjectOptions): StudioSc
         return object;
       }
 
+      if (object.interaction?.resizable === false) {
+        return object;
+      }
+
       if (object.type === "line" && options.session.startLine) {
         return resizeStudioLineEndpoint({
           object,
@@ -141,6 +145,7 @@ export function drawStudioResizeHandles(
   context.save();
   context.scale(scene.camera.zoom, scene.camera.zoom);
   context.translate(-scene.camera.x, -scene.camera.y);
+  drawStudioResizeOutline(context, scene, selectedObjectId);
   context.fillStyle = "#facc15";
   context.strokeStyle = "#0a121c";
   context.lineWidth = 2;
@@ -151,6 +156,22 @@ export function drawStudioResizeHandles(
   }
 
   context.restore();
+}
+
+function drawStudioResizeOutline(
+  context: CanvasRenderingContext2D,
+  scene: StudioSceneState,
+  selectedObjectId: string | undefined
+): void {
+  const bounds = getResizableWorldObjectBounds(scene, selectedObjectId);
+
+  if (!bounds || getResizableWorldLine(scene, selectedObjectId)) {
+    return;
+  }
+
+  context.strokeStyle = "#facc15";
+  context.lineWidth = 1.5;
+  context.strokeRect(bounds.x, bounds.y, bounds.width, bounds.height);
 }
 
 function getResizableObjectBounds(scene: StudioSceneState, objectId: string | undefined): StudioResizeBounds | undefined {
@@ -194,7 +215,9 @@ function getResizableText(scene: StudioSceneState, objectId: string | undefined)
 }
 
 function isResizableObject(object: StudioSceneObject): object is StudioCircleState | StudioLineState | StudioRectState | StudioSpriteState | StudioTextState {
-  return object.type === "circle" || object.type === "line" || object.type === "text2d" || isBoxResizableObject(object);
+  return object.interaction?.resizable !== false && (
+    object.type === "circle" || object.type === "line" || object.type === "text2d" || isBoxResizableObject(object)
+  );
 }
 
 function isBoxResizableObject(object: StudioSceneObject): object is StudioRectState | StudioSpriteState {

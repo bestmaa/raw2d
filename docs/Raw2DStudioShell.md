@@ -1,6 +1,6 @@
-# Raw2D Studio Shell
+# Raw2D Studio
 
-Raw2D Studio is the future visual editor for Raw2D scenes. It starts as a separate app in `apps/studio` so runtime packages stay small.
+Raw2D Studio is the working visual editor for creating, inspecting, saving, and exporting Raw2D scenes. It lives in `apps/studio` so runtime packages stay small and modular.
 
 ## Why It Is Separate
 
@@ -17,7 +17,7 @@ raw2d packages -> no Studio imports
 npm --prefix apps/studio run dev
 ```
 
-Open the printed `/studio/` URL. The Studio app includes a topbar, tools panel, canvas workspace, renderer switch, stats panel, layers, properties, and status bar.
+Open the printed `/studio/` URL. Use the left rail to create objects, the canvas to select and transform them, the Inspector for exact values, and the live code dock for public Raw2D TypeScript.
 
 ## Build
 
@@ -29,9 +29,19 @@ The build output goes to `dist-studio`, which is ignored by git.
 
 ## Current Scope
 
-- Editor layout shell.
-- Canvas and WebGL preview path through Raw2D renderers.
+- Working Canvas and WebGL preview paths through Raw2D renderers.
 - Rect, Circle, Line, Text2D, and Sprite placeholder creation.
-- Single selection, drag, Rect/Sprite resize, keyboard nudge/delete/escape.
-- Layers, Properties, and Renderer Stats panels.
-- Save `.raw2d.json`, Load `.raw2d.json`, invalid import errors, and PNG export.
+- Single and multi-selection, body drag movement, connected resize handles, keyboard editing, grouping, and arrangement.
+- Vertically centered Text2D selection bounds with Left, Center, and Right alignment.
+- Layers, live Properties, Assets, Navigator, and Renderer Stats panels.
+- Save/Open editable `.raw2d.json`, download compile-verified `.raw2d.ts`, copy Canvas/WebGL code, and export PNG.
+
+## First Practical Flow
+
+1. Create a Text object.
+2. Drag its body to change `x` and `y`.
+3. Drag a corner to change its font size.
+4. Choose Left, Center, or Right in Properties.
+5. Save JSON to reopen the design, or Download `.ts` to continue in application code.
+
+Open `/doc#recipe-studio-code` for the complete beginner workflow.

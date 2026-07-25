@@ -18,6 +18,7 @@ export function addStudioRectObject(options: StudioObjectFactoryOptions): Studio
     name: `Rect ${rectIndex}`,
     x: 120 + offset,
     y: 120 + offset,
+    interaction: { movable: true, resizable: true },
     width: 160,
     height: 96,
     material: {
@@ -43,6 +44,7 @@ export function addStudioCircleObject(options: StudioObjectFactoryOptions): Stud
     name: `Circle ${circleIndex}`,
     x: 220 + offset,
     y: 180 + offset,
+    interaction: { movable: true, resizable: true },
     radius: 56,
     material: {
       fillColor: "#f472b6",
@@ -67,6 +69,7 @@ export function addStudioLineObject(options: StudioObjectFactoryOptions): Studio
     name: `Line ${lineIndex}`,
     x: 120 + offset,
     y: 300 + offset,
+    interaction: { movable: true, resizable: true },
     startX: 0,
     startY: 0,
     endX: 240,
@@ -93,8 +96,10 @@ export function addStudioTextObject(options: StudioObjectFactoryOptions): Studio
     name: `Text ${textIndex}`,
     x: 160 + offset,
     y: 220 + offset,
+    interaction: { movable: true, resizable: true },
     text: "Raw2D Text",
     font: "32px sans-serif",
+    align: "left",
     material: {
       fillColor: "#f8fafc"
     }
@@ -116,6 +121,7 @@ export function addStudioSpriteObject(options: StudioObjectFactoryOptions): Stud
     name: `Sprite ${spriteIndex}`,
     x: 280 + offset,
     y: 140 + offset,
+    interaction: { movable: true, resizable: true },
     width: 128,
     height: 128,
     assetSlot: "empty",

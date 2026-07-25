@@ -1,6 +1,6 @@
 import type { MoveStudioObjectOptions, StudioDragStart, StudioPoint } from "./StudioDrag.type";
 import { findStudioSceneObject, flattenStudioSceneObjects, mapStudioSceneObjects } from "./StudioSceneGraph";
-import type { StudioCameraState, StudioSceneObject, StudioSceneState, StudioTextState } from "./StudioSceneState.type";
+import type { StudioCameraState, StudioSceneObject, StudioSceneState } from "./StudioSceneState.type";
 import { getStudioObjectBounds } from "./StudioObjectBounds";
 
 const lineHitTolerance = 8;
@@ -30,7 +30,7 @@ export function startStudioDrag(
   const entry = findStudioSceneObject(scene, objectId);
   const object = entry?.object;
 
-  if (!entry || !object || !containsStudioObjectPoint(object, pointer, entry.worldX, entry.worldY)) {
+  if (!entry || !object || object.interaction?.movable === false || !containsStudioObjectPoint(object, pointer, entry.worldX, entry.worldY)) {
     return undefined;
   }
 
@@ -52,6 +52,10 @@ export function moveStudioObject(options: MoveStudioObjectOptions): StudioSceneS
     ...options.scene,
     objects: mapStudioSceneObjects(options.scene.objects, (object) => {
       if (object.id !== options.session.objectId) {
+        return object;
+      }
+
+      if (object.interaction?.movable === false) {
         return object;
       }
 
@@ -98,14 +102,14 @@ function containsStudioObjectPoint(object: StudioSceneObject, pointer: StudioPoi
     }) <= Math.max(lineHitTolerance, object.material?.lineWidth ?? 0);
   }
 
-  return containsTextPoint(object, pointer, worldX, worldY);
-}
-
-function containsTextPoint(object: StudioTextState, pointer: StudioPoint, worldX: number, worldY: number): boolean {
-  const fontSize = parseFontSize(object.font);
-  const width = Math.max(fontSize, object.text.length * fontSize * 0.6);
-
-  return isPointInRect(pointer, worldX, worldY - fontSize, width, fontSize * 1.25);
+  const bounds = getStudioObjectBounds(object);
+  return isPointInRect(
+    pointer,
+    bounds.x + worldX - object.x,
+    bounds.y + worldY - object.y,
+    bounds.width,
+    bounds.height
+  );
 }
 
 function isPointInRect(point: StudioPoint, x: number, y: number, width: number, height: number): boolean {
@@ -128,9 +132,4 @@ function getPointSegmentDistance(point: StudioPoint, start: StudioPoint, end: St
 
 function distance(x1: number, y1: number, x2: number, y2: number): number {
   return Math.hypot(x1 - x2, y1 - y2);
-}
-
-function parseFontSize(font: string | undefined): number {
-  const match = font?.match(/(\d+(?:\.\d+)?)px/);
-  return match ? Number(match[1]) : 24;
 }

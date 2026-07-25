@@ -19,6 +19,7 @@ test("React Fiber migration docs cover package choice and host config", async ()
   }
 
   assert.match(topics, /react-fiber-migration/);
+  assert.doesNotMatch(topics, /scaffolded custom reconciler/);
   assert.match(readmeDocs, /ReactFiberMigration\.md/);
   assert.match(readmeHiDocs, /hi\/ReactFiberMigration\.md/);
 });

@@ -3,7 +3,7 @@ import type { StudioAction } from "./StudioActions.type";
 import type { StudioArrangementAction } from "./StudioArrangement.type";
 import type { StudioNavigationAction } from "./StudioNavigation.type";
 import type { StudioAppActionBindingOptions } from "./StudioAppActions.type";
-import { copyStudioCanvasCode } from "./StudioCanvasCodeExport";
+import { copyStudioCanvasCode, downloadStudioCanvasCode } from "./StudioCanvasCodeExport";
 import { bindStudioSceneLoadInput, clickStudioSceneLoadInput } from "./StudioLoadBindings";
 import { downloadStudioCanvasPng } from "./StudioPngExport";
 import { downloadStudioScene } from "./StudioSave";
@@ -92,6 +92,8 @@ function handleAction(options: StudioAppActionBindingOptions, action: StudioActi
 
   if (action === "save-scene") {
     downloadStudioScene({ scene: options.getScene() });
+    options.setStatusMessage("Downloaded editable scene JSON");
+    options.mount();
     return;
   }
 
@@ -119,6 +121,13 @@ function handleAction(options: StudioAppActionBindingOptions, action: StudioActi
     void copyStudioCanvasCode({ scene: options.getScene(), interactions: options.getGeneratedInteractions() })
       .then(() => { options.setStatusMessage("Copied Canvas code"); options.mount(); })
       .catch((error: unknown) => { options.setStatusMessage(`Copy error: ${getErrorMessage(error)}`); options.mount(); });
+    return;
+  }
+
+  if (action === "download-canvas-code") {
+    downloadStudioCanvasCode({ scene: options.getScene() });
+    options.setStatusMessage("Downloaded runnable TypeScript");
+    options.mount();
     return;
   }
 

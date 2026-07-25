@@ -8,12 +8,14 @@ const textHeightRatio = 1.25;
 
 export function getStudioTextResizeBounds(object: StudioTextState): StudioResizeBounds {
   const metrics = estimateTextMetrics(object);
+  const width = Math.max(metrics.fontSize, metrics.fontSize * metrics.widthRatio);
+  const height = metrics.fontSize * textHeightRatio;
 
   return {
-    x: object.x,
-    y: object.y - metrics.fontSize,
-    width: Math.max(metrics.fontSize, metrics.fontSize * metrics.widthRatio),
-    height: metrics.fontSize * textHeightRatio
+    x: object.x - width * getAlignmentFactor(object),
+    y: object.y - height / 2,
+    width,
+    height
   };
 }
 
@@ -23,13 +25,20 @@ export function resizeStudioTextObject(options: ResizeStudioTextObjectOptions): 
     minimumFontSize,
     Math.round(Math.max(options.bounds.height / textHeightRatio, options.bounds.width / metrics.widthRatio))
   );
+  const width = Math.max(fontSize, fontSize * metrics.widthRatio);
 
   return {
     ...options.object,
-    x: Math.round(options.bounds.x),
-    y: Math.round(options.bounds.y + fontSize),
+    x: Math.round(options.bounds.x + width * getAlignmentFactor(options.object)),
+    y: Math.round(options.bounds.y + fontSize * textHeightRatio / 2),
     font: setFontSize(options.object.font, fontSize)
   };
+}
+
+function getAlignmentFactor(object: StudioTextState): number {
+  if (object.align === "center") return 0.5;
+  if (object.align === "right") return 1;
+  return 0;
 }
 
 export function getStudioTextResizeState(object: StudioTextState): StudioTextResizeState {

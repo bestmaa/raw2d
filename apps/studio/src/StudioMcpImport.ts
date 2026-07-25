@@ -1,11 +1,11 @@
 import type { StudioSceneLoadResult } from "./StudioLoad.type";
-import type { StudioMaterialState, StudioSceneObject } from "./StudioSceneState.type";
+import type { StudioMaterialState, StudioSceneObject, StudioTextState } from "./StudioSceneState.type";
 import type { StudioMcpCameraDocument, StudioMcpIdResolution, StudioMcpObjectDocument, StudioMcpSceneDocument } from "./StudioMcpImport.type";
 import { validateStudioAssetReferences } from "./StudioSceneDiagnostics";
 
 const supportedTypes = new Set(["rect", "circle", "line", "text2d", "sprite"]);
 const validIdPattern = /^[A-Za-z][A-Za-z0-9_-]*$/;
-type StudioMcpObjectBase = Pick<StudioSceneObject, "id" | "type" | "name" | "x" | "y" | "visible" | "material">;
+type StudioMcpObjectBase = Pick<StudioSceneObject, "id" | "type" | "name" | "x" | "y" | "visible" | "interaction" | "material">;
 
 export function isRaw2DMcpSceneDocument(value: unknown): value is StudioMcpSceneDocument {
   const document = asRecord(value);
@@ -57,6 +57,7 @@ function parseObject(
     x: normalizeNumber(object.x, 0),
     y: normalizeNumber(object.y, 0),
     visible: typeof object.visible === "boolean" ? object.visible : undefined,
+    interaction: { movable: true, resizable: true },
     material: parseMaterial(object.material)
   };
 
@@ -90,7 +91,13 @@ function parseTypedObject(object: StudioMcpObjectDocument, base: StudioMcpObject
   }
 
   if (base.type === "text2d") {
-    return { ...base, type: "text2d", text: expectString(object.text, `Raw2D MCP text2d ${base.id} text must be a string.`), font: typeof object.font === "string" ? object.font : undefined };
+    return {
+      ...base,
+      type: "text2d",
+      text: expectString(object.text, `Raw2D MCP text2d ${base.id} text must be a string.`),
+      font: typeof object.font === "string" ? object.font : undefined,
+      align: parseTextAlign(object.align)
+    };
   }
 
   return {
@@ -100,6 +107,10 @@ function parseTypedObject(object: StudioMcpObjectDocument, base: StudioMcpObject
     height: normalizePositiveNumber(object.height, 64),
     assetSlot: expectString(object.textureId, `Raw2D MCP sprite ${base.id} textureId must be a string.`)
   };
+}
+
+function parseTextAlign(value: unknown): StudioTextState["align"] {
+  return value === "left" || value === "center" || value === "right" ? value : undefined;
 }
 
 function resolveObjectId(options: {

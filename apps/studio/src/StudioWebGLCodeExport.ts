@@ -1,4 +1,5 @@
 import type { CopyStudioWebGLCodeOptions, StudioWebGLCodeExportOptions } from "./StudioWebGLCodeExport.type";
+import { createStudioRawCode, toStudioObjectCode } from "./StudioCodeExportValue";
 import type { StudioSceneObject, StudioSceneState } from "./StudioSceneState.type";
 
 export function createStudioWebGLCode(options: StudioWebGLCodeExportOptions): string {
@@ -8,7 +9,10 @@ export function createStudioWebGLCode(options: StudioWebGLCodeExportOptions): st
   const backgroundColor = options.backgroundColor ?? "#0a121c";
   const imports = collectWebGLCodeImports(options.scene.objects);
   const warnings = createStudioWebGLCodeWarnings(options.scene);
-  const objectCode = options.scene.objects.map((object, index) => createObjectCode(object, `object${index + 1}`, "scene")).join("\n\n");
+  const hasInteractions = options.scene.objects.length > 0;
+  const objectCode = options.scene.objects
+    .map((object, index) => createObjectCode(object, `object${index + 1}`, "scene", hasInteractions ? "interaction" : undefined))
+    .join("\n\n");
 
   return [
     `import { ${imports.join(", ")} } from "raw2d";`,
@@ -26,7 +30,7 @@ export function createStudioWebGLCode(options: StudioWebGLCodeExportOptions): st
     "}",
     "",
     "const scene = new Scene();",
-    `const camera = new Camera2D(${toObjectCode(options.scene.camera)});`,
+    `const camera = new Camera2D(${toStudioObjectCode(options.scene.camera)});`,
     "const renderer = new WebGLRenderer2D({",
     "  canvas,",
     `  width: ${width},`,
@@ -34,9 +38,12 @@ export function createStudioWebGLCode(options: StudioWebGLCodeExportOptions): st
     `  backgroundColor: ${JSON.stringify(backgroundColor)}`,
     "});",
     "",
+    ...(hasInteractions ? createInteractionSetup(width, height) : []),
     objectCode,
     "",
-    "renderer.render(scene, camera);",
+    ...(hasInteractions
+      ? ["function render(): void {", "  renderer.render(scene, camera);", "}", "", "render();"]
+      : ["renderer.render(scene, camera);"]),
     "const diagnostics = renderer.getDiagnostics();",
     "",
     "if (diagnostics.stats.unsupported > 0) {",
@@ -74,6 +81,8 @@ export async function copyStudioWebGLCode(options: CopyStudioWebGLCodeOptions): 
 function collectWebGLCodeImports(objects: readonly StudioSceneObject[]): readonly string[] {
   const names = new Set<string>(["BasicMaterial", "Camera2D", "Scene", "WebGLRenderer2D", "isWebGL2Available"]);
 
+  if (objects.length > 0) names.add("InteractionController");
+
   for (const object of objects) {
     names.add(getClassName(object));
     if (object.type === "sprite") names.add("Texture");
@@ -87,17 +96,39 @@ function collectWebGLCodeImports(objects: readonly StudioSceneObject[]): readonl
   return [...names].sort();
 }
 
-function createObjectCode(object: StudioSceneObject, variableName: string, parentName: string): string {
+function createObjectCode(object: StudioSceneObject, variableName: string, parentName: string, interactionName: string | undefined): string {
   const lines = [
     `const ${variableName} = new ${getClassName(object)}(${createObjectOptionsCode(object)});`,
     `${parentName}.add(${variableName});`
   ];
 
+  if (interactionName) {
+    lines.push(`${interactionName}.attach(${variableName}, ${toStudioObjectCode({
+      select: true,
+      drag: object.interaction?.movable ?? true,
+      resize: object.interaction?.resizable ?? true
+    })});`);
+  }
+
   if (object.type === "group") {
-    lines.push(...object.children.map((child, index) => createObjectCode(child, `${variableName}Child${index + 1}`, variableName)));
+    lines.push(...object.children.map((child, index) => createObjectCode(child, `${variableName}Child${index + 1}`, variableName, interactionName)));
   }
 
   return lines.join("\n");
+}
+
+function createInteractionSetup(width: number, height: number): readonly string[] {
+  return [
+    "const interaction = new InteractionController({",
+    "  canvas,",
+    "  scene,",
+    "  camera,",
+    `  width: ${width},`,
+    `  height: ${height},`,
+    "  onChange: () => render()",
+    "});",
+    ""
+  ];
 }
 
 function createObjectOptionsCode(object: StudioSceneObject): string {
@@ -106,14 +137,19 @@ function createObjectOptionsCode(object: StudioSceneObject): string {
   if (object.type === "rect") entries.push(["width", object.width], ["height", object.height]);
   else if (object.type === "circle") entries.push(["radius", object.radius]);
   else if (object.type === "line") entries.push(["startX", object.startX], ["startY", object.startY], ["endX", object.endX], ["endY", object.endY]);
-  else if (object.type === "text2d") entries.push(["text", object.text], ["font", object.font]);
+  else if (object.type === "text2d") {
+    const align = object.align ?? "left";
+    entries.push(["text", object.text], ["font", object.font], ["align", align], ["origin", align]);
+  }
   else if (object.type === "sprite") entries.push(["texture", createPlaceholderTextureCode(object.assetSlot)], ["width", object.width], ["height", object.height]);
 
-  return toObjectCode(Object.fromEntries(entries.filter(([, value]) => value !== undefined)));
+  return toStudioObjectCode(Object.fromEntries(entries.filter(([, value]) => value !== undefined)));
 }
 
 function createBaseEntries(object: StudioSceneObject): Array<[string, unknown]> {
-  const material = object.material ? `new BasicMaterial(${toObjectCode(object.material)})` : undefined;
+  const material = object.material
+    ? createStudioRawCode(`new BasicMaterial(${toStudioObjectCode(object.material)})`)
+    : undefined;
   return [["name", object.name], ["x", object.x], ["y", object.y], ["visible", object.visible], ["material", material]];
 }
 
@@ -123,17 +159,8 @@ function getClassName(object: StudioSceneObject): string {
   return object.type.charAt(0).toUpperCase() + object.type.slice(1);
 }
 
-function createPlaceholderTextureCode(id: string): string {
-  return `new Texture({ source: document.createElement("canvas"), id: ${JSON.stringify(id)}, width: 1, height: 1 })`;
-}
-
-function toObjectCode(value: object): string {
-  const entries = Object.entries(value).map(([key, item]) => `  ${key}: ${toValueCode(item)}`);
-  return `{\n${entries.join(",\n")}\n}`;
-}
-
-function toValueCode(value: unknown): string {
-  if (typeof value === "string" && value.startsWith("new ")) return value;
-  if (typeof value === "object" && value !== null) return toObjectCode(value);
-  return JSON.stringify(value);
+function createPlaceholderTextureCode(id: string): object {
+  return createStudioRawCode(
+    `new Texture({ source: document.createElement("canvas"), id: ${JSON.stringify(id)}, width: 1, height: 1 })`
+  );
 }

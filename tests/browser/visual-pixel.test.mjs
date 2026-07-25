@@ -4,10 +4,11 @@ import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { importVisualPixelPage, runVisualPixelPage } from "./visual-pixel-runtime-utils.mjs";
+import { getAvailableBrowserTestPort } from "./browser-test-port.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const viteBin = fileURLToPath(new URL("../../node_modules/vite/bin/vite.js", import.meta.url));
-const port = 9000 + Math.floor(Math.random() * 400);
+const port = await getAvailableBrowserTestPort();
 const baseUrl = `http://127.0.0.1:${port}`;
 
 test("visual pixel page covers WebGL parity signals", async (t) => {

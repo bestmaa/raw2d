@@ -1,6 +1,6 @@
 # raw2d-mcp
 
-`raw2d-mcp` is the planned Model Context Protocol package for Raw2D scene automation. The first scaffold exposes a stable manifest so later tasks can add tools one by one.
+`raw2d-mcp` is the deterministic Model Context Protocol package for Raw2D scene automation. It exports pure TypeScript helpers and an executable Node.js stdio server.
 
 ## Current Scope
 
@@ -14,7 +14,7 @@
 - Generate Studio `.raw2d.json` examples that round-trip through Studio save/load and renderer adapters.
 - Create explicit visual-check and export-audit plans.
 - Keep runtime code deterministic and side-effect free.
-- Avoid browser, file-writing, publishing, or network behavior in the scaffold.
+- Avoid browser, file-writing, publishing, or network behavior in the package runtime.
 
 ## Create Scene JSON
 
@@ -35,7 +35,7 @@ The returned shape is intentionally close to Raw2D examples:
 }
 ```
 
-## Planned Tool Areas
+## Available Tool Areas
 
 - Scene creation
 - Object creation
@@ -46,6 +46,7 @@ The returned shape is intentionally close to Raw2D examples:
 - Canvas/WebGL example generation
 - Docs snippet generation
 - Visual test command integration
+- Studio-safe validation, edit plans, and `.raw2d.json` generation
 
 ## Schema Docs
 
