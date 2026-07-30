@@ -19,6 +19,7 @@ const commandActions: readonly StudioAction[] = [
   "export-png",
   "copy-selection",
   "paste-selection",
+  "copy-selected-code",
   "copy-canvas-code",
   "download-canvas-code",
   "copy-webgl-code",
@@ -77,6 +78,7 @@ export function createStudioActionObject(scene: StudioSceneState, action: Studio
     case "export-png":
     case "copy-selection":
     case "paste-selection":
+    case "copy-selected-code":
     case "copy-canvas-code":
     case "download-canvas-code":
     case "copy-webgl-code":

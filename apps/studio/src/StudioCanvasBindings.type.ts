@@ -1,4 +1,5 @@
 import type { ApplyStudioEditorCommand } from "./StudioCommand.type";
+import type { StudioGeneratedInteractionSettings } from "./StudioGeneratedInteractions.type";
 import type { StudioSceneState } from "./StudioSceneState.type";
 
 export interface StudioCanvasBindingOptions {
@@ -6,6 +7,7 @@ export interface StudioCanvasBindingOptions {
   readonly getScene: () => StudioSceneState;
   readonly getSelectedObjectId: () => string | undefined;
   readonly getSelectedObjectIds: () => readonly string[];
+  readonly getInteractions: () => StudioGeneratedInteractionSettings;
   readonly setScene: (scene: StudioSceneState) => void;
   readonly setSelectedObjectId: (selectedObjectId: string | undefined) => void;
   readonly setSelectedObjectIds: (selectedObjectIds: readonly string[]) => void;

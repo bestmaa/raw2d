@@ -3,7 +3,7 @@ import type { StudioAction } from "./StudioActions.type";
 import type { StudioArrangementAction } from "./StudioArrangement.type";
 import type { StudioNavigationAction } from "./StudioNavigation.type";
 import type { StudioAppActionBindingOptions } from "./StudioAppActions.type";
-import { copyStudioCanvasCode, downloadStudioCanvasCode } from "./StudioCanvasCodeExport";
+import { copyStudioCanvasCode, copyStudioSelectedObjectCode, downloadStudioCanvasCode } from "./StudioCanvasCodeExport";
 import { bindStudioSceneLoadInput, clickStudioSceneLoadInput } from "./StudioLoadBindings";
 import { downloadStudioCanvasPng } from "./StudioPngExport";
 import { downloadStudioScene } from "./StudioSave";
@@ -120,6 +120,21 @@ function handleAction(options: StudioAppActionBindingOptions, action: StudioActi
   if (action === "copy-canvas-code") {
     void copyStudioCanvasCode({ scene: options.getScene(), interactions: options.getGeneratedInteractions() })
       .then(() => { options.setStatusMessage("Copied Canvas code"); options.mount(); })
+      .catch((error: unknown) => { options.setStatusMessage(`Copy error: ${getErrorMessage(error)}`); options.mount(); });
+    return;
+  }
+
+  if (action === "copy-selected-code") {
+    const selectedObjectId = options.getSelectedObjectId();
+
+    if (!selectedObjectId) {
+      options.setStatusMessage("Select an object to copy its code");
+      options.mount();
+      return;
+    }
+
+    void copyStudioSelectedObjectCode({ scene: options.getScene(), selectedObjectId })
+      .then(() => { options.setStatusMessage("Copied selected object code"); options.mount(); })
       .catch((error: unknown) => { options.setStatusMessage(`Copy error: ${getErrorMessage(error)}`); options.mount(); });
     return;
   }

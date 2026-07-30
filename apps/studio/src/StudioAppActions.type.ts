@@ -8,6 +8,7 @@ import type { StudioGeneratedInteractionSettings } from "./StudioGeneratedIntera
 export interface StudioAppActionBindingOptions {
   readonly root: HTMLElement;
   readonly getScene: () => StudioSceneState;
+  readonly getSelectedObjectId: () => string | undefined;
   readonly getGeneratedInteractions: () => StudioGeneratedInteractionSettings;
   readonly setScene: (scene: StudioSceneState) => void;
   readonly setRendererMode: (mode: StudioRendererMode) => void;

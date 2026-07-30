@@ -52,9 +52,11 @@ test("Studio shell serves visual editor controls and runtime wiring", async (t) 
 
   const codeDock = await fetchText("/studio/src/StudioCodeDock.ts");
   assert.match(codeDock, /Generated Raw2D code/);
+  assert.match(codeDock, /Selected object code/);
   assert.match(codeDock, /Runnable TypeScript/);
   assert.match(codeDock, /JSON reopens the design/);
   assert.match(codeDock, /copy-canvas-code/);
+  assert.match(codeDock, /copy-selected-code/);
   assert.match(codeDock, /download-canvas-code/);
 
   const renderer = await fetchText("/studio/src/StudioRenderer.ts");
@@ -77,6 +79,8 @@ test("Studio shell serves visual editor controls and runtime wiring", async (t) 
   assert.match(app, /applyStudioHistoryCommand/);
   assert.match(app, /createStudioCreateObjectCommand/);
   assert.match(app, /createStudioKeyboardCommand/);
+  assert.match(app, /createStudioCodeDockModel/);
+  assert.match(app, /showResizeHandles/);
 
   const keyboardFactory = await fetchText("/studio/src/StudioKeyboardCommandFactory.ts");
   assert.match(keyboardFactory, /createStudioDeleteObjectsCommand/);
@@ -84,12 +88,16 @@ test("Studio shell serves visual editor controls and runtime wiring", async (t) 
 
   const appActions = await fetchText("/studio/src/StudioAppActions.ts");
   assert.match(appActions, /copyStudioCanvasCode/);
+  assert.match(appActions, /copyStudioSelectedObjectCode/);
   assert.match(appActions, /copyStudioWebGLCode/);
 
   const canvasBindings = await fetchText("/studio/src/StudioCanvasBindings.ts");
   assert.match(canvasBindings, /createStudioTransformCommand/);
   assert.match(canvasBindings, /createStudioTransformBatchCommand/);
   assert.match(canvasBindings, /recordCanvasTransform/);
+  assert.match(canvasBindings, /getInteractions/);
+  assert.match(canvasBindings, /!interactions\.moveEnabled/);
+  assert.match(canvasBindings, /!interactions\.resizeEnabled/);
 
   const propertyBindings = await fetchText("/studio/src/StudioPropertyBindings.ts");
   assert.match(propertyBindings, /createStudioTransformCommand/);

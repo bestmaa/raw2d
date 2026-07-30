@@ -24,7 +24,7 @@ export function renderStudioRuntimeScene(options: StudioRuntimeRenderOptions): S
         selectedObjectIds,
         minimumCount: 2
       });
-    } else {
+    } else if (options.showResizeHandles ?? true) {
       drawStudioResizeHandles(renderer.getContext(), options.sceneState, options.selectedObjectId);
     }
   } else {

@@ -11,6 +11,7 @@ export type StudioAction =
   | "export-png"
   | "copy-selection"
   | "paste-selection"
+  | "copy-selected-code"
   | "copy-canvas-code"
   | "download-canvas-code"
   | "copy-webgl-code"

@@ -8,6 +8,7 @@ export interface StudioRuntimeRenderOptions {
   readonly selectedObjectId?: string;
   readonly selectedObjectIds?: readonly string[];
   readonly rendererMode: StudioRendererMode;
+  readonly showResizeHandles?: boolean;
 }
 
 export interface StudioRuntimeRenderResult {
