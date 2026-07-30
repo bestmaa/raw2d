@@ -72,10 +72,34 @@ test("Studio Canvas code export independently controls move and resize code", as
   assert.match(moveOnly, /interaction\.enableDrag\(\)/);
   assert.doesNotMatch(moveOnly, /interaction\.enableResize\(\)/);
   assert.doesNotMatch(moveOnly, /interaction\.getResizeHandles\(\)/);
+  assert.doesNotMatch(moveOnly, /resize: true/);
   assert.doesNotMatch(staticCode, /InteractionController/);
   assert.doesNotMatch(staticCode, /interaction\.enableDrag\(\)/);
   assert.doesNotMatch(staticCode, /interaction\.enableResize\(\)/);
   assert.match(staticCode, /renderer\.render\(scene, camera\)/);
+
+  const resizeOnly = module.createStudioCanvasCode({
+    scene: createScene(),
+    interactions: { moveEnabled: false, resizeEnabled: true }
+  });
+  assert.doesNotMatch(resizeOnly, /drag: true/);
+  assert.match(resizeOnly, /resize: true/);
+});
+
+test("Studio Canvas code export returns only the selected object constructor", async () => {
+  const module = await importCanvasCodeExportModule();
+  const code = module.createStudioSelectedObjectCode({
+    scene: createScene(),
+    selectedObjectId: "text-1"
+  });
+
+  assert.match(code, /^const object1 = new Text2D/);
+  assert.match(code, /text: "Raw2D"/);
+  assert.match(code, /align: "center"/);
+  assert.doesNotMatch(code, /import \{/);
+  assert.doesNotMatch(code, /new Scene/);
+  assert.doesNotMatch(code, /new Rect/);
+  assert.doesNotMatch(code, /new Sprite/);
 });
 
 test("Studio Canvas code export copies generated code to clipboard", async () => {
@@ -92,6 +116,20 @@ test("Studio Canvas code export copies generated code to clipboard", async () =>
 
   assert.equal(clipboardText, code);
   assert.match(clipboardText, /new Canvas/);
+});
+
+test("Studio Canvas code export copies selected object code", async () => {
+  const module = await importCanvasCodeExportModule();
+  let clipboardText = "";
+  const code = await module.copyStudioSelectedObjectCode({
+    scene: createScene(),
+    selectedObjectId: "rect-1",
+    clipboard: { async writeText(value) { clipboardText = value; } }
+  });
+
+  assert.equal(clipboardText, code);
+  assert.match(code, /^const object1 = new Rect/);
+  assert.doesNotMatch(code, /scene\.add/);
 });
 
 test("Studio Canvas code export downloads a named TypeScript file", async () => {

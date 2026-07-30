@@ -14,6 +14,15 @@ export interface CopyStudioCanvasCodeOptions extends StudioCanvasCodeExportOptio
   readonly clipboard?: Pick<Clipboard, "writeText">;
 }
 
+export interface StudioSelectedObjectCodeOptions {
+  readonly scene: StudioSceneState;
+  readonly selectedObjectId: string;
+}
+
+export interface CopyStudioSelectedObjectCodeOptions extends StudioSelectedObjectCodeOptions {
+  readonly clipboard?: Pick<Clipboard, "writeText">;
+}
+
 export interface DownloadStudioCanvasCodeOptions extends StudioCanvasCodeExportOptions {
   readonly documentRef?: Document;
   readonly urlRef?: Pick<typeof URL, "createObjectURL" | "revokeObjectURL">;

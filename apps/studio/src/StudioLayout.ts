@@ -58,7 +58,7 @@ function renderRendererSwitch(activeLabel: string): string {
 
 function renderGeneratedInteractions(options: StudioLayoutOptions["generatedInteractions"]): string {
   return `
-    <p class="studio-interaction-help">Choose the runtime controls included in generated and copied code.</p>
+    <p class="studio-interaction-help">Control the Studio canvas and generated runtime code.</p>
     <div class="studio-interaction-options">
       ${renderInteractionToggle("moveEnabled", "Move", "Drag selected objects", options.moveEnabled)}
       ${renderInteractionToggle("resizeEnabled", "Resize", "Resize with selection handles", options.resizeEnabled)}
@@ -157,7 +157,7 @@ export function renderStudioLayout(options: StudioLayoutOptions): string {
               ${options.objectCount === 0 ? `<div class="studio-empty-state"><strong>Start creating</strong><span>Choose a shape, load the sample, or import an image.</span></div>` : ""}
             </div>
           </div>
-          ${renderStudioCodeDock({ code: options.generatedCode })}
+          ${renderStudioCodeDock(options.codeDock)}
           <footer class="studio-statusbar">
             <span data-studio-status><i></i>${options.statusMessage}</span><span>${options.rendererLabel} renderer · ${options.objectCount} objects · 800 × 600</span>
           </footer>
@@ -168,7 +168,7 @@ export function renderStudioLayout(options: StudioLayoutOptions): string {
             <div class="studio-renderer-switch">${renderRendererSwitch(options.rendererLabel)}</div>
           </details>
           <details open>
-            <summary>Generated interactions</summary>
+            <summary>Interactions</summary>
             ${renderGeneratedInteractions(options.generatedInteractions)}
           </details>
           <details>

@@ -1,7 +1,9 @@
 import type {
+  CopyStudioSelectedObjectCodeOptions,
   CopyStudioCanvasCodeOptions,
   DownloadStudioCanvasCodeOptions,
-  StudioCanvasCodeExportOptions
+  StudioCanvasCodeExportOptions,
+  StudioSelectedObjectCodeOptions
 } from "./StudioCanvasCodeExport.type";
 import { createStudioRawCode, toStudioObjectCode } from "./StudioCodeExportValue";
 import type { StudioSceneObject } from "./StudioSceneState.type";
@@ -16,7 +18,7 @@ export function createStudioCanvasCode(options: StudioCanvasCodeExportOptions): 
     && (interactions.moveEnabled || interactions.resizeEnabled);
   const imports = collectCanvasCodeImports(options.scene.objects, hasInteractions);
   const objectCode = options.scene.objects
-    .map((object, index) => createObjectCode(object, `object${index + 1}`, "scene", hasInteractions ? "interaction" : undefined))
+    .map((object, index) => createObjectCode(object, `object${index + 1}`, "scene", hasInteractions ? interactions : undefined))
     .join("\n\n");
 
   return [
@@ -51,6 +53,22 @@ export async function copyStudioCanvasCode(options: CopyStudioCanvasCodeOptions)
   const clipboard = options.clipboard ?? navigator.clipboard;
 
   await clipboard.writeText(code);
+  return code;
+}
+
+export function createStudioSelectedObjectCode(options: StudioSelectedObjectCodeOptions): string | undefined {
+  const object = findStudioObject(options.scene.objects, options.selectedObjectId);
+  return object ? createObjectSnippet(object, "object1") : undefined;
+}
+
+export async function copyStudioSelectedObjectCode(options: CopyStudioSelectedObjectCodeOptions): Promise<string> {
+  const code = createStudioSelectedObjectCode(options);
+
+  if (!code) {
+    throw new Error("Selected object not found.");
+  }
+
+  await (options.clipboard ?? navigator.clipboard).writeText(code);
   return code;
 }
 
@@ -99,25 +117,52 @@ function collectCanvasCodeImports(
   return [...names].sort();
 }
 
-function createObjectCode(object: StudioSceneObject, variableName: string, parentName: string, interactionName: string | undefined): string {
+function createObjectCode(
+  object: StudioSceneObject,
+  variableName: string,
+  parentName: string,
+  interactions: NonNullable<StudioCanvasCodeExportOptions["interactions"]> | undefined
+): string {
   const lines = [
     `const ${variableName} = new ${getClassName(object)}(${createObjectOptionsCode(object)});`,
     `${parentName}.add(${variableName});`
   ];
 
-  if (interactionName) {
-    lines.push(`${interactionName}.attach(${variableName}, ${toStudioObjectCode({
+  if (interactions) {
+    lines.push(`interaction.attach(${variableName}, ${toStudioObjectCode({
       select: true,
-      drag: object.interaction?.movable ?? true,
-      resize: object.interaction?.resizable ?? true
+      drag: interactions.moveEnabled && (object.interaction?.movable ?? true),
+      resize: interactions.resizeEnabled && (object.interaction?.resizable ?? true)
     })});`);
   }
 
   if (object.type === "group") {
-    lines.push(...object.children.map((child, index) => createObjectCode(child, `${variableName}Child${index + 1}`, variableName, interactionName)));
+    lines.push(...object.children.map((child, index) => createObjectCode(child, `${variableName}Child${index + 1}`, variableName, interactions)));
   }
 
   return lines.join("\n");
+}
+
+function createObjectSnippet(object: StudioSceneObject, variableName: string): string {
+  const lines = [`const ${variableName} = new ${getClassName(object)}(${createObjectOptionsCode(object)});`];
+
+  if (object.type === "group") {
+    lines.push(...object.children.map((child, index) => createObjectCode(child, `${variableName}Child${index + 1}`, variableName, undefined)));
+  }
+
+  return lines.join("\n");
+}
+
+function findStudioObject(objects: readonly StudioSceneObject[], objectId: string): StudioSceneObject | undefined {
+  for (const object of objects) {
+    if (object.id === objectId) return object;
+    if (object.type === "group") {
+      const child = findStudioObject(object.children, objectId);
+      if (child) return child;
+    }
+  }
+
+  return undefined;
 }
 
 function createInteractionSetup(

@@ -91,7 +91,11 @@ kbd { color: #77839a; font-size: 10px; font-family: ui-monospace, SFMono-Regular
 .studio-code-dock > summary strong { font-size: 12px; }
 .studio-code-dock > summary small { color: #737f94; font-size: 10px; }
 .studio-live-badge { padding: 3px 7px; border: 1px solid #28694f; border-radius: 999px; color: #69e9b4; font-size: 9px; text-transform: uppercase; }
-.studio-code-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; border-top: 1px solid #20242f; color: #77839a; font-size: 10px; }
+.studio-code-toolbar { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-top: 1px solid #20242f; color: #77839a; font-size: 10px; }
+.studio-code-view-switch { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #292f3d; border-radius: 7px; }
+.studio-code-view-switch button { min-height: 26px; padding: 4px 9px; border-color: transparent; background: transparent; }
+.studio-code-view-switch button.is-active { color: #ffffff; }
+.studio-code-context { margin-right: auto; }
 .studio-code-actions { display: flex; gap: 6px; }
 .studio-code-toolbar button { padding: 5px 8px; font-size: 10px; }
 .studio-code-dock pre { max-height: 160px; margin: 0; padding: 12px 14px 18px; overflow: auto; border: 0; background: #090d13; color: #b9d7f4; font: 11px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; }

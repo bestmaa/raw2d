@@ -26,6 +26,7 @@ export function bindStudioCanvasDrag(options: StudioCanvasBindingOptions): void 
     const pointer = getStudioCanvasWorldPoint(canvasElement, event, options.getScene().camera);
     canvasElement.focus();
     const scene = options.getScene();
+    const interactions = options.getInteractions();
 
     if (event.shiftKey) {
       const selection = updateStudioSelection({
@@ -41,7 +42,7 @@ export function bindStudioCanvasDrag(options: StudioCanvasBindingOptions): void 
       return;
     }
 
-    const resizeStart = options.getSelectedObjectIds().length > 1
+    const resizeStart = !interactions.resizeEnabled || options.getSelectedObjectIds().length > 1
       ? undefined
       : startStudioResize(scene, options.getSelectedObjectId(), pointer);
 
@@ -51,6 +52,18 @@ export function bindStudioCanvasDrag(options: StudioCanvasBindingOptions): void 
       resizeSession = resizeStart.session;
       canvasElement.setPointerCapture(event.pointerId);
       event.preventDefault();
+      return;
+    }
+
+    if (!interactions.moveEnabled) {
+      const pickedObjectId = pickStudioObjectId(scene, pointer);
+
+      if (pickedObjectId) {
+        options.setSelectedObjectId(pickedObjectId);
+        options.setSelectedObjectIds([pickedObjectId]);
+        options.mount();
+        event.preventDefault();
+      }
       return;
     }
 

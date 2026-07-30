@@ -70,6 +70,17 @@
   color: #ffffff;
 }
 
+.studio-code-view-switch {
+  border-color: var(--site-border);
+  background: var(--site-surface-raised);
+}
+
+.studio-code-view-switch button.is-active {
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: #ffffff;
+}
+
 .studio-empty-state strong {
   color: #e8edf7;
 }
