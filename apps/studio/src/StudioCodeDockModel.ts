@@ -6,12 +6,13 @@ export function createStudioCodeDockModel(options: StudioCodeDockModelOptions): 
     ? createStudioSelectedObjectCode({ scene: options.scene, selectedObjectId: options.selectedObjectId })
     : undefined;
 
-  if (selectedCode) {
-    return { code: selectedCode, mode: "selection" };
+  if (options.preferredMode === "selection" && selectedCode) {
+    return { code: selectedCode, mode: "selection", selectionAvailable: true };
   }
 
   return {
     code: createStudioCanvasCode({ scene: options.scene, interactions: options.interactions }),
-    mode: "scene"
+    mode: "scene",
+    selectionAvailable: selectedCode !== undefined
   };
 }

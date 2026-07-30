@@ -23,6 +23,7 @@
   .studio-inspector { grid-column: 1 / -1; max-height: none; border-top: 1px solid #20242f; border-left: 0; }
   .studio-canvas-placeholder { min-height: 360px; padding: 14px; }
   .studio-code-dock { max-height: 230px; }
+  .studio-code-context { display: none; }
 }
 
 @media (max-width: 560px) {
@@ -42,4 +43,6 @@
   .studio-workspace { grid-row: 2; grid-column: 1; min-height: 620px; }
   .studio-inspector { grid-row: 3; }
   .studio-statusbar span:last-child { display: none; }
+  .studio-code-toolbar { flex-wrap: wrap; }
+  .studio-code-actions { margin-left: auto; }
 }

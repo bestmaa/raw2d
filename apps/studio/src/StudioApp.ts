@@ -41,6 +41,7 @@ export class StudioApp {
   private history: StudioHistoryState = createStudioHistory();
   private rendererStats: StudioStatsPanelModel = createEmptyStudioStats("canvas");
   private generatedInteractions: StudioGeneratedInteractionSettings = createDefaultStudioGeneratedInteractions();
+  private codeDockMode: import("./StudioCodeDock.type").StudioCodeDockMode = "selection";
   private statusMessage = "Ready";
   public constructor(options: StudioAppOptions) { this.root = options.root; document.addEventListener("keydown", (event) => { this.handleKeyDown(event); }); }
   public mount(): void { this.render(); this.bindRendererSwitch(); this.bindActions(); this.bindAssets(); this.bindLayers(); this.bindProperties(); this.bindGeneratedInteractions(); this.bindCanvasDrag(); this.renderRuntimeScene(); }
@@ -54,7 +55,7 @@ export class StudioApp {
     this.root.innerHTML = renderStudioLayout({
       rendererLabel, sceneName: this.sceneState.name, statusMessage: this.statusMessage, objectCount: this.sceneState.objects.length,
       layers: inspector.layers, properties: inspector.properties, propertyFields: inspector.propertyFields, selectedLayerId: this.selectedObjectId, selectedLayerIds: this.selectedObjectIds,
-      codeDock: createStudioCodeDockModel({ scene: this.sceneState, selectedObjectId: this.selectedObjectId, interactions: this.generatedInteractions }),
+      codeDock: createStudioCodeDockModel({ scene: this.sceneState, selectedObjectId: this.selectedObjectId, interactions: this.generatedInteractions, preferredMode: this.codeDockMode }),
       generatedInteractions: this.generatedInteractions,
       assets: createStudioAssetPanelModel(this.sceneState, this.selectedAssetId, this.selectedObjectId),
       minimap: createStudioMinimapModel({ scene: this.sceneState, selectedObjectIds: this.selectedObjectIds }),
@@ -65,7 +66,7 @@ export class StudioApp {
     bindStudioRendererSwitch({ root: this.root, onRendererMode: (mode) => { this.rendererMode = mode; this.rendererStats = createEmptyStudioStats(mode); this.mount(); } });
   }
   private bindActions(): void {
-    bindStudioAppActions({ root: this.root, getScene: () => this.sceneState, getSelectedObjectId: () => this.selectedObjectId, getGeneratedInteractions: () => this.generatedInteractions, setScene: (scene) => { this.sceneState = scene; }, setRendererMode: (mode) => { this.rendererMode = mode; }, setSelectedObjectId: (id) => { this.setSelectedObjectId(id); }, setSelectedAssetId: (id) => { this.selectedAssetId = id; }, setStatusMessage: (message) => { this.statusMessage = message; }, resetHistory: () => { this.history = createStudioHistory(); }, onUndo: () => { this.applyHistoryAction("undo"); }, onRedo: () => { this.applyHistoryAction("redo"); }, onGroup: () => { this.handleGroupObjects(); }, onUngroup: () => { this.handleUngroupObject(); }, onArrange: (action) => { this.handleArrangement(action); }, onNavigate: (action) => { this.handleNavigation(action); }, onCopySelection: () => { void this.copySelection(); }, onPasteSelection: () => { void this.pasteSelection(); }, onCreateObject: (action) => { this.handleCreateObject(action); }, mount: () => { this.mount(); } });
+    bindStudioAppActions({ root: this.root, getScene: () => this.sceneState, getSelectedObjectId: () => this.selectedObjectId, getGeneratedInteractions: () => this.generatedInteractions, setScene: (scene) => { this.sceneState = scene; }, setRendererMode: (mode) => { this.rendererMode = mode; }, setSelectedObjectId: (id) => { this.setSelectedObjectId(id); }, setSelectedAssetId: (id) => { this.selectedAssetId = id; }, setCodeDockMode: (mode) => { this.codeDockMode = mode; }, setStatusMessage: (message) => { this.statusMessage = message; }, resetHistory: () => { this.history = createStudioHistory(); }, onUndo: () => { this.applyHistoryAction("undo"); }, onRedo: () => { this.applyHistoryAction("redo"); }, onGroup: () => { this.handleGroupObjects(); }, onUngroup: () => { this.handleUngroupObject(); }, onArrange: (action) => { this.handleArrangement(action); }, onNavigate: (action) => { this.handleNavigation(action); }, onCopySelection: () => { void this.copySelection(); }, onPasteSelection: () => { void this.pasteSelection(); }, onCreateObject: (action) => { this.handleCreateObject(action); }, mount: () => { this.mount(); } });
   }
   private bindAssets(): void {
     bindStudioAssetPanel({ root: this.root, getScene: () => this.sceneState, setScene: (scene) => { this.sceneState = scene; }, getSelectedAssetId: () => this.selectedAssetId, getSelectedObjectId: () => this.selectedObjectId, setSelectedAssetId: (id) => { this.selectedAssetId = id; }, applyCommand: (command, options) => { this.applyCommand(command, options); }, setStatusMessage: (message) => { this.statusMessage = message; }, mount: () => { this.mount(); } });

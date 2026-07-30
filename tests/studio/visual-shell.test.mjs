@@ -58,6 +58,10 @@ test("Studio shell serves visual editor controls and runtime wiring", async (t) 
   assert.match(codeDock, /copy-canvas-code/);
   assert.match(codeDock, /copy-selected-code/);
   assert.match(codeDock, /download-canvas-code/);
+  assert.match(codeDock, /show-full-code/);
+  assert.match(codeDock, /show-selected-code/);
+  assert.match(codeDock, />Full code</);
+  assert.match(codeDock, />Selected code</);
 
   const renderer = await fetchText("/studio/src/StudioRenderer.ts");
   assert.match(renderer, /mode: "canvas"/);
@@ -90,6 +94,7 @@ test("Studio shell serves visual editor controls and runtime wiring", async (t) 
   assert.match(appActions, /copyStudioCanvasCode/);
   assert.match(appActions, /copyStudioSelectedObjectCode/);
   assert.match(appActions, /copyStudioWebGLCode/);
+  assert.match(appActions, /setCodeDockMode/);
 
   const canvasBindings = await fetchText("/studio/src/StudioCanvasBindings.ts");
   assert.match(canvasBindings, /createStudioTransformCommand/);

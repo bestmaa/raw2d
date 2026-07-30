@@ -107,6 +107,12 @@ function handleAction(options: StudioAppActionBindingOptions, action: StudioActi
     return;
   }
 
+  if (action === "show-full-code" || action === "show-selected-code") {
+    options.setCodeDockMode(action === "show-full-code" ? "scene" : "selection");
+    options.mount();
+    return;
+  }
+
   if (action === "load-scene") {
     clickStudioSceneLoadInput(options.root);
     return;
